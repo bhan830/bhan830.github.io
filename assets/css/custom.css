@@ -1,14 +1,27 @@
 .grid.md\:grid-cols-2.xl\:grid-cols-3 {
-  grid-template-columns: 1fr 1fr !important;
   align-items: stretch !important;
+}
+
+/* Project cards: one column on phones, forced two columns from md up
+   (overrides the block's xl:grid-cols-3). */
+@media (min-width: 768px) {
+  .grid.md\:grid-cols-2.xl\:grid-cols-3 {
+    grid-template-columns: 1fr 1fr !important;
+  }
 }
 
 .grid.md\:grid-cols-2.xl\:grid-cols-3 .group {
   height: 100% !important;
   display: flex !important;
   flex-direction: column !important;
-  min-height: 250px !important;
-  padding: 2rem !important;
+  padding: 1.25rem !important;
+}
+
+@media (min-width: 768px) {
+  .grid.md\:grid-cols-2.xl\:grid-cols-3 .group {
+    min-height: 250px !important;
+    padding: 2rem !important;
+  }
 }
 
 .grid.md\:grid-cols-2.xl\:grid-cols-3 .group > .flex.gap-4 {
@@ -59,7 +72,18 @@ body {
     transparent 50%,
     color-mix(in srgb, var(--color-secondary-500) 20%, transparent)
   ) !important;
-  background-attachment: fixed !important;
+  background-attachment: scroll !important;
+  /* clip (not hidden) trims the 100vw title bars' scrollbar-width overhang
+     without creating a scroll container, so position: sticky keeps working. */
+  overflow-x: clip;
+}
+
+/* Fixed backgrounds are ignored/janky on iOS Safari and costly on phones;
+   keep the fixed gradient for md+ only. */
+@media (min-width: 768px) {
+  body {
+    background-attachment: fixed !important;
+  }
 }
 
 .home-section-bg {
