@@ -339,57 +339,6 @@ body {
   }
 }
 
-/* Desktop: the Projects section fills the viewport below the navbar (like
-   #skills), and the one row of cards stretches to its bottom. Each card's
-   extra details (layouts/_partials/views/card.html, lg+ only) sit at the
-   card's bottom via mt-auto. min-height, not height, so taller content
-   still grows instead of clipping. */
-@media (min-width: 1024px) {
-  #projects {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100vh - var(--navbar-height, 4.6875rem));
-    padding-bottom: 1.5rem !important;
-  }
-
-  /* (.home-section-bg is an empty background sibling, not a wrapper) */
-  #projects > .flex.flex-col.items-center.px-6,
-  #projects .container.max-w-screen-lg {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  #projects .container.max-w-screen-lg {
-    width: 100%;
-    padding-top: 0.5rem;
-    padding-bottom: 0;
-  }
-
-  #projects .container > .grid {
-    flex: 1;
-  }
-
-  /* Slightly tighter card padding so the details fit a 900px-tall screen. */
-  #projects .grid > .group > .p-8 {
-    padding: 1.5rem 1.75rem;
-  }
-
-  /* Partners line is the lowest priority: drop it on short screens. */
-  @media (max-height: 960px) {
-    #projects .proj-card-partners {
-      display: none;
-    }
-  }
-
-  /* Short laptop screens: keep the top two stats only. */
-  @media (max-height: 840px) {
-    #projects .proj-card-stats > :nth-child(n+3) {
-      display: none;
-    }
-  }
-}
-
 /* Social link tooltips */
 .hb-social-btn {
   position: relative;
