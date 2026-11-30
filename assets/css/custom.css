@@ -576,3 +576,27 @@ body {
 .dark .proj-chip {
   color: var(--color-primary-200, var(--color-primary-300));
 }
+
+/* Links in a project write-up do a small hop on hover/focus.
+   inline-block so transform applies; text still flows with the paragraph. */
+.proj-main a {
+  display: inline-block;
+}
+
+.proj-main a:hover,
+.proj-main a:focus-visible {
+  animation: proj-link-bounce 0.45s ease-out;
+}
+
+@keyframes proj-link-bounce {
+  0%, 100% { transform: translateY(0); }
+  35%      { transform: translateY(-4px); }
+  65%      { transform: translateY(1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-main a:hover,
+  .proj-main a:focus-visible {
+    animation: none;
+  }
+}
