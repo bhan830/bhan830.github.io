@@ -1,5 +1,7 @@
 ---
 title: CareChorus
+image:
+  preview_only: true
 subtitle: Evaluation Infrastructure for an AI-Powered Healthcare Companion App
 summary: AI-driven mobile app for patient care navigation and medical document classification.
 featured_image: ''

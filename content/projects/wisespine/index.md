@@ -1,5 +1,7 @@
 ---
 title: WiseSpine
+image:
+  preview_only: true
 subtitle: Deep Learning Pipeline for Automated Cobb Angle Measurement
 summary: "Data preparation outperforms architecture selection in automated scoliosis assessment."
 featured_image: ''

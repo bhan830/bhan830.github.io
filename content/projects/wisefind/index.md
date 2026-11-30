@@ -1,5 +1,7 @@
 ---
 title: WiseFind
+image:
+  preview_only: true
 subtitle: Medical AI Platform for Neurotrauma Assessment
 summary: Retrieval-Augmented Generation (RAG) platform for neurotrauma clinical intelligence. 
 featured_image: ''
