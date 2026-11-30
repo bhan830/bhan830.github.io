@@ -1,0 +1,80 @@
+{{/* Tab icon that follows the site's own theme: the light/dark toggle
+     (.dark on <html>) and the theme-pack picker (data-theme-pack on <html>).
+     Reads the live primary colour, draws a "BH" monogram SVG in it and swaps it
+     into <link rel="icon">. The static assets/media/icon.svg stays as the
+     fallback for no-JS and for browsers that ignore runtime favicon changes. */}}
+<script>
+(function () {
+  var root = document.documentElement;
+  var probe, link, last, queued = false;
+
+  // Resolve any CSS colour (oklch, rgb(var(...)), hex) to #rrggbb via canvas,
+  // so the SVG works in every favicon renderer.
+  var ctx = document.createElement("canvas").getContext("2d");
+  function toHex(css, fallback) {
+    if (!css) return fallback;
+    ctx.fillStyle = fallback;
+    ctx.fillStyle = css;
+    ctx.fillRect(0, 0, 1, 1);
+    var d = ctx.getImageData(0, 0, 1, 1).data;
+    return "#" + [d[0], d[1], d[2]].map(function (v) { return v.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  function colour(varName, fallback) {
+    probe.style.color = "var(" + varName + ", " + fallback + ")";
+    return toHex(getComputedStyle(probe).color, fallback);
+  }
+
+  function update() {
+    queued = false;
+    var dark = root.classList.contains("dark");
+    var bg = dark ? colour("--color-primary-400", "#50a2ff") : colour("--color-primary-600", "#4f39f6");
+    var fg = dark ? colour("--color-primary-950", "#162556") : "#ffffff";
+    var key = bg + fg;
+    if (key === last) return;
+    last = key;
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+      '<rect width="64" height="64" rx="14" fill="' + bg + '"/>' +
+      '<text x="32" y="43" fill="' + fg + '" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif"' +
+      ' font-size="30" font-weight="700" text-anchor="middle" letter-spacing="-1">BH</text></svg>';
+    link.type = "image/svg+xml";
+    link.href = "data:image/svg+xml," + encodeURIComponent(svg);
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+
+  function init() {
+    link = document.querySelector('link[rel~="icon"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "icon";
+      document.head.appendChild(link);
+    }
+    probe = document.createElement("span");
+    probe.hidden = true;
+    document.body.appendChild(probe);
+
+    update();
+    new MutationObserver(schedule).observe(root, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme", "data-theme-pack"]
+    });
+    document.addEventListener("hbThemeChange", schedule);
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", schedule);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>

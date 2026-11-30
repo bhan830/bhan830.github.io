@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Static fallback (default indigo pack). layouts/_partials/hooks/head-end/dynamic-favicon.html
+       replaces this at runtime with one matching the active theme pack and light/dark mode. -->
+  <style>
+    .bg { fill: #4f39f6 }
+    .fg { fill: #ffffff }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #50a2ff }
+      .fg { fill: #162556 }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <text class="fg" x="32" y="43" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" text-anchor="middle" letter-spacing="-1">BH</text>
+</svg>
