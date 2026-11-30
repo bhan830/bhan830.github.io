@@ -34,7 +34,7 @@ stack:
     items: [Technical Documentation, SOPs, Cross-functional Collaboration]
 ---
 
-<video autoplay loop muted playsinline style="width:100%;border-radius:8px;">
+<video autoplay loop muted playsinline preload="metadata" poster="poster.jpg" style="width:100%;border-radius:8px;">
   <source src="demo.mp4" type="video/mp4">
 </video>
 
