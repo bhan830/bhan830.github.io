@@ -18,6 +18,10 @@ institution: University of Washington | Seattle, WA
 affiliation: UW Department of Bioengineering, CareChorus
 start_date: 2026-03-01
 end_date: 2026-06-30
+links:
+  - type: site
+    url: https://carechorus.ca/
+    label: carechorus.ca
 role: Evaluation Infrastructure Lead
 stats:
   - value: "17"
@@ -41,7 +45,7 @@ stack:
     items: [Ground-Truth Generation, Automated Assertion Testing, Gap Analysis, Document Processing Pipelines]
 ---
 
-CareChorus is a local-first, Flutter-based healthcare companion app that helps patients and caregivers manage complex medical journeys. Its core AI pipeline ingests uploaded documents and photos (lab reports, discharge summaries, medication labels, imaging results) and runs them through a classify → extract → summarize flow across multiple LLMs to populate a schema-driven record of medications, conditions, providers, and appointments. This framework turns dense medical paperwork into structured, actionable data while keeping protected health information on-device. As eval infrastructure lead, I designed and built the testing and quality-assurance systems that validate this pipeline's accuracy before it ships to patients.
+[CareChorus](https://carechorus.ca/) is a local-first, Flutter-based healthcare companion app that helps patients and caregivers manage complex medical journeys. Its core AI pipeline ingests uploaded documents and photos (lab reports, discharge summaries, medication labels, imaging results) and runs them through a classify → extract → summarize flow across multiple LLMs to populate a schema-driven record of medications, conditions, providers, and appointments. This framework turns dense medical paperwork into structured, actionable data while keeping protected health information on-device. As eval infrastructure lead, I designed and built the testing and quality-assurance systems that validate this pipeline's accuracy before it ships to patients.
 
 ## Key Contributions
 
