@@ -167,6 +167,8 @@ body {
 /* Increase skills category title size (default text-xs = 12px is too small for uppercase labels) */
 #skills h3 {
   font-size: 1.25rem !important;
+  /* Long titles wrap on phones; center the wrapped lines, not just the block. */
+  text-align: center;
 }
 
 /* SVG presentational attributes are overridden by any CSS rule.
