@@ -177,14 +177,13 @@ body {
   overflow: visible !important;
 }
 
-/* Custom PNG icons (xray, rag-pipelines, llm-evaluation) are black line art
-   embedded as <image> in an SVG. In dark mode, invert them so they appear white
-   on the dark card background. The filter goes on the outer <svg>, not the
-   inner <image>: WebKit (Safari and every iOS browser) ignores CSS filters on
-   SVG child elements. Brand icons use <path> elements and aren't matched.
-   MATLAB is a full-colour logo, so it's excluded. The icon loader strips its
-   id, so it's matched by its unique viewBox instead. */
-.dark #skills svg:has(> image):not([viewBox="0 0 840 802"]) {
+/* Custom PNG icons (xray, rag-pipelines, llm-evaluation, matlab) are black art
+   embedded as <image> in an SVG. In dark mode, invert them so the black parts
+   turn white on the dark card background. The filter goes on the outer <svg>,
+   not the inner <image>: WebKit (Safari and every iOS browser) ignores CSS
+   filters on SVG child elements. Brand icons use <path> elements and aren't
+   matched. */
+.dark #skills svg:has(> image) {
   filter: invert(1);
 }
 
