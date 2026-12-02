@@ -1,0 +1,31 @@
+{{/* Below lg (where the hamburger menu shows), slide the sticky header away
+     while scrolling down and bring it back on any scroll up, to give phone
+     screens more room. Desktop is untouched. CSS: .hb-header-hidden in custom.css. */}}
+<script>
+(function () {
+  var header = document.querySelector(".page-header");
+  if (!header) return;
+  var toggle = document.getElementById("nav-toggle");
+  var mq = window.matchMedia("(max-width: 1023.98px)");
+  var lastY = window.scrollY;
+
+  // Scroll events already fire at most once per frame, and this is cheap.
+  function update() {
+    var y = window.scrollY;
+    var menuOpen = toggle && toggle.checked;
+    if (!mq.matches || menuOpen || y < header.offsetHeight) {
+      header.classList.remove("hb-header-hidden");
+    } else if (y > lastY + 6) {
+      header.classList.add("hb-header-hidden");
+    } else if (y < lastY - 6) {
+      header.classList.remove("hb-header-hidden");
+    }
+    // Small jitters don't move the baseline, so slow drags still register.
+    if (Math.abs(y - lastY) > 6) lastY = y;
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  if (toggle) toggle.addEventListener("change", update);
+  if (mq.addEventListener) mq.addEventListener("change", update);
+})();
+</script>

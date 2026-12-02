@@ -515,3 +515,51 @@ body {
 .dark .proj-chip {
   color: var(--color-primary-200, var(--color-primary-300));
 }
+
+/* ── Navbar (see layouts/_partials/components/headers/navbar.html) ─────────── */
+
+/* "BH" monogram brand, same design and colours as the tab icon. The theme sizes
+   .navbar-brand svg to 1em, so this needs the extra specificity. */
+#site-header .navbar-brand svg.hb-monogram {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  max-height: none;
+  transition: transform 0.2s ease;
+}
+#site-header .navbar-brand:hover svg.hb-monogram { transform: scale(1.06); }
+.hb-monogram-bg { fill: var(--color-primary-600, #4f39f6); }
+.hb-monogram-fg { fill: #fff; }
+.dark .hb-monogram-bg { fill: var(--color-primary-400, #50a2ff); }
+.dark .hb-monogram-fg { fill: var(--color-primary-950, #162556); }
+
+/* Resume CTA: filled button. No `display` here, so the template's
+   hidden/lg:inline-block utilities still control where it shows. */
+.hb-cta {
+  margin-left: 0.5rem;
+  padding: 0.45rem 1.1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background-color: var(--color-primary-600);
+  color: #fff !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.hb-cta:hover { background-color: var(--color-primary-700); transform: translateY(-1px); }
+.dark .hb-cta { background-color: var(--color-primary-400); color: var(--color-primary-950) !important; }
+.dark .hb-cta:hover { background-color: var(--color-primary-300); }
+#nav-menu li > .hb-cta { display: inline-block; margin-left: 0; }
+
+/* GitHub / LinkedIn icons next to the light/dark toggle */
+.hb-nav-social { display: inline-flex; align-items: center; transition: color 0.2s ease; }
+.hb-nav-social:hover { color: var(--color-primary-700); }
+.dark .hb-nav-social:hover { color: var(--color-primary-300); }
+.hb-nav-social-icon { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+
+/* Phones/tablets: header slides away on scroll down, returns on scroll up
+   (script: layouts/_partials/hooks/body-end/nav-autohide.html). */
+@media (max-width: 1023.98px) {
+  .page-header { transition: transform 0.25s ease; will-change: transform; }
+  .page-header.hb-header-hidden { transform: translateY(-100%); }
+}

@@ -82,6 +82,7 @@ hugoblox:
     enable: true
     # Header style variant
     style: navbar # navbar | navbar-simple | minimal
+    show_title: false
     # Stick to top on scroll
     sticky: true
     # Menu alignment
@@ -91,11 +92,11 @@ hugoblox:
     theme_toggle: true
     theme_picker: false
     language_switcher: true
-    # Call-to-action button
+    # Call-to-action button (opens in a new tab: see layouts/_partials/components/headers/navbar.html)
     cta:
-      enable: false
-      text: ""
-      url: ""
+      enable: true
+      text: "Resume"
+      url: "uploads/resume.pdf"
 
   # ────────────────────────────────────────────────────────────────────────────
   # FOOTER
