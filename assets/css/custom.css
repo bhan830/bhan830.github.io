@@ -549,6 +549,27 @@ body {
   }
 }
 
+/* Current-section highlight (script: layouts/_partials/hooks/body-end/nav-scrollspy.html).
+   Primary colour, plus an underline bar on desktop. */
+#nav-menu .nav-link.active { color: var(--color-primary-600); }
+.dark #nav-menu .nav-link.active { color: var(--color-primary-400); }
+@media (min-width: 1024px) {
+  #nav-menu .nav-link { position: relative; }
+  #nav-menu .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.35rem;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+  #nav-menu .nav-link.active::after { transform: scaleX(1); }
+}
+
 /* Phones/tablets: header slides away on scroll down, returns on scroll up
    (script: layouts/_partials/hooks/body-end/nav-autohide.html). */
 @media (max-width: 1023.98px) {

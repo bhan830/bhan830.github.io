@@ -1,0 +1,47 @@
+{{/* Highlight the menu link for the section currently on screen (homepage only).
+     Moves the theme's existing `.active` class between links; the style for it
+     lives in custom.css. "Home" is active above the first linked section. */}}
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll("#nav-menu .nav-link[href]"));
+  var items = [];
+  var home = null;
+  links.forEach(function (a) {
+    var url = new URL(a.getAttribute("href"), location.href);
+    if (url.pathname !== location.pathname) return;
+    if (!url.hash) { home = a; return; }
+    var el = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (el) items.push({ link: a, el: el });
+  });
+  if (!items.length) return;
+
+  var header = document.querySelector(".page-header");
+  var current;
+
+  function update() {
+    // A section counts as current once its top passes a line ~a third of the
+    // way down the visible area below the header.
+    var offset = (header ? header.getBoundingClientRect().bottom : 0);
+    var line = offset + (window.innerHeight - offset) * 0.35;
+    var active = home;
+    items.forEach(function (it) {
+      if (it.el.getBoundingClientRect().top <= line) active = it.link;
+    });
+    // At the very bottom the last section may never reach the line.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      active = items[items.length - 1].link;
+    }
+    if (active === current) return;
+    links.forEach(function (a) {
+      a.classList.toggle("active", a === active);
+      if (a === active) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
+    current = active;
+  }
+
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+</script>
