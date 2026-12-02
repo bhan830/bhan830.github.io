@@ -13,7 +13,7 @@ status:
   icon: ""
 role: Jr. Quality Engineer
 bio: |
-  Hello! I’m a quality engineer with a biomedical engineering background, working at the intersection of regulated quality systems and data science. As a Jr. Quality Engineer at a medical device company, I handle complaint investigations, nonconformance reporting, root-cause analysis, and internal audits within an ISO 13485 quality management system. I also build the data tools behind that work, including Tableau dashboards for quality reporting and automated Excel/VBA workflows that cut down manual data entry. My data science side carries the same mindset. On medical AI projects throughout my graduate studies, I’ve designed testing and validation pipelines, LLM evaluation systems, and segmentation benchmarks that check whether clinical AI tools perform reliably before anyone depends on them. Whether it’s a CAPA investigation or a model evaluation, I focus on making systems traceable, well documented, and supported by data.
+  Hello! I’m a quality engineer with a biomedical engineering background, working at the intersection of regulated quality systems and data science. As a Jr. Quality Engineer at a medical device company, I handle complaint investigations, nonconformance reporting, root-cause analysis, document control, and internal audits within an ISO 13485 quality management system. I also build the data tools behind that work, including Tableau dashboards for quality reporting and automated Excel/VBA workflows that cut down manual data entry. My data science side carries the same mindset. On medical AI projects throughout my graduate studies, I’ve designed testing and validation pipelines, LLM evaluation systems, and segmentation benchmarks that check whether clinical AI tools perform reliably before anyone depends on them. Whether it’s a complaint investigation or a model evaluation, I focus on making systems traceable, well documented, and supported by data.
 affiliations:
   - name: Bio-Therapeutic | Seattle, WA
 #     url: https://www.washington.edu/
@@ -134,8 +134,8 @@ skills:
         icon: hero/exclamation-triangle-solid
       - name: Root-Cause Analysis
         icon: hero/document-magnifying-glass-solid
-      - name: CAPA
-        icon: hero/arrow-path-solid
+      - name: Document Control
+        icon: hero/document-duplicate-solid
       - name: Quality Data Trending
         icon: hero/presentation-chart-line-solid
       - name: ISO 13485
