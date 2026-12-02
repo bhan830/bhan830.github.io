@@ -1,4 +1,5 @@
 {{/* Local override of the HugoBlox navbar. Changes from the theme:
+     - Brand: "BH" monogram (matches the tab icon), coloured by the theme in custom.css.
      - CTA (Resume): opens in a new tab and is styled as a filled button.
      - Menu centred on the full header width on desktop (CSS: .hb-nav-centered in custom.css).
      Everything else is the theme's markup, unchanged. */}}
@@ -11,7 +12,12 @@
   <nav class="navbar hb-nav-centered px-3 flex justify-start">
     <div class="order-0 h-full">
       <!-- Brand -->
-      <a class="navbar-brand" href="{{ site.Home.RelPermalink }}" title="{{ $branding.site_title }}">
+      <a class="navbar-brand" href="{{ site.Home.RelPermalink }}" title="{{ $branding.site_title }}" aria-label="{{ $branding.site_title }}, home">
+        <svg class="hb-monogram" viewBox="0 0 64 64" aria-hidden="true">
+          <rect class="hb-monogram-bg" width="64" height="64" rx="14"/>
+          <text class="hb-monogram-fg" x="32" y="43" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+                font-size="30" font-weight="700" text-anchor="middle" letter-spacing="-1">BH</text>
+        </svg>
         {{/* Auto-detect logo from assets/media/logo.{svg,png} */}}
         {{ if $show_logo }}
         {{ with $logo.resource }}

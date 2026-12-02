@@ -518,6 +518,21 @@ body {
 
 /* ── Navbar (see layouts/_partials/components/headers/navbar.html) ─────────── */
 
+/* "BH" monogram brand, same design and colours as the tab icon. The theme sizes
+   .navbar-brand svg to 1em, so this needs the extra specificity. */
+#site-header .navbar-brand svg.hb-monogram {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+  max-height: none;
+  transition: transform 0.2s ease;
+}
+#site-header .navbar-brand:hover svg.hb-monogram { transform: scale(1.06); }
+.hb-monogram-bg { fill: var(--color-primary-600, #4f39f6); }
+.hb-monogram-fg { fill: #fff; }
+.dark .hb-monogram-bg { fill: var(--color-primary-400, #50a2ff); }
+.dark .hb-monogram-fg { fill: var(--color-primary-950, #162556); }
+
 /* Resume CTA: filled button. No `display` here, so the template's
    hidden/lg:inline-block utilities still control where it shows. */
 .hb-cta {
