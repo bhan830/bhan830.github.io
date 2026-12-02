@@ -18,6 +18,11 @@ institution: University of Washington | Seattle, WA
 affiliation: UW Department of Neurosurgery, UW Harborview Medical Center
 start_date: 2025-09-01
 end_date: ''
+links:
+  - type: custom
+    url: https://bioe.uw.edu/death-by-a-thousand-clicks/
+    label: Featured by UW Bioengineering
+    icon: hero/newspaper
 stats:
   - value: "400+"
     label: Clinician-style evaluation queries
@@ -41,6 +46,8 @@ stack:
 </video>
 
 WiseFind is an AI-powered clinical intelligence platform that integrates Retrieval-Augmented Generation (RAG) with large language models to help clinicians retrieve, analyze, and reason over neurotrauma literature and patient data. By grounding responses in authoritative medical sources, WiseFind supports evidence-based clinical decision-making while improving the efficiency of information retrieval.
+
+The project tackles what clinicians call ["death by a thousand clicks"](https://bioe.uw.edu/death-by-a-thousand-clicks/): the hours spent digging through scattered, unstructured electronic health records after traumatic injuries. The UW Department of Bioengineering featured WiseFind and our team in its March 2026 story on that problem.
 
 ## Key Contributions
 
