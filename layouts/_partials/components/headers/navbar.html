@@ -1,7 +1,6 @@
 {{/* Local override of the HugoBlox navbar. Changes from the theme:
-     - Brand: "BH" monogram (matches the tab icon), coloured by the theme in custom.css.
      - CTA (Resume): opens in a new tab and is styled as a filled button.
-     - GitHub/LinkedIn icons before the light/dark toggle, from data/authors/me.yaml.
+     - Menu centred on the full header width on desktop (CSS: .hb-nav-centered in custom.css).
      Everything else is the theme's markup, unchanged. */}}
 {{ $branding := partialCached "functions/get_branding" . "branding" }}
 {{ $logo := partialCached "functions/get_logo" (dict "constraint" "max_height" "size" 36) "navbar_logo" }}
@@ -9,15 +8,10 @@
 {{- $show_title := site.Params.hugoblox.header.show_title | default true -}}
 {{- $navbar_title := site.Params.hugoblox.header.title | default $branding.name -}}
 <header id="site-header" class="header">
-  <nav class="navbar px-3 flex justify-start">
+  <nav class="navbar hb-nav-centered px-3 flex justify-start">
     <div class="order-0 h-full">
       <!-- Brand -->
-      <a class="navbar-brand" href="{{ site.Home.RelPermalink }}" title="{{ $branding.site_title }}" aria-label="{{ $branding.site_title }}, home">
-        <svg class="hb-monogram" viewBox="0 0 64 64" aria-hidden="true">
-          <rect class="hb-monogram-bg" width="64" height="64" rx="14"/>
-          <text class="hb-monogram-fg" x="32" y="43" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
-                font-size="30" font-weight="700" text-anchor="middle" letter-spacing="-1">BH</text>
-        </svg>
+      <a class="navbar-brand" href="{{ site.Home.RelPermalink }}" title="{{ $branding.site_title }}">
         {{/* Auto-detect logo from assets/media/logo.{svg,png} */}}
         {{ if $show_logo }}
         {{ with $logo.resource }}
@@ -158,17 +152,6 @@
         data-search-toggle>
         <svg xmlns="http://www.w3.org/2000/svg" height="16" width="16" viewBox="0 0 512 512" fill="currentColor"><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
       </button>
-      {{ end }}
-
-      {{/* GitHub / LinkedIn from the site owner's author profile */}}
-      {{ with hugo.Data.authors.me.links }}
-      {{ range where . "icon" "in" (slice "brands/github" "brands/linkedin") }}
-      <a class="hb-nav-social px-2 text-[var(--hb-color-header-fg)]" href="{{ .url }}"
-         target="_blank" rel="noopener" aria-label="{{ cond (eq .icon "brands/github") "GitHub" "LinkedIn" }}"
-         title="{{ cond (eq .icon "brands/github") "GitHub" "LinkedIn" }}">
-        {{ partial "functions/get_icon" (dict "name" .icon "attributes" "class=\"hb-nav-social-icon\"") }}
-      </a>
-      {{ end }}
       {{ end }}
 
       {{ $show_mode_toggle := site.Params.hugoblox.header.theme_toggle | default true }}
