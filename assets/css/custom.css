@@ -177,16 +177,15 @@ body {
   overflow: visible !important;
 }
 
-/* Custom PNG icons (retrieval, list, xray) are black line art on transparent.
-   In dark mode, invert them so they appear white on the dark card background.
-   Brand/hero icons use <path> elements and are not matched by this selector. */
-.dark #skills svg image {
+/* Custom PNG icons (xray, rag-pipelines, llm-evaluation) are black line art
+   embedded as <image> in an SVG. In dark mode, invert them so they appear white
+   on the dark card background. The filter goes on the outer <svg>, not the
+   inner <image>: WebKit (Safari and every iOS browser) ignores CSS filters on
+   SVG child elements. Brand icons use <path> elements and aren't matched.
+   MATLAB is a full-colour logo, so it's excluded. The icon loader strips its
+   id, so it's matched by its unique viewBox instead. */
+.dark #skills svg:has(> image):not([viewBox="0 0 840 802"]) {
   filter: invert(1);
-}
-
-/* MATLAB logo is full-color — skip inversion so it renders correctly in dark mode. */
-.dark #skills svg#matlab-icon image {
-  filter: none !important;
 }
 
 /* Full-width colored title bar, tracks active theme.
