@@ -53,8 +53,9 @@ imaging:
 timeout: 600000
 taxonomies:
   author: authors
-  tag: tags
-  publication_type: publication_types
+  # `tag` and `publication_type` removed: they only generated thin one-project
+  # list pages (/tags/..., /publication_types/) that search engines indexed.
+  # Project tags still display on the project pages.
 markup:
   _merge: deep
   goldmark:
