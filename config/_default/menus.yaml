@@ -29,7 +29,9 @@ main:
     url: /#projects
     weight: 30
   - name: Resume
-    url: /uploads/resume.pdf
+    # Full URL on purpose: the theme's navbar only adds target="_blank" to
+    # links starting with http, so this makes the resume open in a new tab.
+    url: https://bhan830.github.io/uploads/resume.pdf
     weight: 35
 #  - name: Courses
 #    url: courses/
