@@ -591,3 +591,10 @@ body {
   .page-header { transition: transform 0.25s ease; will-change: transform; }
   .page-header.hb-header-hidden { transform: translateY(-100%); }
 }
+
+/* Education cards (mobile): GPA badge pinned to the card's top-right corner;
+   the degree title leaves room for it. Desktop keeps the theme's layout. */
+@media (max-width:1023.98px){
+  #education .hb-edu-gpa{position:absolute;top:1rem;right:1rem}
+  #education .hb-edu-title{padding-right:6.5rem}
+}
