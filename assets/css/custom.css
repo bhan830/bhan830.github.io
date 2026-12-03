@@ -600,23 +600,25 @@ body {
   #education .hb-edu-gpa{top:1.5rem;right:1.5rem}
 }
 
-/* Contact strip (layouts/_partials/hbx/blocks/contact-strip). */
-.hb-contact{max-width:46rem;margin:2rem auto 1rem;padding:2.75rem 2rem;text-align:center;
-  background:#fff;border:1px solid var(--color-gray-200,#e5e7eb);border-radius:1rem;
-  box-shadow:0 10px 30px -12px rgb(15 23 42 / .18);position:relative;overflow:hidden}
-.hb-contact::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--color-primary-600)}
-.dark .hb-contact{background:rgb(255 255 255 / .03);border-color:rgb(255 255 255 / .08);box-shadow:none}
-.dark .hb-contact::before{background:var(--color-primary-400)}
-@media (max-width:639.98px){.hb-contact{margin:1.5rem 1rem 0;padding:2.25rem 1.25rem}}
+/* Contact strip (layouts/_partials/hbx/blocks/contact-strip). Closing band: the contact section plus the footer below it share one full-width
+   background, so the end of the homepage reads as the footer, not another section. */
+#projects.hbb-section{padding-bottom:4rem}
+#contact.hbb-section{padding:4rem 0 1.5rem;background:var(--color-primary-50,#eef2ff);
+  border-top:1px solid var(--color-primary-100,#e0e7ff)}
+body:has(#contact) .page-body{padding-bottom:0 !important}
+body:has(#contact) .page-footer{background:var(--color-primary-50,#eef2ff)}
+body:has(#contact) .page-footer footer{margin-top:0;padding:1.5rem 0 .5rem;margin-bottom:0}
+.dark #contact.hbb-section,.dark body:has(#contact) .page-footer{background:rgb(255 255 255 / .035);border-color:rgb(255 255 255 / .08)}
+.hb-contact{max-width:42rem;margin:0 auto;padding:0 1rem;text-align:center}
 .hb-contact-text{margin:0 auto 1.75rem;color:var(--color-gray-600,#4b5563);font-size:1.125rem;line-height:1.6}
 .dark .hb-contact-text{color:var(--color-gray-400,#9ca3af)}
 .hb-contact-text p{margin:0}
 .hb-contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
 .hb-contact-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.625rem 1.25rem;border-radius:.5rem;font-weight:600;
-  border:1px solid var(--color-gray-300,#d1d5db);color:var(--color-gray-800,#1f2937);background:transparent;
+  border:1px solid var(--color-gray-300,#d1d5db);color:var(--color-gray-800,#1f2937);background:#fff;
   text-decoration:none;transition:background-color .15s,border-color .15s,color .15s}
 .hb-contact-btn:hover{border-color:var(--color-primary-500);color:var(--color-primary-700)}
-.dark .hb-contact-btn{border-color:rgb(255 255 255 / .15);color:var(--color-gray-200,#e5e7eb)}
+.dark .hb-contact-btn{background:transparent;border-color:rgb(255 255 255 / .15);color:var(--color-gray-200,#e5e7eb)}
 .dark .hb-contact-btn:hover{border-color:var(--color-primary-400);color:var(--color-primary-300)}
 .hb-contact-btn-primary,.hb-contact-btn-primary:hover{background:var(--color-primary-600);border-color:var(--color-primary-600);color:#fff}
 .hb-contact-btn-primary:hover{background:var(--color-primary-700);border-color:var(--color-primary-700)}
