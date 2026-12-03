@@ -592,9 +592,10 @@ body {
   .page-header.hb-header-hidden { transform: translateY(-100%); }
 }
 
-/* Education cards (mobile): GPA badge pinned to the card's top-right corner;
-   the degree title leaves room for it. Desktop keeps the theme's layout. */
-@media (max-width:1023.98px){
-  #education .hb-edu-gpa{position:absolute;top:1rem;right:1rem}
-  #education .hb-edu-title{padding-right:6.5rem}
+/* Education cards: GPA badge pinned to the card's top-right corner, and the
+   degree title leaves room for it. The date sits under the location (block.html). */
+#education .hb-edu-gpa{position:absolute;top:1rem;right:1rem}
+#education .hb-edu-title{padding-right:6.5rem}
+@media (min-width:1024px){
+  #education .hb-edu-gpa{top:1.5rem;right:1.5rem}
 }
