@@ -53,4 +53,21 @@ sections:
       show_date: false
       show_read_time: false
       show_read_more: false
+
+  - block: contact-strip
+    id: contact
+    content:
+      title: Let's connect
+      text: Open to quality engineering, medical device, and healthcare data analytics roles.
+      buttons:
+        - text: Email me
+          url: mailto:benjaminhan830@gmail.com
+          icon: envelope
+          primary: true
+        - text: LinkedIn
+          url: https://www.linkedin.com/in/benjaminhan830/
+          icon: brands/linkedin
+        - text: Resume
+          url: uploads/resume.pdf
+          icon: document-arrow-down
 ---

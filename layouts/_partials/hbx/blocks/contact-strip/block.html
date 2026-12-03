@@ -1,0 +1,31 @@
+{{/* Contact strip: heading, one line of text, and a row of buttons.
+     Configured in content/_index.md (block: contact-strip). Styles in custom.css.
+     content:
+       title: heading
+       text:  one line (Markdown)
+       buttons: [{ text, url, icon, primary: true|false }]
+     mailto:/http(s)/.pdf links open appropriately; http(s) and .pdf open in a new tab. */}}
+{{ $page := .wcPage }}
+{{ $content := .wcBlock.content | default dict }}
+<div class="hb-contact">
+  {{ with $content.title }}
+  <h2 class="mb-4 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ . }}</h2>
+  {{ end }}
+  {{ with $content.text }}
+  <p class="hb-contact-text">{{ . | $page.RenderString }}</p>
+  {{ end }}
+  <div class="hb-contact-actions">
+    {{ range $content.buttons }}
+      {{ $url := .url }}
+      {{ $scheme := (urls.Parse $url).Scheme }}
+      {{ $new_tab := or (in (slice "http" "https") $scheme) (eq (path.Ext $url) ".pdf") }}
+      {{ if not $scheme }}{{ $url = $url | relLangURL }}{{ end }}
+      <a href="{{ $url | safeURL }}"
+         class="hb-contact-btn{{ if .primary }} hb-contact-btn-primary{{ end }}"
+         {{ if $new_tab }}target="_blank" rel="noopener"{{ end }}>
+        {{ with .icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='hb-contact-icon' aria-hidden='true'") }}{{ end }}
+        <span>{{ .text }}</span>
+      </a>
+    {{ end }}
+  </div>
+</div>
