@@ -89,7 +89,7 @@ sections:
         - title: Location
           items:
             - value: Seattle, WA
-              note: Pacific Northwest preferred<br>On-site or hybrid
+              note: Pacific Northwest preferred<br>On-site or hybrid<br>Pacific Time (PT)
               icon: map-pin
       form:
         title: Send a message
