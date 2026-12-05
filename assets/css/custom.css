@@ -285,7 +285,8 @@ body {
     min-height: calc(100vh - var(--navbar-height, 4.6875rem));
     padding-bottom: 1.5rem !important;
   }
-  #projects > .flex.flex-col.items-center.px-6 {
+  /* The cards wrapper (the title wrapper also has px-6, hence :not). */
+  #projects > .flex.flex-col.items-center.px-6:not(.max-w-prose) {
     flex: 1;
     justify-content: center;
   }
