@@ -3,7 +3,10 @@
 
      content:
        title, text            heading and intro line (Markdown)
-       cards: [{ label, value, url, icon, copy }]   copy: text for a "Copy" button (optional)
+       cards: [{ title, items: [{ icon, label, value, note, url, copy }] }]
+                              one card per entry, one row per item. A row with a url is a link;
+                              without one it is plain info. label/note/copy are optional (note allows Markdown and <br>)
+                              (copy: text for a "Copy" button).
        form:
          title, text          heading and line above the form
          action               https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
@@ -23,26 +26,35 @@
 
   <div class="hb-cp-grid">
     {{/* Contact cards */}}
-    <ul class="hb-cp-cards" role="list">
+    <div class="hb-cp-cards">
       {{ range $c.cards }}
-        {{ $url := .url }}
-        {{ $scheme := (urls.Parse $url).Scheme }}
-        {{ $new_tab := or (in (slice "http" "https") $scheme) (eq (path.Ext $url) ".pdf") }}
-        {{ if not $scheme }}{{ $url = $url | relLangURL }}{{ end }}
-        <li class="hb-cp-card">
-          <a class="hb-cp-card-link" href="{{ $url | safeURL }}" {{ if $new_tab }}target="_blank" rel="noopener"{{ end }}>
-            <span class="hb-cp-card-icon">{{ with .icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-5 h-5' aria-hidden='true'") }}{{ end }}</span>
-            <span class="hb-cp-card-text">
-              <span class="hb-cp-card-label">{{ .label }}</span>
-              <span class="hb-cp-card-value">{{ .value }}</span>
-            </span>
-          </a>
-          {{ with .copy }}
-          <button type="button" class="hb-cp-copy" data-copy="{{ . }}" aria-label="Copy {{ . }}">Copy</button>
+      <section class="hb-cp-card"{{ with .title }} aria-label="{{ . }}"{{ end }}>
+        {{ with .title }}<h3 class="hb-cp-card-title">{{ . }}</h3>{{ end }}
+        <ul class="hb-cp-rows" role="list">
+          {{ range .items }}
+          {{ $url := .url | default "" }}
+          {{ $scheme := (urls.Parse $url).Scheme }}
+          {{ $new_tab := and $url (or (in (slice "http" "https") $scheme) (eq (path.Ext $url) ".pdf")) }}
+          {{ if and $url (not $scheme) }}{{ $url = $url | relLangURL }}{{ end }}
+          {{ $inner := partial "hbx/blocks/contact-page/row-inner.html" . }}
+          <li class="hb-cp-row{{ if $url }} hb-cp-row-link-wrap{{ end }}">
+            {{ if $url }}
+            <a class="hb-cp-row-link" href="{{ $url | safeURL }}" {{ if $new_tab }}target="_blank" rel="noopener"{{ end }}>
+              {{ $inner }}
+              {{ if and $new_tab (not .copy) }}{{ partial "functions/get_icon" (dict "name" "arrow-up-right" "attributes" "class='hb-cp-row-ext' aria-hidden='true'") }}{{ end }}
+            </a>
+            {{ else }}
+            <div class="hb-cp-row-info">{{ $inner }}</div>
+            {{ end }}
+            {{ with .copy }}
+            <button type="button" class="hb-cp-copy" data-copy="{{ . }}" aria-label="Copy {{ . }}">Copy</button>
+            {{ end }}
+          </li>
           {{ end }}
-        </li>
+        </ul>
+      </section>
       {{ end }}
-    </ul>
+    </div>
 
     {{/* Message form */}}
     {{ with $form.action }}

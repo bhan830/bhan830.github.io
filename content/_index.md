@@ -60,23 +60,37 @@ sections:
       title: Contact
       text: Open to **quality engineering**, **medical device**, and **healthcare data analytics** roles.
       cards:
-        - label: Email
-          value: benjaminhan830@gmail.com
-          url: mailto:benjaminhan830@gmail.com
-          icon: envelope
-          copy: benjaminhan830@gmail.com
-        - label: LinkedIn
-          value: in/benjaminhan830
-          url: https://www.linkedin.com/in/benjaminhan830/
-          icon: brands/linkedin
-        - label: Resume
-          value: View PDF
-          url: uploads/resume.pdf
-          icon: document-arrow-down
-        - label: GitHub
-          value: bhan830
-          url: https://github.com/bhan830
-          icon: brands/github
+        - title: Reach me
+          items:
+            - label: Email
+              value: benjaminhan830@gmail.com
+              url: mailto:benjaminhan830@gmail.com
+              icon: envelope
+              copy: benjaminhan830@gmail.com
+            - label: LinkedIn
+              value: in/benjaminhan830
+              url: https://www.linkedin.com/in/benjaminhan830/
+              icon: brands/linkedin
+            - label: GitHub
+              value: bhan830
+              url: https://github.com/bhan830
+              icon: brands/github
+        - title: Resume
+          items:
+            - value: View PDF
+              note: Updated Dec 2026
+              url: uploads/resume.pdf
+              icon: document-arrow-down
+        - title: Availability
+          items:
+            - value: Open to full-time and internships
+              note: Replies within 1–2 business days
+              icon: calendar
+        - title: Location
+          items:
+            - value: Seattle, WA
+              note: Pacific Northwest preferred<br>On-site or hybrid
+              icon: map-pin
       form:
         title: Send a message
         action: https://docs.google.com/forms/d/e/1FAIpQLSfQR0Yt_rB9nPYKYYcmHo8peKbkBoG3O-WfrkEw27A9iMsU1w/formResponse
