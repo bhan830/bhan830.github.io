@@ -1,5 +1,5 @@
-{{/* Contact page: intro, contact cards, and a message form that posts to a Google Form.
-     Configured in content/contact/index.md (block: contact-page). Styles in custom.css.
+{{/* Contact section (homepage, after Projects): intro, contact cards, and a message form that posts to a Google Form.
+     Configured in content/_index.md (block: contact-page, id: contact). Styles in custom.css.
 
      content:
        title, text            heading and intro line (Markdown)
@@ -17,7 +17,7 @@
 {{ $form := $c.form | default dict }}
 <div class="hb-cp">
   <header class="hb-cp-intro">
-    <h1 class="hb-cp-title">{{ $c.title | default "Contact" }}</h1>
+    <h2 class="hb-cp-title">{{ $c.title | default "Contact" }}</h2>
     {{ with $c.text }}<div class="hb-cp-lead">{{ . | $page.RenderString }}</div>{{ end }}
   </header>
 
