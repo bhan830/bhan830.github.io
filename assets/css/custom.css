@@ -633,7 +633,7 @@ body {
 /* Full-width title bar, same as Experience/Skills/Projects. */
 .hb-cp-title{background-color:var(--color-primary-500);color:#fff;width:100vw;margin:0 0 1.5rem calc(-50vw + 50%);
   box-sizing:border-box;padding:1rem 2rem;text-align:center;letter-spacing:.05em;font-size:1.875rem;line-height:2.25rem;font-weight:700}
-.hb-cp-lead{max-width:42rem;margin:0 auto;font-size:1.125rem;line-height:1.65;color:var(--color-gray-600,#4b5563)}
+.hb-cp-lead{max-width:52rem;text-wrap:balance;margin:0 auto;font-size:1.125rem;line-height:1.65;color:var(--color-gray-600,#4b5563)}
 .dark .hb-cp-lead{color:var(--color-gray-400,#9ca3af)}
 .hb-cp-lead p{margin:0}
 .hb-cp-lead strong{color:var(--color-gray-800,#1f2937);font-weight:600}

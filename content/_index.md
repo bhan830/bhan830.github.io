@@ -58,7 +58,7 @@ sections:
     id: contact
     content:
       title: Contact
-      text: Open to **quality engineering**, **medical device**, and **healthcare data analytics** roles. Email is the fastest way to reach me, or send a message below.
+      text: Open to **quality engineering**, **medical device**, and **healthcare data analytics** roles.
       cards:
         - label: Email
           value: benjaminhan830@gmail.com
