@@ -84,7 +84,7 @@ sections:
           items:
             - value:
                 - Quality engineering
-                - Medical device
+                - Medical device development
                 - Healthcare data analytics
               note: Full-time and internships<br>Replies within 1–2 business days
               icon: briefcase
