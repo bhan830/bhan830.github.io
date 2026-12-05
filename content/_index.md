@@ -80,7 +80,7 @@ sections:
               note: Updated Dec 2026
               url: uploads/resume.pdf
               icon: document-arrow-down
-        - title: Looking for
+        - title: Career interests
           items:
             - value:
                 - Quality engineering
