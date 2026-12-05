@@ -57,7 +57,7 @@ sections:
   - block: contact-page
     id: contact
     content:
-      title: Contact
+      title: Let's Connect
       cards:
         - title: Reach me
           items:
