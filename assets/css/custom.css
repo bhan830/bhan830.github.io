@@ -669,7 +669,7 @@ body {
 .hb-cp-form-card{background:#fff;border:1px solid var(--color-gray-200,#e5e7eb);border-radius:1rem;padding:1.75rem;
   box-shadow:0 10px 30px -14px rgb(15 23 42 / .25)}
 .dark .hb-cp-form-card{background:rgb(255 255 255 / .03);border-color:rgb(255 255 255 / .08);box-shadow:none}
-.hb-cp-form-title{font-size:1.375rem;font-weight:700;margin:0;color:var(--color-gray-900,#111827)}
+.hb-cp-form-title{font-size:1.375rem;font-weight:700;margin:0 0 1.25rem;color:var(--color-gray-900,#111827)}
 .dark .hb-cp-form-title{color:#fff}
 .hb-cp-form-text{margin:.25rem 0 1.25rem;color:var(--color-gray-500,#6b7280)}
 .dark .hb-cp-form-text{color:var(--color-gray-400,#9ca3af)}
