@@ -2,10 +2,10 @@
      Configured in content/_index.md (block: contact-page, id: contact). Styles in custom.css.
 
      content:
-       title, text            heading and intro line (Markdown)
+       title, text            heading and optional intro line (Markdown)
        cards: [{ title, items: [{ icon, label, value, note, url, copy }] }]
                               one card per entry, one row per item. A row with a url is a link;
-                              without one it is plain info. label/note/copy are optional (note allows Markdown and <br>)
+                              without one it is plain info. value may be a list (one line each). label/note/copy are optional (note allows Markdown and <br>)
                               (copy: text for a "Copy" button).
        form:
          title, text          heading and line above the form

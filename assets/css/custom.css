@@ -630,6 +630,7 @@ body {
 .hb-cp{max-width:68rem;margin:0 auto;padding:0 1.25rem}
 #contact.hbb-section{padding-top:0 !important}
 .hb-cp-intro{text-align:center;margin:0 auto 2.5rem}
+.hb-cp-intro:not(:has(.hb-cp-lead)){margin-bottom:1rem}
 /* Full-width title bar, same as Experience/Skills/Projects. */
 .hb-cp-title{background-color:var(--color-primary-500);color:#fff;width:100vw;margin:0 0 1.5rem calc(-50vw + 50%);
   box-sizing:border-box;padding:1rem 2rem;text-align:center;letter-spacing:.05em;font-size:1.875rem;line-height:2.25rem;font-weight:700}

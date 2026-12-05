@@ -58,7 +58,6 @@ sections:
     id: contact
     content:
       title: Contact
-      text: Open to **quality engineering**, **medical device**, and **healthcare data analytics** roles.
       cards:
         - title: Reach me
           items:
@@ -81,11 +80,14 @@ sections:
               note: Updated Dec 2026
               url: uploads/resume.pdf
               icon: document-arrow-down
-        - title: Availability
+        - title: Looking for
           items:
-            - value: Open to full-time and internships
-              note: Replies within 1–2 business days
-              icon: calendar
+            - value:
+                - Quality engineering
+                - Medical device
+                - Healthcare data analytics
+              note: Full-time and internships<br>Replies within 1–2 business days
+              icon: briefcase
         - title: Location
           items:
             - value: Seattle, WA
