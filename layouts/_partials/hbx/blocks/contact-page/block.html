@@ -1,0 +1,134 @@
+{{/* Contact page: intro, contact cards, and a message form that posts to a Google Form.
+     Configured in content/contact/index.md (block: contact-page). Styles in custom.css.
+
+     content:
+       title, text            heading and intro line (Markdown)
+       cards: [{ label, value, url, icon, copy }]   copy: text for a "Copy" button (optional)
+       form:
+         title, text          heading and line above the form
+         action               https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
+         fields: { name, email, message }   the Google Form entry IDs ("entry.123…")
+
+     Google Forms doesn't let other sites read its reply, so the page can't confirm delivery.
+     The form must not require sign-in, and its questions must have no "Required"
+     or validation rules (a rejected submission would be lost without any error). */}}
+{{ $page := .wcPage }}
+{{ $c := .wcBlock.content | default dict }}
+{{ $form := $c.form | default dict }}
+<div class="hb-cp">
+  <header class="hb-cp-intro">
+    <h1 class="hb-cp-title">{{ $c.title | default "Contact" }}</h1>
+    {{ with $c.text }}<div class="hb-cp-lead">{{ . | $page.RenderString }}</div>{{ end }}
+  </header>
+
+  <div class="hb-cp-grid">
+    {{/* Contact cards */}}
+    <ul class="hb-cp-cards" role="list">
+      {{ range $c.cards }}
+        {{ $url := .url }}
+        {{ $scheme := (urls.Parse $url).Scheme }}
+        {{ $new_tab := or (in (slice "http" "https") $scheme) (eq (path.Ext $url) ".pdf") }}
+        {{ if not $scheme }}{{ $url = $url | relLangURL }}{{ end }}
+        <li class="hb-cp-card">
+          <a class="hb-cp-card-link" href="{{ $url | safeURL }}" {{ if $new_tab }}target="_blank" rel="noopener"{{ end }}>
+            <span class="hb-cp-card-icon">{{ with .icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-5 h-5' aria-hidden='true'") }}{{ end }}</span>
+            <span class="hb-cp-card-text">
+              <span class="hb-cp-card-label">{{ .label }}</span>
+              <span class="hb-cp-card-value">{{ .value }}</span>
+            </span>
+          </a>
+          {{ with .copy }}
+          <button type="button" class="hb-cp-copy" data-copy="{{ . }}" aria-label="Copy {{ . }}">Copy</button>
+          {{ end }}
+        </li>
+      {{ end }}
+    </ul>
+
+    {{/* Message form */}}
+    {{ with $form.action }}
+    <section class="hb-cp-form-card" aria-labelledby="hb-cp-form-title">
+      <h2 id="hb-cp-form-title" class="hb-cp-form-title">{{ $form.title | default "Send a message" }}</h2>
+      {{ with $form.text }}<p class="hb-cp-form-text">{{ . }}</p>{{ end }}
+      <form class="hb-cp-form" action="{{ . }}" method="POST" novalidate
+            data-f-name="{{ $form.fields.name }}" data-f-email="{{ $form.fields.email }}" data-f-message="{{ $form.fields.message }}">
+        <label class="hb-cp-field">
+          <span>Name</span>
+          <input type="text" name="name" autocomplete="name" maxlength="120" required>
+        </label>
+        <label class="hb-cp-field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" maxlength="200" required>
+        </label>
+        <label class="hb-cp-field">
+          <span>Message</span>
+          <textarea name="message" rows="6" maxlength="5000" required></textarea>
+        </label>
+        {{/* Spam trap: hidden from people, often filled in by bots. */}}
+        <div class="hb-cp-hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="hb-cp-error" role="alert" hidden></p>
+        <button type="submit" class="hb-contact-btn hb-contact-btn-primary hb-cp-submit">
+          {{ partial "functions/get_icon" (dict "name" "paper-airplane" "attributes" "class='hb-contact-icon' aria-hidden='true'") }}
+          <span>Send message</span>
+        </button>
+      </form>
+      <div class="hb-cp-sent" role="status" hidden>
+        {{ partial "functions/get_icon" (dict "name" "check-circle" "attributes" "class='hb-cp-sent-icon' aria-hidden='true'") }}
+        <p class="hb-cp-sent-title">Thanks, your message is on its way.</p>
+        <p class="hb-cp-sent-text">I'll reply to the email you gave, usually within a couple of business days.</p>
+      </div>
+    </section>
+    {{ end }}
+  </div>
+</div>
+
+<script>
+(function () {
+  // "Copy" buttons on the cards.
+  document.querySelectorAll(".hb-cp-copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () {});
+    });
+  });
+
+  // Message form → Google Form.
+  var form = document.querySelector(".hb-cp-form");
+  if (!form) return;
+  var started = Date.now();
+  var err = form.querySelector(".hb-cp-error");
+  var btn = form.querySelector(".hb-cp-submit");
+  var sent = form.parentElement.querySelector(".hb-cp-sent");
+  var f = form.elements;
+  function showSent() { form.hidden = true; sent.hidden = false; sent.setAttribute("tabindex", "-1"); sent.focus(); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = f.name.value.trim(), email = f.email.value.trim(), message = f.message.value.trim();
+    var problem = !name ? "Please add your name." :
+                  !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Please add a valid email so I can reply." :
+                  !message ? "Please write a message." : "";
+    if (problem) { err.textContent = problem; err.hidden = false; return; }
+    err.hidden = true;
+
+    // Bots: filled the hidden field, or submitted faster than a person could type.
+    if (f.website.value || Date.now() - started < 3000) { showSent(); return; }
+
+    var body = new URLSearchParams();
+    body.append(form.dataset.fName, name);
+    body.append(form.dataset.fEmail, email);
+    body.append(form.dataset.fMessage, message);
+    btn.disabled = true;
+    // no-cors: Google doesn't let this page read the reply, so success can't be confirmed.
+    // A network failure (offline, blocked) still rejects, and is reported below.
+    fetch(form.getAttribute("action"), { method: "POST", mode: "no-cors", body: body })
+      .then(showSent)
+      .catch(function () {
+        btn.disabled = false;
+        err.textContent = "Couldn't send right now. Please try again, or email me directly.";
+        err.hidden = false;
+      });
+  });
+})();
+</script>

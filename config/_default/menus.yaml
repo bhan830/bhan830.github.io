@@ -28,6 +28,9 @@ main:
   - name: Projects
     url: /#projects
     weight: 30
+  - name: Contact
+    url: /contact/
+    weight: 35
   # Resume is the header's CTA button (params.yaml → header.cta), not a menu item.
 #  - name: Courses
 #    url: courses/

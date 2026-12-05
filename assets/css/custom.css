@@ -37,7 +37,9 @@ body {
    different every time. Simplest fix: no snapping on small viewports at all,
    just plain free scroll. */
 @media (min-width: 768px) {
-  html {
+  /* Homepage only: on shorter pages (/contact/, /projects/) snapping pulled the
+     first section under the header as the page loaded. */
+  html:has(#section-resume-biography-3) {
     scroll-snap-type: y proximity;
   }
 
@@ -626,3 +628,71 @@ body:has(#contact) .page-footer footer{margin-top:0;padding:1.5rem 0 .5rem;margi
 .dark .hb-contact-btn-primary:hover{background:var(--color-primary-300);border-color:var(--color-primary-300)}
 .hb-contact-icon{width:1.125rem;height:1.125rem;flex-shrink:0}
 @media (max-width:479.98px){.hb-contact-btn{flex:1 1 100%;justify-content:center}}
+
+/* Contact page (layouts/_partials/hbx/blocks/contact-page). Reuses .hb-contact-btn for the submit button. */
+.hb-cp{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.hb-cp-intro{text-align:center;max-width:42rem;margin:0 auto 2.75rem}
+.hb-cp-title{font-size:2.5rem;line-height:1.15;font-weight:700;color:var(--color-gray-900,#111827);margin:0 0 .75rem}
+.dark .hb-cp-title{color:#fff}
+.hb-cp-lead{font-size:1.125rem;line-height:1.65;color:var(--color-gray-600,#4b5563)}
+.dark .hb-cp-lead{color:var(--color-gray-400,#9ca3af)}
+.hb-cp-lead p{margin:0}
+.hb-cp-lead strong{color:var(--color-gray-800,#1f2937);font-weight:600}
+.dark .hb-cp-lead strong{color:var(--color-gray-200,#e5e7eb)}
+.hb-cp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
+@media (min-width:1024px){.hb-cp-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem}}
+
+/* Cards */
+.hb-cp-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.875rem}
+@media (min-width:640px) and (max-width:1023.98px){.hb-cp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hb-cp-card{position:relative;background:#fff;border:1px solid var(--color-gray-200,#e5e7eb);border-radius:.875rem;
+  box-shadow:0 6px 20px -12px rgb(15 23 42 / .25);transition:border-color .15s,transform .15s,box-shadow .15s}
+.hb-cp-card:hover{border-color:var(--color-primary-400);transform:translateY(-2px);box-shadow:0 10px 24px -12px rgb(15 23 42 / .3)}
+.dark .hb-cp-card{background:rgb(255 255 255 / .03);border-color:rgb(255 255 255 / .08);box-shadow:none}
+.dark .hb-cp-card:hover{border-color:var(--color-primary-400)}
+.hb-cp-card-link{display:flex;align-items:center;gap:.875rem;padding:1rem 1.125rem;text-decoration:none;color:inherit;border-radius:inherit}
+.hb-cp-card:has(.hb-cp-copy) .hb-cp-card-link{padding-right:5rem}
+.hb-cp-card-icon{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:.625rem;
+  background:var(--color-primary-50,#eef2ff);color:var(--color-primary-600)}
+.dark .hb-cp-card-icon{background:rgb(255 255 255 / .06);color:var(--color-primary-300)}
+.hb-cp-card-text{display:flex;flex-direction:column;min-width:0}
+.hb-cp-card-label{font-size:.75rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--color-gray-500,#6b7280)}
+.dark .hb-cp-card-label{color:var(--color-gray-400,#9ca3af)}
+.hb-cp-card-value{font-weight:600;color:var(--color-gray-900,#111827);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dark .hb-cp-card-value{color:var(--color-gray-100,#f3f4f6)}
+.hb-cp-copy{position:absolute;right:.875rem;top:50%;transform:translateY(-50%);font-size:.8125rem;font-weight:600;padding:.3rem .7rem;
+  border-radius:.5rem;border:1px solid var(--color-gray-300,#d1d5db);background:#fff;color:var(--color-gray-700,#374151);cursor:pointer}
+.hb-cp-copy:hover{border-color:var(--color-primary-500);color:var(--color-primary-700)}
+.dark .hb-cp-copy{background:transparent;border-color:rgb(255 255 255 / .15);color:var(--color-gray-200,#e5e7eb)}
+.dark .hb-cp-copy:hover{border-color:var(--color-primary-400);color:var(--color-primary-300)}
+
+/* Form */
+.hb-cp-form-card{background:#fff;border:1px solid var(--color-gray-200,#e5e7eb);border-radius:1rem;padding:1.75rem;
+  box-shadow:0 10px 30px -14px rgb(15 23 42 / .25)}
+.dark .hb-cp-form-card{background:rgb(255 255 255 / .03);border-color:rgb(255 255 255 / .08);box-shadow:none}
+.hb-cp-form-title{font-size:1.375rem;font-weight:700;margin:0;color:var(--color-gray-900,#111827)}
+.dark .hb-cp-form-title{color:#fff}
+.hb-cp-form-text{margin:.25rem 0 1.25rem;color:var(--color-gray-500,#6b7280)}
+.dark .hb-cp-form-text{color:var(--color-gray-400,#9ca3af)}
+.hb-cp-form{display:grid;gap:1rem}
+.hb-cp-field{display:grid;gap:.375rem}
+.hb-cp-field > span{font-size:.875rem;font-weight:600;color:var(--color-gray-700,#374151)}
+.dark .hb-cp-field > span{color:var(--color-gray-300,#d1d5db)}
+.hb-cp-field input,.hb-cp-field textarea{width:100%;font:inherit;font-size:1rem;padding:.625rem .75rem;border-radius:.5rem;
+  border:1px solid var(--color-gray-300,#d1d5db);background:#fff;color:var(--color-gray-900,#111827)}
+.hb-cp-field textarea{resize:vertical;min-height:8rem}
+.hb-cp-field input:focus,.hb-cp-field textarea:focus{outline:none;border-color:var(--color-primary-500);box-shadow:0 0 0 3px color-mix(in srgb,var(--color-primary-500) 25%,transparent)}
+.dark .hb-cp-field input,.dark .hb-cp-field textarea{background:rgb(0 0 0 / .25);border-color:rgb(255 255 255 / .15);color:#fff}
+.hb-cp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hb-cp-error{margin:0;color:#b91c1c;font-size:.9375rem}
+.dark .hb-cp-error{color:#fca5a5}
+.hb-cp-submit{justify-self:start;cursor:pointer}
+.hb-cp-submit:disabled{opacity:.6;cursor:wait}
+@media (max-width:639.98px){.hb-cp-submit{justify-self:stretch;justify-content:center}}
+.hb-cp-sent{text-align:center;padding:2rem 0 1rem;outline:none}
+.hb-cp-sent-icon{width:3rem;height:3rem;margin:0 auto .75rem;color:var(--color-primary-600)}
+.dark .hb-cp-sent-icon{color:var(--color-primary-400)}
+.hb-cp-sent-title{font-size:1.25rem;font-weight:700;margin:0 0 .25rem;color:var(--color-gray-900,#111827)}
+.dark .hb-cp-sent-title{color:#fff}
+.hb-cp-sent-text{margin:0;color:var(--color-gray-600,#4b5563)}
+.dark .hb-cp-sent-text{color:var(--color-gray-400,#9ca3af)}
