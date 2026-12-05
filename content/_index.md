@@ -74,12 +74,6 @@ sections:
               value: bhan830
               url: https://github.com/bhan830
               icon: brands/github
-        - title: Resume
-          items:
-            - value: View PDF
-              note: Updated Dec 2026
-              url: uploads/resume.pdf
-              icon: document-arrow-down
         - title: Career interests
           items:
             - value:
@@ -93,6 +87,12 @@ sections:
             - value: Seattle, WA
               note: Pacific Northwest preferred<br>On-site or hybrid<br>Pacific Time (PT)
               icon: map-pin
+        - title: Resume
+          items:
+            - value: View PDF
+              note: Updated Dec 2026
+              url: uploads/resume.pdf
+              icon: document-arrow-down
       form:
         title: Send a message
         action: https://docs.google.com/forms/d/e/1FAIpQLSfQR0Yt_rB9nPYKYYcmHo8peKbkBoG3O-WfrkEw27A9iMsU1w/formResponse
