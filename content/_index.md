@@ -57,7 +57,7 @@ sections:
   - block: contact-page
     id: contact
     content:
-      title: Get in Touch
+      title: Contact
       text: Open to **quality engineering**, **medical device**, and **healthcare data analytics** roles. Email is the fastest way to reach me, or send a message below.
       cards:
         - label: Email
@@ -79,7 +79,6 @@ sections:
           icon: brands/github
       form:
         title: Send a message
-        text: Goes straight to my inbox.
         action: https://docs.google.com/forms/d/e/1FAIpQLSfQR0Yt_rB9nPYKYYcmHo8peKbkBoG3O-WfrkEw27A9iMsU1w/formResponse
         fields:
           name: entry.1136842921
