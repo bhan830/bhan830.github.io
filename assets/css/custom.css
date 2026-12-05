@@ -276,6 +276,19 @@ body {
   #projects .container.max-w-screen-lg {
     max-width: 75vw !important;
   }
+
+  /* Fill one screen below the navbar (like #skills), with the cards centred
+     vertically under the title bar, so the Contact bar doesn't peek in. */
+  #projects {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - var(--navbar-height, 4.6875rem));
+    padding-bottom: 1.5rem !important;
+  }
+  #projects > .flex.flex-col.items-center.px-6 {
+    flex: 1;
+    justify-content: center;
+  }
 }
 
 /* Social link tooltips */
