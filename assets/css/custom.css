@@ -660,7 +660,6 @@ body {
 .dark .hb-cp-row-link:hover{background:rgb(255 255 255 / .05)}
 .hb-cp-row-link:hover .hb-cp-row-value{color:var(--color-primary-700)}
 .dark .hb-cp-row-link:hover .hb-cp-row-value{color:var(--color-primary-300)}
-.hb-cp-row:has(.hb-cp-copy) .hb-cp-row-link{padding-right:4.5rem}
 .hb-cp-row-icon{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:.625rem;
   background:var(--color-primary-50,#eef2ff);color:var(--color-primary-600)}
 .dark .hb-cp-row-icon{background:rgb(255 255 255 / .06);color:var(--color-primary-300)}
@@ -675,11 +674,14 @@ body {
 .hb-cp-row-info .hb-cp-row-value,.hb-cp-row-note{text-wrap:balance}
 @media (max-width:639.98px){.hb-cp-row-link .hb-cp-row-value{white-space:normal}}
 .hb-cp-row-ext{flex-shrink:0;width:1rem;height:1rem;color:var(--color-gray-400,#9ca3af)}
-.hb-cp-copy{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);font-size:.8125rem;font-weight:600;padding:.3rem .7rem;
-  border-radius:.5rem;border:1px solid var(--color-gray-300,#d1d5db);background:#fff;color:var(--color-gray-700,#374151);cursor:pointer}
-.hb-cp-copy:hover{border-color:var(--color-primary-500);color:var(--color-primary-700)}
-.dark .hb-cp-copy{background:transparent;border-color:rgb(255 255 255 / .15);color:var(--color-gray-200,#e5e7eb)}
-.dark .hb-cp-copy:hover{border-color:var(--color-primary-400);color:var(--color-primary-300)}
+.hb-cp-row-copy{width:100%;font:inherit;text-align:left;background:none;border:0;cursor:pointer}
+.hb-cp-row-copy .hb-cp-icon-done,.hb-cp-row-copy.is-copied .hb-cp-icon-copy{display:none}
+.hb-cp-row-copy.is-copied .hb-cp-icon-done{display:block;color:var(--color-primary-600)}
+.dark .hb-cp-row-copy.is-copied .hb-cp-icon-done{color:var(--color-primary-300)}
+.hb-cp-row-copy.is-copied .hb-cp-row-label{color:var(--color-primary-600)}
+.dark .hb-cp-row-copy.is-copied .hb-cp-row-label{color:var(--color-primary-300)}
+.hb-cp-row-link:focus-visible{outline:2px solid var(--color-primary-500);outline-offset:2px}
+.hb-cp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* Desktop: both columns end at the same line. The cards share any extra height, and the message box grows if the cards are taller. */
 @media (min-width:1024px){
   .hb-cp-grid{align-items:stretch}
@@ -701,8 +703,10 @@ body {
 .dark .hb-cp-form-text{color:var(--color-gray-400,#9ca3af)}
 .hb-cp-form{display:grid;gap:1rem}
 .hb-cp-field{display:grid;gap:.375rem}
-.hb-cp-field > span{font-size:.875rem;font-weight:600;color:var(--color-gray-700,#374151)}
+.hb-cp-field > span{display:inline-flex;align-items:center;gap:.4rem;font-size:.875rem;font-weight:600;color:var(--color-gray-700,#374151)}
 .dark .hb-cp-field > span{color:var(--color-gray-300,#d1d5db)}
+.hb-cp-field-icon{width:1rem;height:1rem;flex-shrink:0;color:var(--color-primary-600)}
+.dark .hb-cp-field-icon{color:var(--color-primary-300)}
 .hb-cp-field input,.hb-cp-field textarea{width:100%;font:inherit;font-size:1rem;padding:.625rem .75rem;border-radius:.5rem;
   border:1px solid var(--color-gray-300,#d1d5db);background:#fff;color:var(--color-gray-900,#111827)}
 .hb-cp-field textarea{resize:vertical;min-height:8rem}

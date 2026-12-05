@@ -6,7 +6,7 @@
        cards: [{ title, items: [{ icon, label, value, note, url, copy }] }]
                               one card per entry, one row per item. A row with a url is a link;
                               without one it is plain info. value may be a list (one line each). label/note/copy are optional (note allows Markdown and <br>)
-                              (copy: text for a "Copy" button).
+                              (copy: clicking the row copies this text instead of opening the url).
        form:
          title, text          heading and line above the form
          action               https://docs.google.com/forms/d/e/<FORM_ID>/formResponse
@@ -37,17 +37,23 @@
           {{ $new_tab := and $url (or (in (slice "http" "https") $scheme) (eq (path.Ext $url) ".pdf")) }}
           {{ if and $url (not $scheme) }}{{ $url = $url | relLangURL }}{{ end }}
           {{ $inner := partial "hbx/blocks/contact-page/row-inner.html" . }}
-          <li class="hb-cp-row{{ if $url }} hb-cp-row-link-wrap{{ end }}">
-            {{ if $url }}
+          <li class="hb-cp-row">
+            {{ if .copy }}
+            {{/* Clicking the row copies the text; falls back to the url (mailto) if copying isn't possible. */}}
+            <button type="button" class="hb-cp-row-link hb-cp-row-copy" data-copy="{{ .copy }}" data-href="{{ $url }}" title="Click to copy"
+                    aria-label="Copy {{ .label | default "" }} {{ .copy }}">
+              {{ $inner }}
+              {{ partial "functions/get_icon" (dict "name" "clipboard-document" "attributes" "class='hb-cp-row-ext hb-cp-icon-copy' aria-hidden='true'") }}
+              {{ partial "functions/get_icon" (dict "name" "check" "attributes" "class='hb-cp-row-ext hb-cp-icon-done' aria-hidden='true'") }}
+            </button>
+            <span class="hb-cp-sr" role="status"></span>
+            {{ else if $url }}
             <a class="hb-cp-row-link" href="{{ $url | safeURL }}" {{ if $new_tab }}target="_blank" rel="noopener"{{ end }}>
               {{ $inner }}
-              {{ if and $new_tab (not .copy) }}{{ partial "functions/get_icon" (dict "name" "arrow-up-right" "attributes" "class='hb-cp-row-ext' aria-hidden='true'") }}{{ end }}
+              {{ if $new_tab }}{{ partial "functions/get_icon" (dict "name" "arrow-up-right" "attributes" "class='hb-cp-row-ext' aria-hidden='true'") }}{{ end }}
             </a>
             {{ else }}
             <div class="hb-cp-row-info">{{ $inner }}</div>
-            {{ end }}
-            {{ with .copy }}
-            <button type="button" class="hb-cp-copy" data-copy="{{ . }}" aria-label="Copy {{ . }}">Copy</button>
             {{ end }}
           </li>
           {{ end }}
@@ -64,15 +70,15 @@
       <form class="hb-cp-form" action="{{ . }}" method="POST" novalidate
             data-f-name="{{ $form.fields.name }}" data-f-email="{{ $form.fields.email }}" data-f-message="{{ $form.fields.message }}">
         <label class="hb-cp-field">
-          <span>Name</span>
+          <span>{{ partial "functions/get_icon" (dict "name" "user" "attributes" "class='hb-cp-field-icon' aria-hidden='true'") }}Name</span>
           <input type="text" name="name" autocomplete="name" maxlength="120" required>
         </label>
         <label class="hb-cp-field">
-          <span>Email</span>
+          <span>{{ partial "functions/get_icon" (dict "name" "envelope" "attributes" "class='hb-cp-field-icon' aria-hidden='true'") }}Email</span>
           <input type="email" name="email" autocomplete="email" maxlength="200" required>
         </label>
         <label class="hb-cp-field">
-          <span>Message</span>
+          <span>{{ partial "functions/get_icon" (dict "name" "chat-bubble-left-ellipsis" "attributes" "class='hb-cp-field-icon' aria-hidden='true'") }}Message</span>
           <textarea name="message" rows="6" maxlength="5000" required></textarea>
         </label>
         {{/* Spam trap: hidden from people, often filled in by bots. */}}
@@ -97,11 +103,24 @@
 
 <script>
 (function () {
-  // "Copy" buttons on the cards.
-  document.querySelectorAll(".hb-cp-copy").forEach(function (b) {
+  // Rows that copy on click (e.g. Email): label shows "Copied!" briefly.
+  document.querySelectorAll(".hb-cp-row-copy").forEach(function (b) {
+    var label = b.querySelector(".hb-cp-row-label"), original = label && label.textContent;
+    var status = b.parentElement.querySelector(".hb-cp-sr"), timer;
     b.addEventListener("click", function () {
-      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1800); };
-      if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, function () {});
+      var fallback = function () { if (b.dataset.href) location.href = b.dataset.href; };
+      if (!navigator.clipboard) return fallback();
+      navigator.clipboard.writeText(b.dataset.copy).then(function () {
+        b.classList.add("is-copied");
+        if (label) label.textContent = "Copied!";
+        if (status) status.textContent = "Copied to clipboard";
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          b.classList.remove("is-copied");
+          if (label) label.textContent = original;
+          if (status) status.textContent = "";
+        }, 1800);
+      }, fallback);
     });
   });
 
