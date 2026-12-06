@@ -66,10 +66,12 @@ body {
     scroll-snap-align: end;
   }
 
-  /* Contact + footer fill at least one screen, so on tall screens the Projects
-     section doesn't peek in above the "Let's Connect" bar. 2.5rem = footer line + its margin. */
+  /* Contact fills at least one screen below the navbar: on tall screens the Projects
+     section doesn't peek in above the "Let's Connect" bar, and the copyright footer
+     sits just below the fold (reachable with a little extra scroll, via the
+     .page-footer snap point above). */
   #contact {
-    min-height: calc(100vh - var(--navbar-height, 4.6875rem) - 2.5rem);
+    min-height: calc(100vh - var(--navbar-height, 4.6875rem));
   }
 }
 
