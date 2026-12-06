@@ -58,6 +58,19 @@ body {
   #section-resume-biography-3 {
     scroll-snap-align: none;
   }
+
+  /* The page bottom must be a valid stop too. Otherwise, when the last section
+     plus footer is taller than the screen, scrolling to the bottom snaps back so
+     the section's own bottom edge meets the screen edge, and the footer can't be reached. */
+  html:has(#section-resume-biography-3) .page-footer {
+    scroll-snap-align: end;
+  }
+
+  /* Contact + footer fill at least one screen, so on tall screens the Projects
+     section doesn't peek in above the "Let's Connect" bar. 2.5rem = footer line + its margin. */
+  #contact {
+    min-height: calc(100vh - var(--navbar-height, 4.6875rem) - 2.5rem);
+  }
 }
 
 /* Extra bottom padding so, when snapped to Education, the "Technical Skills"
@@ -628,7 +641,10 @@ body {
 
 /* Contact section (layouts/_partials/hbx/blocks/contact-page), last on the homepage. */
 .hb-cp{max-width:68rem;margin:0 auto;padding:0 1.25rem}
-#contact.hbb-section{padding-top:0 !important}
+#contact.hbb-section{padding-top:0 !important;padding-bottom:2rem !important}
+/* Homepage: Contact is the last section, so drop the stacked gaps below it (page padding + footer margin). */
+html:has(#section-resume-biography-3) .page-body{padding-bottom:0 !important}
+html:has(#section-resume-biography-3) .page-footer > footer{margin-top:0}
 .hb-cp-intro{text-align:center;margin:0 auto 2.5rem}
 .hb-cp-intro:not(:has(.hb-cp-lead)){margin-bottom:1rem}
 /* Full-width title bar, same as Experience/Skills/Projects. */
