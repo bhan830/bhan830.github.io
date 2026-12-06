@@ -95,6 +95,7 @@
         {{ partial "functions/get_icon" (dict "name" "check-circle" "attributes" "class='hb-cp-sent-icon' aria-hidden='true'") }}
         <p class="hb-cp-sent-title">Thanks, your message is on its way.</p>
         <p class="hb-cp-sent-text">I'll reply to the email you gave, usually within a couple of business days.</p>
+        <button type="button" class="hb-cp-again">Send another message</button>
       </div>
     </section>
     {{ end }}
@@ -133,6 +134,16 @@
   var sent = form.parentElement.querySelector(".hb-cp-sent");
   var f = form.elements;
   function showSent() { form.hidden = true; sent.hidden = false; sent.setAttribute("tabindex", "-1"); sent.focus(); }
+
+  // "Send another message": bring back an empty form.
+  sent.querySelector(".hb-cp-again").addEventListener("click", function () {
+    form.reset();
+    err.hidden = true;
+    btn.disabled = false;
+    sent.hidden = true;
+    form.hidden = false;
+    f.name.focus();
+  });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
