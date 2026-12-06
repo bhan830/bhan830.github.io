@@ -1,6 +1,11 @@
 {{/* One row of a contact card (used by block.html): icon, then label / value / note.
-     value may be a list: shown as bullets, so a wrapped item still reads as one. */}}
+     value may be a list: shown as bullets, so a wrapped item still reads as one.
+     status (available | unavailable) shows a coloured dot instead of the icon. */}}
+{{ if .status }}
+<span class="hb-cp-row-icon hb-cp-status hb-cp-status-{{ .status }}" aria-hidden="true"><span class="hb-cp-status-dot"></span></span>
+{{ else }}
 <span class="hb-cp-row-icon">{{ with .icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-5 h-5' aria-hidden='true'") }}{{ end }}</span>
+{{ end }}
 <span class="hb-cp-row-text">
   {{ with .label }}<span class="hb-cp-row-label">{{ . }}</span>{{ end }}
   <span class="hb-cp-row-value">

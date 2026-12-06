@@ -59,6 +59,11 @@ sections:
     content:
       title: Let's Connect
       cards:
+        - title: Status
+          items:
+            - value: Available now
+              note: Open to full-time roles<br>Replies within 1–2 business days<br>Updated Dec 2026
+              status: available   # available (green, pulsing) or unavailable (grey); update when this changes
         - title: Reach me
           items:
             - label: Email
@@ -80,19 +85,12 @@ sections:
                 - Quality Engineering & Assurance
                 - Medical Device Design & Manufacturing
                 - Healthcare Data Analytics
-              note: Full-time Roles | Available Now<br>Replies within 1–2 business days
               icon: briefcase
         - title: Location
           items:
             - value: Seattle, WA
               note: Pacific Northwest preferred<br>Open to On-site and Hybrid Roles<br>Pacific Time (PT)
               icon: map-pin
-        - title: Resume
-          items:
-            - value: View PDF
-              note: Updated Dec 2026
-              url: uploads/resume.pdf
-              icon: document-arrow-down
       form:
         title: Send a message
         action: https://docs.google.com/forms/d/e/1FAIpQLSfQR0Yt_rB9nPYKYYcmHo8peKbkBoG3O-WfrkEw27A9iMsU1w/formResponse
