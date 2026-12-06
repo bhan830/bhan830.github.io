@@ -80,7 +80,7 @@ sections:
                 - Quality engineering
                 - Medical device development
                 - Healthcare data analytics
-              note: Full-time and internships<br>Replies within 1–2 business days
+              note: Full-time Roles | Available Now<br>Replies within 1–2 business days
               icon: briefcase
         - title: Location
           items:
