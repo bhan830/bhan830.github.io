@@ -85,7 +85,7 @@ sections:
         - title: Location
           items:
             - value: Seattle, WA
-              note: Pacific Northwest preferred<br>On-site or hybrid<br>Pacific Time (PT)
+              note: Pacific Northwest preferred<br>Open to On-site and Hybrid Roles<br>Pacific Time (PT)
               icon: map-pin
         - title: Resume
           items:

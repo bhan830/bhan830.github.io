@@ -640,7 +640,7 @@ body {
 .hb-contact-icon{width:1.125rem;height:1.125rem;flex-shrink:0}
 
 /* Contact section (layouts/_partials/hbx/blocks/contact-page), last on the homepage. */
-.hb-cp{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+.hb-cp{max-width:75rem;margin:0 auto;padding:0 1.25rem}
 #contact.hbb-section{padding-top:0 !important;padding-bottom:2rem !important}
 /* Homepage: Contact is the last section, so drop the stacked gaps below it (page padding + footer margin). */
 html:has(#section-resume-biography-3) .page-body{padding-bottom:0 !important}
