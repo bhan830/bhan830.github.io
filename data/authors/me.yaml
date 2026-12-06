@@ -63,7 +63,7 @@ education:
     start: September 2021
     end: June 2025
     gpa: "3.47"
-    summary: Minor in Applied Mathematics
+    summary: "Minor in Applied Mathematics<br>Member, Biomedical Engineering Society (BMES)"
     courses:
       - "BIOEN 217: Introduction to MATLAB Fundamentals"
       - "BIOEN 316: Signals and Sensors"
