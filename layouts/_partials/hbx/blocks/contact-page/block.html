@@ -65,7 +65,10 @@
     {{/* Message form */}}
     {{ with $form.action }}
     <section class="hb-cp-form-card" aria-labelledby="hb-cp-form-title">
-      <h2 id="hb-cp-form-title" class="hb-cp-form-title">{{ $form.title | default "Send a message" }}</h2>
+      <h2 id="hb-cp-form-title" class="hb-cp-form-title">
+        <span class="hb-cp-form-title-icon">{{ partial "functions/get_icon" (dict "name" "chat-bubble-left-right" "attributes" "class='w-5 h-5' aria-hidden='true'") }}</span>
+        <span>{{ $form.title | default "Send a Message" }}</span>
+      </h2>
       {{ with $form.text }}<p class="hb-cp-form-text">{{ . }}</p>{{ end }}
       <form class="hb-cp-form" action="{{ . }}" method="POST" novalidate
             data-f-name="{{ $form.fields.name }}" data-f-email="{{ $form.fields.email }}" data-f-message="{{ $form.fields.message }}">

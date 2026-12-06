@@ -92,7 +92,7 @@ sections:
               note: Pacific Northwest preferred<br>Open to on-site and hybrid roles<br>Pacific Time (PT)
               icon: map-pin
       form:
-        title: Send a message
+        title: Send a Message
         action: https://docs.google.com/forms/d/e/1FAIpQLSfQR0Yt_rB9nPYKYYcmHo8peKbkBoG3O-WfrkEw27A9iMsU1w/formResponse
         fields:
           name: entry.1136842921

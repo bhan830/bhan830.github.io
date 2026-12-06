@@ -734,7 +734,12 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin-top:0}
 .hb-cp-form-card{background:#fff;border:1px solid var(--color-gray-200,#e5e7eb);border-radius:1rem;padding:1.75rem;
   box-shadow:0 10px 30px -14px rgb(15 23 42 / .25)}
 .dark .hb-cp-form-card{background:rgb(255 255 255 / .03);border-color:rgb(255 255 255 / .08);box-shadow:none}
-.hb-cp-form-title{font-size:1.375rem;font-weight:700;margin:0 0 1.25rem;color:var(--color-gray-900,#111827)}
+.hb-cp-form-title{display:flex;align-items:center;gap:.875rem;font-size:1.625rem;line-height:1.2;font-weight:700;letter-spacing:-.01em;
+  margin:0 0 1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--color-gray-200,#e5e7eb);color:var(--color-gray-900,#111827)}
+.dark .hb-cp-form-title{border-bottom-color:rgb(255 255 255 / .08)}
+.hb-cp-form-title-icon{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border-radius:.625rem;
+  background:var(--color-primary-50,#eef2ff);color:var(--color-primary-600)}
+.dark .hb-cp-form-title-icon{background:rgb(255 255 255 / .06);color:var(--color-primary-300)}
 .dark .hb-cp-form-title{color:#fff}
 .hb-cp-form-text{margin:.25rem 0 1.25rem;color:var(--color-gray-500,#6b7280)}
 .dark .hb-cp-form-text{color:var(--color-gray-400,#9ca3af)}
