@@ -627,6 +627,8 @@ body {
    degree title leaves room for it. The date sits under the location (block.html). */
 #education .hb-edu-gpa{position:absolute;top:1rem;right:1rem}
 #education .hb-edu-title{padding-right:6.5rem}
+/* One line when the card is wide enough; otherwise wrap evenly (e.g. after "Bioengineering:") rather than orphaning a word. */
+#education h3{text-wrap:balance}
 @media (min-width:1024px){
   #education .hb-edu-gpa{top:1.5rem;right:1.5rem}
 }
