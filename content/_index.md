@@ -77,9 +77,9 @@ sections:
         - title: Career interests
           items:
             - value:
-                - Quality engineering
-                - Medical device development
-                - Healthcare data analytics
+                - Quality Engineering & Assurance
+                - Medical Device Design & Manufacturing
+                - Healthcare Data Analytics
               note: Full-time Roles | Available Now<br>Replies within 1–2 business days
               icon: briefcase
         - title: Location

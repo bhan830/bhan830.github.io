@@ -1,10 +1,10 @@
 {{/* One row of a contact card (used by block.html): icon, then label / value / note.
-     value may be a list: one line each. */}}
+     value may be a list: shown as bullets, so a wrapped item still reads as one. */}}
 <span class="hb-cp-row-icon">{{ with .icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-5 h-5' aria-hidden='true'") }}{{ end }}</span>
 <span class="hb-cp-row-text">
   {{ with .label }}<span class="hb-cp-row-label">{{ . }}</span>{{ end }}
   <span class="hb-cp-row-value">
-    {{- if reflect.IsSlice .value }}{{ delimit (apply .value "htmlEscape" ".") "<br>" | safeHTML }}
+    {{- if reflect.IsSlice .value }}<span class="hb-cp-row-list">{{ range .value }}<span>{{ . }}</span>{{ end }}</span>
     {{- else }}{{ replace (.value | htmlEscape) "@" "<wbr>@" | safeHTML }}{{ end -}}
   </span>{{/* <wbr>: long emails may break before the @ on phones */}}
   {{ with .note }}<span class="hb-cp-row-note">{{ . | markdownify }}</span>{{ end }}{{/* note allows Markdown and <br> */}}

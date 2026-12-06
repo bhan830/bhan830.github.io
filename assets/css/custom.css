@@ -689,6 +689,10 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin-top:0}
 .dark .hb-cp-row-note{color:var(--color-gray-400,#9ca3af)}
 .hb-cp-row-info .hb-cp-row-value,.hb-cp-row-note{text-wrap:balance}
 @media (max-width:639.98px){.hb-cp-row-link .hb-cp-row-value{white-space:normal}}
+.hb-cp-row-list{display:flex;flex-direction:column;gap:.25rem;margin-bottom:.25rem}
+.hb-cp-row-list > span{position:relative;padding-left:.9rem;text-wrap:balance}
+.hb-cp-row-list > span::before{content:"";position:absolute;left:0;top:calc(.7em - .175rem);width:.35rem;height:.35rem;border-radius:50%;background:var(--color-primary-500)}
+.dark .hb-cp-row-list > span::before{background:var(--color-primary-300)}
 .hb-cp-row-ext{flex-shrink:0;width:1rem;height:1rem;color:var(--color-gray-400,#9ca3af)}
 .hb-cp-row-copy{width:100%;font:inherit;text-align:left;background:none;border:0;cursor:pointer}
 .hb-cp-row-copy .hb-cp-icon-done,.hb-cp-row-copy.is-copied .hb-cp-icon-copy{display:none}
