@@ -62,7 +62,7 @@ sections:
         - title: Status
           items:
             - value: Available now
-              note: Open to full-time roles<br>Replies within 1–2 business days<br>Updated Dec 2026
+              note: Open to full-time roles<br>Replies within 1–2 business days
               status: available   # available (green, pulsing) or unavailable (grey); update when this changes
         - title: Reach me
           items:
