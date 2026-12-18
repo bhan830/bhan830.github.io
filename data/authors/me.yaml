@@ -83,12 +83,12 @@ experience:
     location: Seattle, WA
     start: September 2024
     summary: |
-      - Lead the company's customer service department, investigating and closing 200+ product complaints per quarter from first customer contact through root cause investigation, RMA/CCR documentation, and resolution
-      - Write nonconformance reports and lead investigations that inform product disposition under an ISO 13485 QMS
+      - Lead the company's customer service department, investigating and closing 200+ product complaints per quarter, managing each case from first customer contact through root cause investigation, RMA/CCR documentation, and resolution
+      - Investigate nonconforming products, write nonconformance reports, and lead investigations that inform product disposition decisions under an ISO 13485 quality management system
       - Analyze quality, procurement, and customer complaint data to identify trends, surface continuous improvement opportunities, and inform management decisions
       - Conduct routine surveillance audits to verify compliance with internal quality standards and SOPs
-      - Built three interactive Tableau dashboards integrating 1,000+ purchase and supply records for quality reporting
-      - Automate customer service logging and reporting workflows in Excel/VBA, reducing manual data entry
+      - Built three interactive Tableau dashboards integrating 1,000+ purchase and supply records, giving management a consolidated view for quality reporting
+      - Automate customer service logging and reporting workflows in Excel/VBA, reducing manual data entry and keeping complaint records consistent
       - Mentor new interns on logging procedures, data analysis, and quality management practices to improve team efficiency and knowledge transfer
 
   - role: Lead Teaching Assistant
@@ -97,11 +97,12 @@ experience:
     start: January 2024
     end: June 2026
     summary: |
-      - Led undergraduate lectures and co-developed coursework for MATLAB programming (BIOEN 217: Introduction to MATLAB Fundamentals) and bioengineering design (BIOEN 400: Fundamentals of Bioengineering Design)
-      - Mentored eight student engineering teams through quarter-long healthcare design projects, guiding problem definition, research methods, solution development, and technical presentations
+      - Led undergraduate lectures and co-developed coursework on MATLAB programming, data analysis, and visualization for bioengineering students (BIOEN 217: Introduction to MATLAB Fundamentals)
+      - Mentored eight student engineering teams through quarter-long healthcare design projects, guiding problem definition, research methods, solution development, and technical presentations (BIOEN 400: Fundamentals of Bioengineering Design)
       - Held 150+ office hours and one-on-one appointments to support student learning and troubleshoot coursework
       - Provided timely and constructive feedback to students through grading quizzes, homework assignments, and projects
-      - Revised homework assignments, created instructional walkthroughs, and improved Canvas modules in collaboration with the teaching staff
+      - Collaborated with teaching staff to develop course content and improve Canvas modules
+      - Revised homework assignments, created instructional walkthroughs, and contributed resources to strengthen student understanding
 
   - role: Engineering Services Intern
     org: UW Facilities
@@ -110,8 +111,8 @@ experience:
     end: June 2025
     summary: |
       - Maintained document control for 190K+ engineering records, including University of Washington building schematics and safety documents, improving data consistency and retrieval
-      - Developed a Python script to automate logging and metadata extraction, streamlining data entry workflows
-      - Established metadata tagging procedures to ensure database integrity and support efficient document retrieval
+      - Developed a Python script to automate document logging and metadata extraction, streamlining data entry workflows and reducing manual effort
+      - Established metadata tagging procedures to ensure database integrity, support efficient document retrieval, and maintain record quality
       - Collaborated with engineering professionals to optimize document management processes and improve the efficiency of technical information retrieval
 
   - role: SummerWorks Engineering Intern
@@ -120,9 +121,9 @@ experience:
     start: June 2023
     end: August 2023
     summary: |
-      - Improved accessibility of engineering records by designing a VBA-based tool managing 500+ pipe data entries
-      - Reduced manual engineering calculations by implementing Excel-based automation for pump curve and hydraulic analysis
-      - Annotated pump station schematics, creating structured engineering records that improved document traceability and facilitated future maintenance and infrastructure planning
+      - Improved accessibility of engineering records by designing a VBA-based tool that organized and standardized 500+ pipe data entries, making them easier for engineering teams to search
+      - Reduced manual engineering calculations by implementing Excel-based automation for pump curve and hydraulic analysis, improving the accuracy and reproducibility of engineering evaluations
+      - Annotated pump station schematics, creating structured engineering records that improved document traceability and supported future maintenance and infrastructure planning
 
 skills:
   - name: Quality & Regulatory
