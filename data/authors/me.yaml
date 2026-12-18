@@ -83,13 +83,13 @@ experience:
     location: Seattle, WA
     start: September 2024
     summary: |
-      - Managing customer service and investigating customer complaints on product issues, contacting customers directly, and creating RMA/CCR records to drive each case to closure
-      - Investigating nonconforming products and developing nonconformance reports to support disposition decisions
-      - Analyzing quality, procurement, and customer service data, including complaints, to identify continuous improvement opportunities and inform management decisions
-      - Conducting routine surveillance audits to verify compliance with internal quality standards and SOPs
-      - Building three interactive Tableau dashboards integrating 1,000+ purchase and supply records for quality reporting
-      - Automating customer service logging and reporting workflows in Excel/VBA, reducing manual data entry
-      - Mentored new interns on logging procedures, data analysis, and quality management practices to improve team efficiency and knowledge transfer
+      - Lead the company's customer service department, investigating and closing 200+ product complaints per quarter from first customer contact through root cause investigation, RMA/CCR documentation, and resolution
+      - Write nonconformance reports and lead investigations that inform product disposition under an ISO 13485 QMS
+      - Analyze quality, procurement, and customer complaint data to identify trends, surface continuous improvement opportunities, and inform management decisions
+      - Conduct routine surveillance audits to verify compliance with internal quality standards and SOPs
+      - Built three interactive Tableau dashboards integrating 1,000+ purchase and supply records for quality reporting
+      - Automate customer service logging and reporting workflows in Excel/VBA, reducing manual data entry
+      - Mentor new interns on logging procedures, data analysis, and quality management practices to improve team efficiency and knowledge transfer
 
   - role: Lead Teaching Assistant
     org: UW Bioengineering Department
@@ -97,32 +97,31 @@ experience:
     start: January 2024
     end: June 2026
     summary: |
-      - Mentored eight student design teams through quarter-long healthcare engineering projects, guiding problem definition, research methods, solution development, and technical presentations (BIOEN 400: Fundamentals of Bioengineering Design)
-      - Led instructional sessions on MATLAB programming, data analysis, and visualization for undergraduate bioengineering students (BIOEN 217: Introduction to MATLAB Fundamentals)
-      - Held 150+ hours of office hours and one-on-one appointments to support student learning and troubleshoot coursework
+      - Led undergraduate lectures and co-developed coursework for MATLAB programming (BIOEN 217: Introduction to MATLAB Fundamentals) and bioengineering design (BIOEN 400: Fundamentals of Bioengineering Design)
+      - Mentored eight student engineering teams through quarter-long healthcare design projects, guiding problem definition, research methods, solution development, and technical presentations
+      - Held 150+ office hours and one-on-one appointments to support student learning and troubleshoot coursework
       - Provided timely and constructive feedback to students through grading quizzes, homework assignments, and projects
-      - Collaborated with teaching staff to develop course content and improve Canvas modules
-      - Revised homework assignments, created instructional walkthroughs, and contributed resources to enhance student understanding
+      - Revised homework assignments, created instructional walkthroughs, and improved Canvas modules in collaboration with the teaching staff
 
   - role: Engineering Services Intern
     org: UW Facilities
     location: Seattle, WA
     start: September 2024
     end: June 2025
-    summary: | 
-      - Developed a Python script to automate document logging and metadata extraction, streamlining engineering workflows and reducing manual data entry
-      - Organized and maintained large structured datasets (190k+ records) of University of Washington building schematics, safety documents, and engineering records to improve data consistency
-      - Established tagging procedures for metadata information to ensure database integrity, support efficient document retrieval, and maintain database quality
+    summary: |
+      - Maintained document control for 190K+ engineering records, including University of Washington building schematics and safety documents, improving data consistency and retrieval
+      - Developed a Python script to automate logging and metadata extraction, streamlining data entry workflows
+      - Established metadata tagging procedures to ensure database integrity and support efficient document retrieval
       - Collaborated with engineering professionals to optimize document management processes and improve the efficiency of technical information retrieval
 
-  - role: Summerworks Engineering Intern
+  - role: SummerWorks Engineering Intern
     org: City of Portland, Bureau of Environmental Services
     location: Portland, OR
     start: June 2023
     end: August 2023
-    summary: | 
-      - Developed a VBA-based engineering records management tool that organized and standardized 500+ piping data entries, improving data searchability for engineering teams
-      - Designed Excel automation tools to perform pump curve calculations and hydraulic analyses, reducing manual computation time and improving the accuracy and reproducibility of engineering evaluations
+    summary: |
+      - Improved accessibility of engineering records by designing a VBA-based tool managing 500+ pipe data entries
+      - Reduced manual engineering calculations by implementing Excel-based automation for pump curve and hydraulic analysis
       - Annotated pump station schematics, creating structured engineering records that improved document traceability and facilitated future maintenance and infrastructure planning
 
 skills:

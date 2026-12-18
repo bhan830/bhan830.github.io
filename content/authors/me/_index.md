@@ -20,7 +20,7 @@ education:
   - area: Master of Applied Bioengineering
     institution: University of Washington
     date_end: 2026-06-30
-    summary: GPA 3.96 · Annual Dean's List
+    summary: GPA 3.94 · Annual Dean's List
   - area: BS Bioengineering — Data Science
     institution: University of Washington
     date_end: 2025-06-30
