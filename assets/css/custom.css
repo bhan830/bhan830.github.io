@@ -788,31 +788,29 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .hb-cp-again:focus-visible{outline:2px solid var(--color-primary-500);outline-offset:2px;border-radius:.375rem}
 .dark .hb-cp-again{color:var(--color-primary-300)}
 
-/* Hero: Seattle skyline (assets/media/hero-seattle.webp, set as --hero-bg by
-   layouts/_partials/hbx/blocks/resume-biography-3/block.html). The skyline has a
-   transparent background, so it sits at full width along the bottom of the hero
-   and a soft sky gradient fills everything above it at any height. */
+/* Hero: Seattle night skyline (assets/media/hero-seattle.webp, set as --hero-bg by
+   layouts/_partials/hbx/blocks/resume-biography-3/block.html). On tall stacked
+   mobile layouts the art is pinned to the bottom at full width and the sky's top
+   color (#0b1539) fills the space above, instead of zooming way in. */
 .hero-skyline {
-  background-image: var(--hero-bg), linear-gradient(to bottom, #f4f8ff, #d9e8ff 70%, #eaf2ff);
+  background-color: #0b1539;
+  background-image: var(--hero-bg);
   background-repeat: no-repeat;
-  background-position: center bottom, center;
-  background-size: 100% auto, cover;
+  background-position: center bottom;
+  background-size: 100% auto;
   /* Leave room under the cards so the skyline stays visible. */
   padding-bottom: clamp(6rem, 30vw, 12rem) !important;
 }
 @media (min-width: 768px) {
   .hero-skyline {
+    background-size: cover;
     padding-bottom: clamp(5rem, 8vw, 8rem) !important;
   }
 }
-/* Dark mode: night sky, and the bright blue skyline dimmed so it doesn't glare. */
+/* Night scene already; dim it slightly so it sits with the dark theme. */
 .dark .hero-skyline {
-  background-image:
-    linear-gradient(rgb(3 7 18 / .5), rgb(3 7 18 / .5)),
-    var(--hero-bg),
-    linear-gradient(to bottom, #0b1330, #16244d 70%, #111a38);
-  background-position: center, center bottom, center;
-  background-size: cover, 100% auto, cover;
+  background-color: #08102b; /* #0b1539 under the 25% overlay */
+  background-image: linear-gradient(rgb(3 7 18 / .25), rgb(3 7 18 / .25)), var(--hero-bg);
 }
 
 /* Frosted cards: the left column is one floating banner, and the
