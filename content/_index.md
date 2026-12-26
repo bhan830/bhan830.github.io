@@ -82,8 +82,8 @@ sections:
         - title: Career interests
           items:
             - value:
-                - Quality Engineering & Assurance
-                - Medical Device Design & Manufacturing
+                - Medical Device Quality Engineering
+                - Clinical AI Validation & Testing
                 - Healthcare Data Analytics
               icon: briefcase
         - title: Location
