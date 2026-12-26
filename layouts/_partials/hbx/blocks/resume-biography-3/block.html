@@ -82,13 +82,14 @@
   {{ end }}
 {{ end }}
 
-<div class="resume-biography py-8 px-4 sm:py-12 md:py-16 lg:py-24 xl:py-32 relative overflow-hidden">
+{{ $hero_bg := resources.Get "media/hero-seattle.webp" }}
+<div class="resume-biography hero-skyline py-8 px-4 sm:py-12 md:py-16 lg:py-24 xl:py-32 relative overflow-hidden"{{ with $hero_bg }} style="--hero-bg: url('{{ (. | fingerprint).RelPermalink }}');"{{ end }}>
   {{/* Add subtle top gradient for navbar transition */}}
   <div class="max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
       
       {{/* Left Column: Flexible span */}}
-      <div class="md:col-span-4 flex flex-col items-center text-center space-y-6 md:space-y-8">
+      <div class="md:col-span-4 hero-card hero-banner p-6 sm:p-8 flex flex-col items-center text-center space-y-6 md:space-y-8">
         
         {{/* Banner Image */}}
         {{ $img := "" }}
@@ -381,7 +382,7 @@
       </div>
 
       {{/* Right Column: Flexible span */}}
-      <div class="md:col-span-8">
+      <div class="md:col-span-8 space-y-6 md:space-y-8">
 
         {{/* Bio Section */}}
         {{ $bio_content := "" }}
@@ -393,7 +394,7 @@
           {{ with $profile.bio }}{{ $bio_content = printf "%v" . | emojify | $page.RenderString }}{{ end }}
         {{ end }}
         {{ with $bio_content }}
-        <div class="mb-12">
+        <div class="hero-card p-6 sm:p-8">
           <div class="flex items-center gap-4 mb-8">
             <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
               {{ partial "functions/get_icon" (dict "name" "identification" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
@@ -427,7 +428,7 @@
           {{ $interests = slice $interests_raw }}
         {{ end }}
         {{ if gt (len $interests) 0 }}
-        <div>
+        <div class="hero-card p-6 sm:p-8">
           <div class="flex items-center gap-4 mb-8">
             <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
               {{ partial "functions/get_icon" (dict "name" "sparkles" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
