@@ -2,28 +2,15 @@
   padding-bottom: 100px !important;
 }
 
-/* Extend gradient mesh across the full page, remove per-section white backgrounds */
+/* One solid page background (same light gray as the hero); cards stay white. */
 body {
-  background-color: var(--hb-color-background) !important;
-  background-image: linear-gradient(
-    to bottom right,
-    color-mix(in srgb, var(--color-primary-500) 20%, transparent),
-    transparent 50%,
-    color-mix(in srgb, var(--color-secondary-500) 20%, transparent)
-  ) !important;
-  background-attachment: scroll !important;
+  background-color: #f6f7f9 !important;
+  background-image: none !important;
   /* clip (not hidden) trims the 100vw title bars' scrollbar-width overhang
      without creating a scroll container, so position: sticky keeps working. */
   overflow-x: clip;
 }
 
-/* Fixed backgrounds are ignored/janky on iOS Safari and costly on phones;
-   keep the fixed gradient for md+ only. */
-@media (min-width: 768px) {
-  body {
-    background-attachment: fixed !important;
-  }
-}
 
 .home-section-bg {
   background-color: transparent !important;
@@ -75,15 +62,12 @@ body {
   }
 }
 
-/* Extra bottom padding so, when snapped to Education, the "Technical Skills"
-   header from the next section doesn't peek into view at the bottom of the viewport. */
-#education {
-  padding-bottom: 7rem;
-}
-
-/* Remove top padding so the title bar sits flush at the section top */
+/* Even rhythm: every section starts 3rem above its heading, and none adds
+   extra space at the bottom (the old 7rem under Education and the
+   fill-a-screen Projects section left big uneven gaps). */
 #experience, #skills, #projects {
-  padding-top: 0 !important;
+  padding-top: 4rem !important;
+  padding-bottom: 0 !important;
 }
 
 /* Bio/hero section only — id and class below are unique to the homepage's
@@ -146,29 +130,7 @@ body {
   filter: invert(1);
 }
 
-/* Full-width colored title bar, tracks active theme.
-   calc(-50vw + 50%) breaks out of any centered container regardless of max-width.
-   align-self: flex-start anchors the item to the container's left edge so the
-   calc lands correctly even when the parent uses items-center. */
-#experience h2,
-#skills h2 {
-  background-color: var(--color-primary-500);
-  color: white !important;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  box-sizing: border-box;
-  padding: 1rem 2rem;
-  margin-bottom: 1.5rem;
-  text-align: center;
-  letter-spacing: 0.05em;
-}
 
-/* tech-stack's h2 is text-3xl sm:text-4xl in the vendor block, while
-   Experience/Education/Projects titles stay at text-3xl with no responsive
-   bump. Pin Skills to the same fixed size so all section titles match. */
-#skills h2 {
-  font-size: 1.875rem !important;
-}
 
 /* Compact 3×2 skills grid so the whole section fits one viewport. Category
    wrappers become panels, and each tile becomes an icon-and-label chip. Two
@@ -276,18 +238,6 @@ body {
   }
 }
 
-#projects .mb-6.text-3xl {
-  align-self: flex-start;
-  background-color: var(--color-primary-500);
-  color: white;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  box-sizing: border-box;
-  padding: 1rem 2rem;
-  margin-bottom: 1.5rem;
-  text-align: center;
-  letter-spacing: 0.05em;
-}
 
 @media (min-width: 768px) {
   /* Project cards: match the width of the skills section */
@@ -295,19 +245,6 @@ body {
     max-width: 75vw !important;
   }
 
-  /* Fill one screen below the navbar (like #skills), with the cards centred
-     vertically under the title bar, so the Contact bar doesn't peek in. */
-  #projects {
-    display: flex;
-    flex-direction: column;
-    min-height: calc(100vh - var(--navbar-height, 4.6875rem));
-    padding-bottom: 1.5rem !important;
-  }
-  /* The cards wrapper (the title wrapper also has px-6, hence :not). */
-  #projects > .flex.flex-col.items-center.px-6:not(.max-w-prose) {
-    flex: 1;
-    justify-content: center;
-  }
 }
 
 /* Social link tooltips */
@@ -648,15 +585,12 @@ body {
 
 /* Contact section (layouts/_partials/hbx/blocks/contact-page), last on the homepage. */
 .hb-cp{max-width:75rem;margin:0 auto;padding:0 1.25rem}
-#contact.hbb-section{padding-top:0 !important;padding-bottom:1.25rem !important}
+#contact.hbb-section{padding-top:4rem !important;padding-bottom:1.25rem !important}
 /* Homepage: Contact is the last section, so drop the stacked gaps below it (page padding + footer margin). */
 html:has(#section-resume-biography-3) .page-body{padding-bottom:0 !important}
 html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;font-size:.75rem;line-height:1.25rem}
 .hb-cp-intro{text-align:center;margin:0 auto 2.5rem}
 .hb-cp-intro:not(:has(.hb-cp-lead)){margin-bottom:1rem}
-/* Full-width title bar, same as Experience/Skills/Projects. */
-.hb-cp-title{background-color:var(--color-primary-500);color:#fff;width:100vw;margin:0 0 1.5rem calc(-50vw + 50%);
-  box-sizing:border-box;padding:1rem 2rem;text-align:center;letter-spacing:.05em;font-size:1.875rem;line-height:2.25rem;font-weight:700}
 .hb-cp-lead{max-width:52rem;text-wrap:balance;margin:0 auto;font-size:1.125rem;line-height:1.65;color:var(--color-gray-600,#4b5563)}
 .dark .hb-cp-lead{color:var(--color-gray-400,#9ca3af)}
 .hb-cp-lead p{margin:0}
@@ -793,8 +727,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 
 /* Hero: plain surface, no image or cards. A light gray band sets it apart from
    the white Work Experience section below; a thin divider splits the columns. */
-.hb-hero { background-color: #f6f7f9; }
-.dark .hb-hero { background-color: #0b0f17; }
+.hb-hero { background-color: transparent; }
 
 .hb-hero .avatar { box-shadow: 0 0 0 1px rgb(17 24 39 / .08); }
 .dark .hb-hero .avatar { box-shadow: 0 0 0 1px rgb(255 255 255 / .1); }
@@ -889,3 +822,56 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .hero-right > * + * { margin-top: 2rem !important; }
   .hb-hero .bio-text { font-size: 1.0625rem; line-height: 1.7; }
 }
+
+/* Section headings: same style as the hero's subtitles, one size up. Bold dark
+   title, icon tile (as in the Contact rows), accent rule across the content
+   width. The icon is a mask (::after) over the tile (::before), so both follow
+   the theme's primary color. */
+.dark body { background-color: #0b0f17 !important; }
+#experience h2.text-3xl, #skills h2, #projects .mb-6.text-3xl, .hb-cp-title {
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 2rem !important;
+  padding: .25rem 0 .875rem 3.75rem !important;
+  text-align: left !important;
+  font-size: 1.875rem !important;
+  line-height: 2.75rem !important;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--color-gray-900, #111827) !important;
+  background: linear-gradient(var(--color-primary-600), var(--color-primary-600)) left bottom / 100% 3px no-repeat;
+}
+.dark :is(#experience h2.text-3xl, #skills h2, #projects .mb-6.text-3xl, .hb-cp-title) {
+  color: #fff !important;
+  background-image: linear-gradient(var(--color-primary-400), var(--color-primary-400));
+}
+#experience h2.text-3xl::before, #skills h2::before, #projects .mb-6.text-3xl::before, .hb-cp-title::before {
+  content: ""; position: absolute; left: 0; top: .25rem;
+  width: 2.75rem; height: 2.75rem; border-radius: .75rem;
+  background: var(--color-primary-50, #eef2ff);
+}
+.dark #experience h2.text-3xl::before, .dark #skills h2::before, .dark #projects .mb-6.text-3xl::before, .dark .hb-cp-title::before { background: rgb(255 255 255 / .06); }
+#experience h2.text-3xl::after, #skills h2::after, #projects .mb-6.text-3xl::after, .hb-cp-title::after {
+  content: ""; position: absolute; left: .625rem; top: .875rem;
+  width: 1.5rem; height: 1.5rem;
+  background-color: var(--color-primary-600);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: contain; mask-size: contain;
+}
+.dark #experience h2.text-3xl::after, .dark #skills h2::after, .dark #projects .mb-6.text-3xl::after, .dark .hb-cp-title::after { background-color: var(--color-primary-300); }
+#experience h2.text-3xl::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18c-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48 48 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A24 24 0 0 1 12 15.75a24 24 0 0 1-7.577-1.22a2 2 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48 48 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a49 49 0 0 0-7.5 0M12 12.75h.008v.008H12z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18c-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48 48 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A24 24 0 0 1 12 15.75a24 24 0 0 1-7.577-1.22a2 2 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48 48 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a49 49 0 0 0-7.5 0M12 12.75h.008v.008H12z'/%3E%3C/svg%3E"); }
+#education h2.text-3xl::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4.26 10.147a60 60 0 0 0-.491 6.347A48.6 48.6 0 0 1 12 20.904a48.6 48.6 0 0 1 8.232-4.41a61 61 0 0 0-.491-6.347m-15.482 0a51 51 0 0 0-2.658-.813A60 60 0 0 1 12 3.493a60 60 0 0 1 10.399 5.84q-1.345.372-2.658.814m-15.482 0A51 51 0 0 1 12 13.489a50.7 50.7 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m0 0v-3.675A55 55 0 0 1 12 8.443m-7.007 11.55A5.98 5.98 0 0 0 6.75 15.75v-1.5'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M4.26 10.147a60 60 0 0 0-.491 6.347A48.6 48.6 0 0 1 12 20.904a48.6 48.6 0 0 1 8.232-4.41a61 61 0 0 0-.491-6.347m-15.482 0a51 51 0 0 0-2.658-.813A60 60 0 0 1 12 3.493a60 60 0 0 1 10.399 5.84q-1.345.372-2.658.814m-15.482 0A51 51 0 0 1 12 13.489a50.7 50.7 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5a.75.75 0 0 0 0 1.5m0 0v-3.675A55 55 0 0 1 12 8.443m-7.007 11.55A5.98 5.98 0 0 0 6.75 15.75v-1.5'/%3E%3C/svg%3E"); }
+#skills h2::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M11.42 15.17L17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14q.19.017.384.017a4.5 4.5 0 0 0 4.102-6.352l-3.276 3.276a3 3 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M11.42 15.17L17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14q.19.017.384.017a4.5 4.5 0 0 0 4.102-6.352l-3.276 3.276a3 3 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008z'/%3E%3C/svg%3E"); }
+#projects .mb-6.text-3xl::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M3.75 9.776q.168-.026.344-.026h15.812q.176 0 .344.026m-16.5 0a2.25 2.25 0 0 0-1.883 2.542l.857 6a2.25 2.25 0 0 0 2.227 1.932H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-1.883-2.542m-16.5 0V6A2.25 2.25 0 0 1 6 3.75h3.879a1.5 1.5 0 0 1 1.06.44l2.122 2.12a1.5 1.5 0 0 0 1.06.44H18A2.25 2.25 0 0 1 20.25 9v.776'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M3.75 9.776q.168-.026.344-.026h15.812q.176 0 .344.026m-16.5 0a2.25 2.25 0 0 0-1.883 2.542l.857 6a2.25 2.25 0 0 0 2.227 1.932H19.05a2.25 2.25 0 0 0 2.227-1.932l.857-6a2.25 2.25 0 0 0-1.883-2.542m-16.5 0V6A2.25 2.25 0 0 1 6 3.75h3.879a1.5 1.5 0 0 1 1.06.44l2.122 2.12a1.5 1.5 0 0 0 1.06.44H18A2.25 2.25 0 0 1 20.25 9v.776'/%3E%3C/svg%3E"); }
+.hb-cp-title::after { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75'/%3E%3C/svg%3E"); }
+
+/* Headings line up with each section's content instead of sitting in a
+   narrow centered column. */
+#skills .text-center:has(> h2) { text-align: left; }
+#projects > .flex.flex-col.items-center.max-w-prose { align-items: stretch; max-width: 64rem; width: 100%; }
+@media (min-width: 768px) {
+  #projects > .flex.flex-col.items-center.max-w-prose { max-width: 75vw; }
+}
+.hb-cp-intro { text-align: left; }
