@@ -402,7 +402,7 @@
                 {{ $about_heading = $about_heading_raw }}
               {{ end }}
             {{ end }}
-          <h2 class="hero-heading">{{ $about_heading }}</h2>
+          <h2 class="hero-heading"><span class="hero-heading-icon">{{ partial "functions/get_icon" (dict "name" "user" "attributes" "class='w-5 h-5' aria-hidden='true'") }}</span>{{ $about_heading }}</h2>
           <div class="prose prose-lg dark:prose-invert text-gray-800 dark:text-gray-200 text-base sm:text-lg leading-relaxed">
             <div class="bio-text" {{ if $bio_style }}{{ (printf "style=\"%s\"" $bio_style) | safeHTMLAttr }}{{ end }}>
               {{ . }}
@@ -429,7 +429,7 @@
                 {{ $interests_heading = $interests_heading_raw }}
               {{ end }}
             {{ end }}
-          <h3 class="hero-heading">{{ $interests_heading | markdownify }}</h3>
+          <h3 class="hero-heading"><span class="hero-heading-icon">{{ partial "functions/get_icon" (dict "name" "light-bulb" "attributes" "class='w-5 h-5' aria-hidden='true'") }}</span>{{ $interests_heading | markdownify }}</h3>
           <ul class="hero-interests">
             {{ range $interests }}
             {{ $interest := strings.TrimSpace (printf "%v" .) }}

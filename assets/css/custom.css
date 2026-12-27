@@ -819,6 +819,14 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   color: var(--color-gray-900, #111827);
   background: linear-gradient(var(--color-primary-600), var(--color-primary-600)) left bottom / 100% 3px no-repeat;
 }
+/* Icon tile matches the Contact section's row icons (.hb-cp-row-icon). */
+.hero-heading { display: flex; align-items: center; gap: .75rem; }
+.hero-heading-icon {
+  flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; border-radius: .625rem;
+  background: var(--color-primary-50, #eef2ff); color: var(--color-primary-600);
+}
+.dark .hero-heading-icon { background: rgb(255 255 255 / .06); color: var(--color-primary-300); }
 .dark .hero-heading {
   color: #fff;
   background-image: linear-gradient(var(--color-primary-400), var(--color-primary-400));
@@ -863,8 +871,8 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: 2.5rem !important;
-    padding-bottom: 2.5rem !important;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
   }
   .hb-hero > .max-w-7xl { width: 100%; }
   .hb-hero .grid { align-items: center; gap: 2.5rem; }
