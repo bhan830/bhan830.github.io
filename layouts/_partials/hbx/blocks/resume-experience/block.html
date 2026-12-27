@@ -159,11 +159,11 @@
 <div class="flex flex-col gap-16 {{ if $is_education_first }}flex-col-reverse{{end}}">
 
 {{ if gt (len $experience) 0 }}
-{{/* Work Experience: a horizontal timeline, newest role on the left, opened
-     on load. Hover an icon to preview that role's details in the bubble below;
-     click to keep it open until another icon is clicked; click the same icon
-     again to close.
-     Without JavaScript every bubble is simply listed. Script: end of this file. */}}
+{{/* Work Experience: a horizontal timeline, newest role on the left and
+     shown on load. Hovering an icon shows that role's details in the bubble
+     below, and they stay until another icon is hovered. Tapping or keyboard
+     focus selects a role too, for touch screens and keyboards. Without
+     JavaScript every bubble is simply listed. Script: end of this block. */}}
 {{ $jobs := slice }}
 {{ range $idx, $item := $experience }}
   {{ $start := index $item "start" }}
@@ -217,7 +217,6 @@
   </div>
 
   <div class="xp-stage">
-    <p class="xp-hint" aria-hidden="true">Hover over a role to preview it. Click to keep it open.</p>
     {{ range $n, $job := $jobs }}
     <div class="xp-panel" id="xp-panel-{{ $n }}" data-xp-panel="{{ $n }}">
       <div class="xp-bubble">
@@ -286,54 +285,31 @@
   const nodes = [...root.querySelectorAll('[data-xp-node]')];
   const panels = [...root.querySelectorAll('[data-xp-panel]')];
   const stage = root.querySelector('.xp-stage');
-  let pinned = 0;        // index kept open by a click; the newest role starts open
-  let muted = null;      // node just un-pinned: ignore its hover until the pointer leaves
-  let hideTimer = null;
+  let current = 0;       // the newest role starts selected
 
   function show(i) {
-    clearTimeout(hideTimer);
+    current = i;
     nodes.forEach((n, k) => {
       n.classList.toggle('is-active', k === i);
-      n.classList.toggle('is-pinned', k === pinned);
       n.setAttribute('aria-expanded', String(k === i));
     });
     panels.forEach((p, k) => p.classList.toggle('is-open', k === i));
-    root.classList.toggle('has-open', i !== null);
-    if (i !== null) {
-      // Point the bubble's arrow at the active icon.
-      const a = nodes[i].getBoundingClientRect();
-      const s = stage.getBoundingClientRect();
-      stage.style.setProperty('--xp-arrow-x', (a.left + a.width / 2 - s.left) + 'px');
-    }
+    // Point the bubble's arrow at the active icon.
+    const a = nodes[i].getBoundingClientRect();
+    const s = stage.getBoundingClientRect();
+    stage.style.setProperty('--xp-arrow-x', (a.left + a.width / 2 - s.left) + 'px');
   }
-  const restore = () => { hideTimer = setTimeout(() => show(pinned), 200); };
 
   nodes.forEach((node, i) => {
-    node.addEventListener('pointerenter', (e) => {
-      if (e.pointerType !== 'mouse' || muted === i) return;
-      show(i);
-    });
-    node.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      if (muted === i) muted = null;
-      restore();
-    });
-    node.addEventListener('click', () => {
-      if (pinned === i) { pinned = null; muted = i; show(null); }
-      else { pinned = i; muted = null; show(i); }
-    });
+    node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
+    node.addEventListener('click', () => show(i));   // taps, and Enter/Space
+    node.addEventListener('focus', () => show(i));   // Tab
   });
-  // Moving from an icon into its bubble keeps the bubble open.
-  stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && root.classList.contains('has-open')) clearTimeout(hideTimer); });
-  stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') restore(); });
-  root.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && pinned !== null) { const i = pinned; pinned = null; show(null); nodes[i].focus(); }
-  });
-  addEventListener('resize', () => { const i = nodes.findIndex(n => n.classList.contains('is-active')); if (i >= 0) show(i); });
-  root.classList.add('is-enhanced');
-  show(pinned);
+  addEventListener('resize', () => show(current));
   // Re-aim the arrow once web fonts have settled the label widths.
-  addEventListener('load', () => { const i = nodes.findIndex(n => n.classList.contains('is-active')); if (i >= 0) show(i); });
+  addEventListener('load', () => show(current));
+  root.classList.add('is-enhanced');
+  show(current);
 })();
 </script>
 {{ end }}
