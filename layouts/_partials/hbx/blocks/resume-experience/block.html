@@ -159,9 +159,10 @@
 <div class="flex flex-col gap-16 {{ if $is_education_first }}flex-col-reverse{{end}}">
 
 {{ if gt (len $experience) 0 }}
-{{/* Work Experience: a horizontal timeline, oldest role on the left. Hover an
-     icon to preview that role's details in the bubble below; click to keep it
-     open until another icon is clicked; click the same icon again to close.
+{{/* Work Experience: a horizontal timeline, newest role on the left, opened
+     on load. Hover an icon to preview that role's details in the bubble below;
+     click to keep it open until another icon is clicked; click the same icon
+     again to close.
      Without JavaScript every bubble is simply listed. Script: end of this file. */}}
 {{ $jobs := slice }}
 {{ range $idx, $item := $experience }}
@@ -191,11 +192,11 @@
     {{ $parsed := try (time .) }}
     {{ if not $parsed.Err }}{{ $end_text = $parsed.Value | time.Format $date_format }}{{ end }}
   {{ end }}
-  {{/* Ongoing roles sort after others that started the same month. */}}
+  {{/* Ongoing roles sort ahead of others that started the same month. */}}
   {{ if not $end }}{{ $sort_key = add $sort_key 1 }}{{ end }}
   {{ $jobs = $jobs | append (merge $item (dict "idx" $idx "sort_key" $sort_key "start_text" $start_text "end_text" $end_text)) }}
 {{ end }}
-{{ $jobs = sort $jobs "sort_key" "asc" }}
+{{ $jobs = sort $jobs "sort_key" "desc" }}
 
 <div class="w-full xp" data-xp>
   <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ i18n "experience" | default "Experience" }}</h2>
@@ -285,7 +286,7 @@
   const nodes = [...root.querySelectorAll('[data-xp-node]')];
   const panels = [...root.querySelectorAll('[data-xp-panel]')];
   const stage = root.querySelector('.xp-stage');
-  let pinned = null;     // index kept open by a click
+  let pinned = 0;        // index kept open by a click; the newest role starts open
   let muted = null;      // node just un-pinned: ignore its hover until the pointer leaves
   let hideTimer = null;
 
@@ -330,6 +331,9 @@
   });
   addEventListener('resize', () => { const i = nodes.findIndex(n => n.classList.contains('is-active')); if (i >= 0) show(i); });
   root.classList.add('is-enhanced');
+  show(pinned);
+  // Re-aim the arrow once web fonts have settled the label widths.
+  addEventListener('load', () => { const i = nodes.findIndex(n => n.classList.contains('is-active')); if (i >= 0) show(i); });
 })();
 </script>
 {{ end }}
