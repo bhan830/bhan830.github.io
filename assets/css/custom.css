@@ -640,6 +640,9 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .dark .hb-cp-lead{color:var(--color-gray-400,#9ca3af)}
 .hb-cp-lead p{margin:0}
 .hb-cp-lead strong{color:var(--color-gray-800,#1f2937);font-weight:600}
+/* Intro line at the top of the cards column, left-aligned with the card. */
+.hb-cp-lead-side{max-width:none;margin:0 0 .25rem;text-align:left;text-wrap:pretty;font-size:1.0625rem;line-height:1.6;color:var(--color-gray-700,#374151)}
+.dark .hb-cp-lead-side{color:var(--color-gray-300,#d1d5db)}
 .dark .hb-cp-lead strong{color:var(--color-gray-200,#e5e7eb)}
 .hb-cp-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
 @media (min-width:1024px){.hb-cp-grid{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem}}
@@ -705,7 +708,8 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .hb-cp-grid{align-items:stretch}
   .hb-cp-cards{display:flex;flex-direction:column}
   .hb-cp-card{flex:1 1 auto;display:flex;flex-direction:column}
-  .hb-cp-rows{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .hb-cp-rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+  .hb-cp-lead-side{flex:none}
   .hb-cp-form-card{display:flex;flex-direction:column}
   .hb-cp-form{flex:1;grid-template-rows:auto auto 1fr}
   .hb-cp-form .hb-cp-field:has(textarea){grid-template-rows:auto 1fr}

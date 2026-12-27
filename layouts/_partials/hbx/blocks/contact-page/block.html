@@ -2,7 +2,7 @@
      Configured in content/_index.md (block: contact-page, id: contact). Styles in custom.css.
 
      content:
-       title, text            heading and optional intro line (Markdown)
+       title, text            heading, and an optional intro line (Markdown) shown above the cards
        cards: [{ title, items: [{ icon, status, label, value, note, url, copy }] }]
                               one card per entry, one row per item. A row with a url is a link;
                               without one it is plain info. value may be a list (shown as bullets). status: available | unavailable (dot instead of icon). label/note/copy are optional (note allows Markdown and <br>)
@@ -21,12 +21,12 @@
 <div class="hb-cp">
   <header class="hb-cp-intro">
     <h2 class="hb-cp-title">{{ $c.title | default "Contact" }}</h2>
-    {{ with $c.text }}<div class="hb-cp-lead">{{ . | $page.RenderString }}</div>{{ end }}
   </header>
 
   <div class="hb-cp-grid">
     {{/* Contact cards */}}
     <div class="hb-cp-cards">
+      {{ with $c.text }}<div class="hb-cp-lead hb-cp-lead-side">{{ . | $page.RenderString }}</div>{{ end }}
       {{ range $c.cards }}
       <section class="hb-cp-card"{{ with .title }} aria-label="{{ . }}"{{ end }}>
         {{ with .title }}<h3 class="hb-cp-card-title">{{ . }}</h3>{{ end }}
