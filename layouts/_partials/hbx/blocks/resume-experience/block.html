@@ -326,135 +326,71 @@
 {{ end }}
 
 {{ if gt (len $education) 0 }}
+{{/* Education: one full-width row per degree, details on the left and courses on
+     the right. Styles: "Education rows" in assets/css/custom.css. */}}
 <div class="w-full" id="education">
-  <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ i18n "education" | default "Education" }}</h2>
+  <h2 class="text-3xl font-bold">{{ i18n "education" | default "Education" }}</h2>
 
-  {{/* 2-column grid */}}
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {{ range $idx, $item := $education }}
-      <div class="group flex flex-col">
+  <ul class="edu-rows">
+    {{ range $item := $education }}
+    {{ $dates := slice }}
+    {{ range slice $item.start $item.end }}
+      {{ $text := . }}
+      {{ with . }}
+        {{ $parsed := try (time .) }}
+        {{ if not $parsed.Err }}{{ $text = $parsed.Value | time.Format $date_format }}{{ end }}
+      {{ end }}
+      {{ $dates = $dates | append $text }}
+    {{ end }}
+    <li class="edu-row">
+      <div class="edu-info">
+        <h3 class="edu-degree">{{ $item.degree | safeHTML }}</h3>
+        {{ with $item.institution }}
+        <p class="edu-school">
+          {{ with $item.icon }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='edu-logo' aria-hidden='true'") }}{{ end }}
+          {{ . }}
+        </p>
+        {{ end }}
+        <p class="edu-meta">
+          <span>{{ with index $dates 0 }}{{ . }} – {{ end }}{{ index $dates 1 | default (i18n "present" | default "Present") }}</span>
+          {{ with $item.location }}<span>{{ . }}</span>{{ end }}
+        </p>
+        {{ with $item.gpa }}<p class="edu-gpa">{{ . }} <span>GPA</span></p>{{ end }}
+        {{ with $item.summary }}<div class="edu-summary">{{ . | emojify | $page.RenderString }}</div>{{ end }}
 
-        {{/* Content card */}}
-        <div class="relative flex-1 bg-white dark:bg-white/[0.02] backdrop-blur-sm rounded-xl border border-gray-200 dark:border-white/[0.06] p-6 hover:bg-gray-50 dark:hover:bg-white/[0.04] hover:border-secondary-300 dark:hover:border-secondary-500/30 transition-all duration-300 shadow-sm dark:shadow-none">
-          
-          {{/* Header row */}}
-          <div class="flex flex-col gap-2 mb-3">
-            <div>
-              {{/* Degree */}}
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-secondary-600 dark:group-hover:text-secondary-400 transition-colors{{ if index $item "gpa" }} hb-edu-title{{ end }}">
-                {{ index $item "degree" | safeHTML }}
-              </h3>
-              {{/* Institution */}}
-              <p class="flex items-center gap-1.5 text-secondary-600 dark:text-secondary-400 font-medium mt-1">
-                {{ with index $item "icon" }}
-                <span class="inline-flex flex-shrink-0 items-center justify-center w-4 h-4">
-                  {{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-4 h-4'") }}
-                </span>
-                {{ end }}
-                {{ index $item "institution" }}
-              </p>
-              {{/* Location */}}
-              {{ with index $item "location" }}
-              <p class="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 mt-1">
-                <span class="inline-flex flex-shrink-0 items-center justify-center w-4 h-4">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                  </svg>
-                </span>
-                <span>{{ . }}</span>
-              </p>
-              {{ end }}
-            </div>
-
-            {{/* Date badge */}}
-            <div class="flex flex-col items-start gap-2 shrink-0">
-              {{ with index $item "gpa" }}
-              <span class="hb-edu-gpa px-2.5 py-1 text-xs font-semibold rounded-full bg-secondary-100 dark:bg-secondary-500/10 text-secondary-700 dark:text-secondary-300 border border-secondary-200 dark:border-secondary-500/20">GPA: {{ . }}</span>
-              {{ end }}
-              <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
-                <time>
-                  {{ $start := index $item "start" }}
-                  {{ $end := index $item "end" }}
-                  {{ if $start }}
-                    {{ $parsed := try (time $start) }}
-                    {{ if not $parsed.Err }}
-                      {{ $parsed.Value | time.Format $date_format }} –
-                    {{ else }}
-                      {{ $start }} –
-                    {{ end }}
-                  {{ end }}
-                  {{ if $end }}
-                    {{ $parsed := try (time $end) }}
-                    {{ if not $parsed.Err }}
-                      {{ $parsed.Value | time.Format $date_format }}
-                    {{ else }}
-                      {{ $end }}
-                    {{ end }}
-                  {{ else }}
-                    <span class="text-primary-600 dark:text-primary-400 font-medium">{{ i18n "present" | default "Present" }}</span>
-                  {{end}}
-                </time>
-              </div>
-            </div>
-          </div>
-
-          {{/* Description */}}
-          {{ with index $item "summary" }}
-          <div class="prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed">
-            {{ . | emojify | $page.RenderString }}
-          </div>
+        {{ $button := $item.button }}
+        {{ with $button.url }}
+          {{ $link := . }}
+          {{ $target := "" }}
+          {{ $scheme := (urls.Parse $link).Scheme }}
+          {{ if not $scheme }}
+            {{ if not (hasPrefix $link "#") }}{{ $link = $link | relLangURL }}{{ end }}
+            {{ if eq (path.Ext $link) ".pdf" }}{{ $target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
+          {{ else if in (slice "http" "https") $scheme }}
+            {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
           {{ end }}
+          <a class="edu-link" href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }}>{{ $button.text | default "Learn more" }}</a>
+        {{ end }}
+      </div>
 
-          {{/* Courses */}}
-          {{ $courses_raw := index $item "courses" }}
-          {{ if reflect.IsSlice $courses_raw }}
-          <div class="mt-4 pt-4 border-t border-gray-200 dark:border-white/10">
-            <p class="text-sm font-semibold uppercase tracking-widest text-secondary-600 dark:text-secondary-400 mb-2">Relevant Courses</p>
-            <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-400 list-disc list-inside">
-              {{ range $courses_raw }}<li>{{ . }}</li>{{ end }}
-            </ul>
-          </div>
+      {{ with $item.courses }}
+      <div class="edu-courses">
+        <h4 class="edu-courses-title">Relevant courses</h4>
+        {{/* --edu-n: courses per column, so the list reads down, then across. */}}
+        <ul class="edu-course-list" style="--edu-n: {{ int (math.Ceil (div (float (len .)) 2)) }}">
+          {{ range . }}
+          {{/* "BIOEN 536: Quantitative Physiology" -> code and name */}}
+          {{ $parts := split . ": " }}
+          <li>
+            {{ if gt (len $parts) 1 }}<span class="edu-code">{{ index $parts 0 }}</span> <span>{{ delimit (after 1 $parts) ": " }}</span>{{ else }}<span class="edu-course-full">{{ . }}</span>{{ end }}
+          </li>
           {{ end }}
-
-          {{/* Action button */}}
-          {{ $button := index $item "button" }}
-          {{ if reflect.IsMap $button }}
-            {{ $button_url := index $button "url" }}
-            {{ $button_text := index $button "text" | default "Learn more" }}
-            {{ $button_icon := index $button "icon" }}
-            {{ if $button_url }}
-            {{ $button_link := $button_url }}
-            {{ $button_target := "" }}
-            {{ $button_scheme := (urls.Parse $button_link).Scheme }}
-            {{ if not $button_scheme }}
-              {{ if not (hasPrefix $button_link "#") }}
-                {{ $button_link = $button_link | relLangURL }}
-              {{ end }}
-              {{ if eq (path.Ext $button_link) ".pdf" }}{{ $button_target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
-            {{ else if in (slice "http" "https") $button_scheme }}
-              {{ $button_target = "target=\"_blank\" rel=\"noopener\"" }}
-            {{ end }}
-            <div class="mt-4 pt-4 border-t border-gray-100 dark:border-white/5">
-              <a href="{{ $button_link | safeURL }}" {{ $button_target | safeHTMLAttr }} class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-secondary-600 dark:hover:text-secondary-400 transition-colors">
-                {{ with $button_icon }}
-                  {{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-4 h-4'") }}
-                {{ end }}
-                {{ $button_text }}
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-            </div>
-            {{ end }}
-          {{ end }}
-        </div>
+        </ul>
       </div>
       {{ end }}
-  </div>
+    </li>
+    {{ end }}
+  </ul>
 </div>
 {{ end }}
 
