@@ -894,18 +894,31 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
    on a line, oldest on the left; the selected job's details open in a bubble
    below whose arrow points at its icon. All bubbles share one grid cell, so
    the area is as tall as the longest job and nothing jumps when switching. */
+/* Every label stays on one line, so each column is as wide as the longest
+   label (the 294px company name) plus padding. The timeline can be wider than
+   the bubble; where the screen is too narrow for it, it scrolls sideways. */
+.xp-scroll {
+  --xp-col: 19.5rem;
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: min(calc(100vw - 2rem), calc(var(--xp-n, 4) * var(--xp-col)));
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding-bottom: .25rem;
+}
 .xp-track {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--xp-n, 4), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--xp-n, 4), var(--xp-col));
+  width: max-content; min-width: 100%;
+  padding-top: .375rem;        /* room for the active icon's ring */
 }
 .xp-track::before {           /* the line, from first icon centre to last */
-  content: ""; position: absolute; top: 1.75rem; height: 2px;
+  content: ""; position: absolute; top: 2.125rem; height: 2px;
   left: calc(50% / var(--xp-n, 4)); right: calc(50% / var(--xp-n, 4));
   background: var(--color-primary-300);
 }
 .dark .xp-track::before { background: rgb(255 255 255 / .15); }
-.xp-stop { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 .5rem; }
+.xp-stop { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 .5rem; white-space: nowrap; }
 .xp-node {
   position: relative; z-index: 1;
   display: inline-flex; align-items: center; justify-content: center;
@@ -960,29 +973,18 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   border-top-left-radius: .2rem;
 }
 
-/* Phones: smaller icons, role and dates only under each icon. */
+/* Phones: smaller icons; the labels stay full size and the timeline scrolls. */
 @media (max-width: 639px) {
-  .xp-stop { padding: 0 .25rem; }
   .xp-node { width: 2.75rem; height: 2.75rem; }
   .xp-node-icon { width: 1.25rem; height: 1.25rem; }
-  .xp-track::before { top: 1.375rem; }
-  .xp-label-role { font-size: .75rem; }
-  .xp-label-org { display: none; }
-  .xp-label-date { font-size: .6875rem; }
+  .xp-track::before { top: 1.75rem; }
   .xp-bubble { padding: 1.25rem; }
 }
 
-/* Desktop: Work Experience fills exactly one screen below the navbar. Company
-   names stay on one line; the longest ("City of Portland, Bureau of
-   Environmental Services") runs slightly past its column, into empty space. */
+/* Desktop: Work Experience fills exactly one screen below the navbar. */
 @media (min-width: 1024px) {
-  .xp-label-org { white-space: nowrap; }
   .xp { min-height: calc(100svh - var(--navbar-height, 4.6875rem)); display: flex; flex-direction: column; }
   .xp > h2 { margin-bottom: 2rem !important; }
-}
-/* Narrower desktops: smaller company names so neighbours don't touch. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .xp-label-org { font-size: .75rem; }
 }
 /* Short desktop screens (e.g. 1280x720): tighten spacing so the longest job
    still fits on one screen with the timeline. */

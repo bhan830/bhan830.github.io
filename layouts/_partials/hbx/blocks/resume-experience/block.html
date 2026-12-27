@@ -201,7 +201,8 @@
 <div class="w-full xp" data-xp>
   <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ i18n "experience" | default "Experience" }}</h2>
 
-  <div class="xp-track" style="--xp-n: {{ len $jobs }}" role="group" aria-label="{{ i18n "experience" | default "Experience" }} timeline">
+  <div class="xp-scroll" style="--xp-n: {{ len $jobs }}">
+  <div class="xp-track" role="group" aria-label="{{ i18n "experience" | default "Experience" }} timeline">
     {{ range $n, $job := $jobs }}
     <div class="xp-stop">
       <button type="button" class="xp-node" data-xp-node="{{ $n }}"
@@ -214,6 +215,7 @@
       <p class="xp-label-date">{{ $job.start_text }} – {{ with $job.end_text }}{{ . }}{{ else }}{{ i18n "present" | default "Present" }}{{ end }}</p>
     </div>
     {{ end }}
+  </div>
   </div>
 
   <div class="xp-stage">
@@ -285,6 +287,7 @@
   const nodes = [...root.querySelectorAll('[data-xp-node]')];
   const panels = [...root.querySelectorAll('[data-xp-panel]')];
   const stage = root.querySelector('.xp-stage');
+  const scroller = root.querySelector('.xp-scroll');
   let current = 0;       // the newest role starts selected
 
   function show(i) {
@@ -297,15 +300,23 @@
     // Point the bubble's arrow at the active icon.
     const a = nodes[i].getBoundingClientRect();
     const s = stage.getBoundingClientRect();
-    stage.style.setProperty('--xp-arrow-x', (a.left + a.width / 2 - s.left) + 'px');
+    // Clamped, for when the timeline is scrolled and the icon is off to the side.
+    const x = Math.min(Math.max(a.left + a.width / 2 - s.left, 28), s.width - 28);
+    stage.style.setProperty('--xp-arrow-x', x + 'px');
   }
 
   nodes.forEach((node, i) => {
     node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
-    node.addEventListener('click', () => show(i));   // taps, and Enter/Space
+    node.addEventListener('click', () => {              // taps, and Enter/Space
+      show(i);
+      // On a scrolling timeline, bring the tapped icon's column into view.
+      const c = node.parentElement, r = c.getBoundingClientRect(), v = scroller.getBoundingClientRect();
+      if (r.left < v.left || r.right > v.right) scroller.scrollBy({ left: r.left + r.width / 2 - (v.left + v.width / 2), behavior: 'smooth' });
+    });
     node.addEventListener('focus', () => show(i));   // Tab
   });
   addEventListener('resize', () => show(current));
+  scroller.addEventListener('scroll', () => show(current), { passive: true });
   // Re-aim the arrow once web fonts have settled the label widths.
   addEventListener('load', () => show(current));
   root.classList.add('is-enhanced');
