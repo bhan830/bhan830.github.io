@@ -56,11 +56,15 @@ sections:
     id: contact
     content:
       title: Contact
-      text: I'm looking for full-time quality engineering roles in medical devices, in the Seattle area, on-site or hybrid. Email is the fastest way to reach me.
       cards:
         - items:
+            - label: Looking for
+              value: Full-time quality engineering roles
+              note: In medical devices
+              icon: briefcase
             - label: Email
               value: benjaminhan830@gmail.com
+              note: Fastest way to reach me
               url: mailto:benjaminhan830@gmail.com
               icon: envelope
               copy: benjaminhan830@gmail.com
@@ -77,7 +81,7 @@ sections:
                 - Medical Device Quality Engineering
                 - Clinical AI Validation & Testing
                 - Healthcare Data Analytics
-              icon: briefcase
+              icon: light-bulb
             - label: Location
               value: Seattle, WA
               note: Pacific Northwest preferred<br>Open to on-site and hybrid roles<br>Pacific Time (PT)
