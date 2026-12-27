@@ -27,7 +27,7 @@ stats:
   - value: "17"
     label: Automated Promptfoo assertions
   - value: "100%"
-    label: Pass rate on a 17-document real-world test set
+    label: Pass rate on 17 real-world documents
   - value: "15"
     label: Clinical entity types covered
   - value: "4"
