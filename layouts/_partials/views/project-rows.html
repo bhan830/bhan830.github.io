@@ -1,0 +1,43 @@
+{{/* Collection view: one full-width row per project (logo, description, headline numbers).
+     All text comes from the project's front matter; the first two `stats` are shown.
+     Styles: "Project rows" in assets/css/custom.css. */}}
+{{ $item := .item }}
+{{ $params := $item.Params }}
+<li class="proj-row">
+  <div class="proj-row-media">
+    {{ with partial "functions/get_featured_image.html" $item }}
+      {{ if and (reflect.IsImageResourceProcessable .) (ne .MediaType.SubType "gif") }}
+        {{ $image := .Fit "1200x675" }}
+        {{ $responsive := partial "functions/process_responsive_image.html" (dict "image" $image "mode" "responsive" "sizes" (slice 400 600 800)) }}
+        <img srcset="{{ $responsive.srcset }}" sizes="(max-width: 767px) 100vw, 30vw" src="{{ $responsive.fallback.RelPermalink }}"
+             width="{{ $image.Width }}" height="{{ $image.Height }}" loading="lazy" decoding="async" alt="">
+      {{ else }}
+        <img src="{{ .RelPermalink }}" loading="lazy" decoding="async" alt="">
+      {{ end }}
+    {{ end }}
+  </div>
+
+  <div class="proj-row-text">
+    <h3 class="proj-row-title">
+      {{/* The link's ::after covers the row, so the whole row is clickable. */}}
+      <a href="{{ $item.RelPermalink }}">{{ $item.Title }}{{ partial "functions/get_icon" (dict "name" "hero/arrow-right" "attributes" "class=\"proj-row-arrow\" aria-hidden=\"true\"") }}</a>
+    </h3>
+    {{ with $params.subtitle }}<p class="proj-row-subtitle">{{ . }}</p>{{ end }}
+    {{ with $params.summary }}<p class="proj-row-summary">{{ . | markdownify }}</p>{{ end }}
+    <p class="proj-row-meta">
+      {{ with $params.start_date }}<span>{{ time . | time.Format "Jan 2006" }} – {{ with $params.end_date }}{{ time . | time.Format "Jan 2006" }}{{ else }}Present{{ end }}</span>{{ end }}
+      {{ with $params.affiliation }}<span>{{ . }}</span>{{ end }}
+    </p>
+  </div>
+
+  {{ with $params.stats }}
+  <dl class="proj-row-stats">
+    {{ range first 2 . }}
+    <div>
+      <dt>{{ .label | markdownify }}</dt>
+      <dd>{{ .value }}</dd>
+    </div>
+    {{ end }}
+  </dl>
+  {{ end }}
+</li>
