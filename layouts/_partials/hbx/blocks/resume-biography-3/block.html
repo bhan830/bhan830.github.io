@@ -82,14 +82,12 @@
   {{ end }}
 {{ end }}
 
-{{ $hero_bg := resources.Get "media/hero-seattle.webp" }}
-<div class="resume-biography hero-skyline py-8 px-4 sm:py-12 md:py-16 lg:py-24 xl:py-32 relative overflow-hidden"{{ with $hero_bg }} style="--hero-bg: url('{{ (. | fingerprint).RelPermalink }}');"{{ end }}>
-  {{/* Add subtle top gradient for navbar transition */}}
+<div class="resume-biography hb-hero py-8 px-4 sm:py-12 md:py-16 lg:py-24 xl:py-32 relative">
   <div class="max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
       
       {{/* Left Column: Flexible span */}}
-      <div class="md:col-span-4 hero-card hero-banner p-6 sm:p-8 flex flex-col items-center text-center space-y-6 md:space-y-8">
+      <div class="md:col-span-4 hero-left flex flex-col items-center text-center space-y-6 md:space-y-8">
         
         {{/* Banner Image */}}
         {{ $img := "" }}
@@ -183,7 +181,7 @@
         {{ if $avatar }}
         <div class="avatar-wrapper {{ if $img }}-mt-24{{else}}mb-4{{end}}" style="width: {{$display_size}}px; height: {{$display_size}}px;">
           {{ $avatar_image := $avatar.Fill (printf "%sx%s Center" $generation_size $generation_size) }}
-          <img class="avatar {{$shape_class}} border-4 border-white shadow-2xl" 
+          <img class="avatar {{$shape_class}}" 
                src="{{ $avatar_image.RelPermalink }}" 
                alt="{{$profile.title}}"
                width="{{$display_size}}" 
@@ -349,40 +347,39 @@
         </div>
         {{ end }}
 
-        {{/* CV Download Button */}}
-        {{ $button_raw := index $content "button" }}
-        {{ if and $button_raw (reflect.IsMap $button_raw) }}
-          {{ $button_text := "" }}
-          {{ $button_url := "" }}
-          {{ with index $button_raw "text" }}{{ $button_text = printf "%v" . }}{{ end }}
-          {{ with index $button_raw "url" }}{{ $button_url = printf "%v" . }}{{ end }}
-          {{ $button_text = strings.TrimSpace $button_text }}
-          {{ $button_url = strings.TrimSpace $button_url }}
-          {{ if and $button_text $button_url }}
-            {{ $button_link := $button_url }}
-            {{ $scheme := (urls.Parse $button_link).Scheme }}
-            {{ $target := "" }}
-            {{ if not $scheme }}
-              {{ if not (hasPrefix $button_link "#") }}
-                {{ $button_link = $button_link | relLangURL }}
+        {{/* Resume and Contact buttons (content.button, content.contact_button) */}}
+        {{ $buttons := slice }}
+        {{ range $i, $key := slice "button" "contact_button" }}
+          {{ $raw := index $content $key }}
+          {{ if and $raw (reflect.IsMap $raw) }}
+            {{ $text := strings.TrimSpace (printf "%v" (index $raw "text" | default "")) }}
+            {{ $url := strings.TrimSpace (printf "%v" (index $raw "url" | default "")) }}
+            {{ if and $text $url }}
+              {{ $link := $url }}
+              {{ $scheme := (urls.Parse $link).Scheme }}
+              {{ $target := "" }}
+              {{ if not $scheme }}
+                {{ if not (hasPrefix $link "#") }}{{ $link = $link | relLangURL }}{{ end }}
+                {{ if eq (path.Ext $link) ".pdf" }}{{ $target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
+              {{ else if in (slice "http" "https") $scheme }}
+                {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
               {{ end }}
-              {{ if eq (path.Ext $button_link) ".pdf" }}{{ $target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
-            {{ else if in (slice "http" "https") $scheme }}
-              {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+              {{ $buttons = $buttons | append (dict "text" $text "link" $link "target" $target "primary" (eq $i 0)) }}
             {{ end }}
-            <div class="mt-10 flex flex-col items-center gap-3">
-              <a href="{{ $button_link | safeURL }}" {{ $target | safeHTMLAttr }}
-                 class="w-72 justify-center inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary-600 to-secondary-600 hover:from-primary-700 hover:to-secondary-700 text-white font-bold text-lg rounded-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
-                {{ partial "functions/get_icon" (dict "name" "document-arrow-down" "attributes" "class='w-5 h-5 mr-3'") }}
-                {{ $button_text }}
-              </a>
-            </div>
           {{ end }}
+        {{ end }}
+        {{ with $buttons }}
+        <div class="hero-buttons flex flex-wrap justify-center gap-3">
+          {{ range . }}
+          <a href="{{ .link | safeURL }}" {{ .target | safeHTMLAttr }}
+             class="hero-btn {{ if .primary }}hero-btn-primary{{ else }}hero-btn-secondary{{ end }}">{{ .text }}</a>
+          {{ end }}
+        </div>
         {{ end }}
       </div>
 
       {{/* Right Column: Flexible span */}}
-      <div class="md:col-span-8 space-y-6 md:space-y-8">
+      <div class="md:col-span-8 hero-right space-y-6 md:space-y-8">
 
         {{/* Bio Section */}}
         {{ $bio_content := "" }}
@@ -394,11 +391,7 @@
           {{ with $profile.bio }}{{ $bio_content = printf "%v" . | emojify | $page.RenderString }}{{ end }}
         {{ end }}
         {{ with $bio_content }}
-        <div class="hero-card p-6 sm:p-8">
-          <div class="flex items-center gap-4 mb-8">
-            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
-              {{ partial "functions/get_icon" (dict "name" "identification" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
-            </div>
+        <div class="hero-section">
             {{ $i18n_about := i18n "about_me" }}
             {{ $about_default := cond (eq $i18n_about "about_me") "Professional Summary" $i18n_about }}
             {{ $about_heading := $about_default }}
@@ -409,8 +402,7 @@
                 {{ $about_heading = $about_heading_raw }}
               {{ end }}
             {{ end }}
-            <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $about_heading }}</h2>
-          </div>
+          <h2 class="hero-heading">{{ $about_heading }}</h2>
           <div class="prose prose-lg dark:prose-invert text-gray-800 dark:text-gray-200 text-base sm:text-lg leading-relaxed">
             <div class="bio-text" {{ if $bio_style }}{{ (printf "style=\"%s\"" $bio_style) | safeHTMLAttr }}{{ end }}>
               {{ . }}
@@ -428,11 +420,7 @@
           {{ $interests = slice $interests_raw }}
         {{ end }}
         {{ if gt (len $interests) 0 }}
-        <div class="hero-card p-6 sm:p-8">
-          <div class="flex items-center gap-4 mb-8">
-            <div class="flex-shrink-0 w-12 h-12 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center">
-              {{ partial "functions/get_icon" (dict "name" "sparkles" "attributes" "class='w-6 h-6 text-primary-600 dark:text-primary-400'") }}
-            </div>
+        <div class="hero-section">
             {{ $interests_heading := i18n "interests" }}
             {{ $interests_heading_raw := index $headings "interests" }}
             {{ if eq (printf "%T" $interests_heading_raw) "string" }}
@@ -441,21 +429,13 @@
                 {{ $interests_heading = $interests_heading_raw }}
               {{ end }}
             {{ end }}
-            <h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white tracking-tight">{{ $interests_heading | markdownify }}</h3>
-          </div>
-          <div class="flex flex-wrap gap-3">
+          <h3 class="hero-heading">{{ $interests_heading | markdownify }}</h3>
+          <ul class="hero-interests">
             {{ range $interests }}
             {{ $interest := strings.TrimSpace (printf "%v" .) }}
-            {{ if $interest }}
-            <span class="inline-block bg-primary-50 dark:bg-gray-800 text-primary-800 dark:text-primary-200 text-base font-medium px-4 py-2 rounded-full border border-primary-200/50 dark:border-primary-800/50
-                           hover:bg-primary-100 
-                           dark:hover:bg-primary-500 dark:hover:text-gray-900 dark:hover:border-primary-500
-                           transition-all duration-200 cursor-default">
-              {{ $interest | markdownify | emojify }}
-            </span>
+            {{ if $interest }}<li>{{ $interest | markdownify | emojify }}</li>{{ end }}
             {{ end }}
-            {{ end }}
-          </div>
+          </ul>
         </div>
         {{ end }}
       </div>

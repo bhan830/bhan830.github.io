@@ -791,91 +791,86 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .hb-cp-again:focus-visible{outline:2px solid var(--color-primary-500);outline-offset:2px;border-radius:.375rem}
 .dark .hb-cp-again{color:var(--color-primary-300)}
 
-/* Hero: Seattle night skyline (assets/media/hero-seattle.webp, set as --hero-bg by
-   layouts/_partials/hbx/blocks/resume-biography-3/block.html). On tall stacked
-   mobile layouts the art is pinned to the bottom at full width and the sky's top
-   color (#0b1539) fills the space above, instead of zooming way in. */
-.hero-skyline {
-  background-color: #0b1539;
-  background-image: var(--hero-bg);
-  background-repeat: no-repeat;
-  background-position: center bottom;
-  background-size: 100% auto;
-  /* Leave room under the cards so the skyline stays visible. */
-  padding-bottom: clamp(6rem, 30vw, 12rem) !important;
-}
+/* Hero: plain surface, no image or cards. A light gray band sets it apart from
+   the white Work Experience section below; a thin divider splits the columns. */
+.hb-hero { background-color: #f6f7f9; }
+.dark .hb-hero { background-color: #0b0f17; }
+
+.hb-hero .avatar { box-shadow: 0 0 0 1px rgb(17 24 39 / .08); }
+.dark .hb-hero .avatar { box-shadow: 0 0 0 1px rgb(255 255 255 / .1); }
+
+/* Right column: divider on top when stacked, on the left side-by-side. */
+.hero-right { border-top: 1px solid #e3e6ea; padding-top: 2rem; }
+.dark .hero-right { border-color: #1f2633; }
 @media (min-width: 768px) {
-  .hero-skyline {
-    background-size: cover;
-    padding-bottom: clamp(5rem, 8vw, 8rem) !important;
-  }
-}
-/* Night scene already; dim it slightly so it sits with the dark theme. */
-.dark .hero-skyline {
-  background-color: #08102b; /* #0b1539 under the 25% overlay */
-  background-image: linear-gradient(rgb(3 7 18 / .25), rgb(3 7 18 / .25)), var(--hero-bg);
+  .hero-right { border-top: 0; padding-top: 0; border-left: 1px solid #e3e6ea; padding-left: 2.5rem; }
+  .dark .hero-right { border-left-color: #1f2633; }
 }
 
-/* Frosted cards: the left column is one floating banner, and the
-   Professional Summary and Interests each get their own card. */
-.hero-card {
-  background: rgb(255 255 255 / .78);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgb(255 255 255 / .6);
-  border-radius: 1.5rem;
-  box-shadow: 0 10px 30px -10px rgb(6 22 58 / .45);
+.hero-heading {
+  margin: 0 0 .75rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--color-gray-500, #6b7280);
 }
-.dark .hero-card {
-  background: rgb(17 24 39 / .72);
-  border-color: rgb(255 255 255 / .08);
-}
-/* The banner sits a little higher and casts a deeper shadow, so it reads as floating. */
-.hero-banner {
-  box-shadow: 0 24px 50px -12px rgb(6 22 58 / .6);
-}
-@media (min-width: 768px) {
-  .hero-banner { transform: translateY(-.5rem); }
-}
+.dark .hero-heading { color: var(--color-gray-400, #9ca3af); }
 
-/* Desktop: the hero fills exactly one screen under the navbar, with the cards
-   centered on the skyline. Sizes are tightened so everything fits a typical
-   MacBook browser window (~800px of height); on shorter screens the hero just
-   grows (min-height, not height), so nothing is ever clipped. */
+/* Interests: plain list in columns, each item with a hairline underneath. */
+.hero-interests {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem;
+}
+@media (min-width: 1024px) { .hero-interests { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hero-interests li {
+  padding: .45rem 0;
+  border-bottom: 1px solid #e3e6ea;
+  font-size: 1rem;
+  color: var(--color-gray-800, #1f2937);
+}
+.dark .hero-interests li { color: var(--color-gray-200, #e5e7eb); border-color: #1f2633; }
+.hero-interests p { margin: 0; }
+
+/* Buttons: one accent color; Resume solid, Contact outlined. */
+.hero-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 8.5rem; padding: .625rem 1.25rem;
+  border-radius: .5rem; border: 1px solid var(--color-primary-600);
+  font-weight: 600; font-size: .9375rem;
+  transition: background-color .15s, color .15s;
+}
+.hero-btn-primary { background: var(--color-primary-600); color: #fff; }
+.hero-btn-primary:hover { background: var(--color-primary-700); border-color: var(--color-primary-700); }
+.hero-btn-secondary { background: transparent; color: var(--color-primary-700); }
+.hero-btn-secondary:hover { background: var(--color-primary-50); }
+.dark .hero-btn-secondary { color: var(--color-primary-300); border-color: var(--color-primary-400); }
+.dark .hero-btn-secondary:hover { background: rgb(255 255 255 / .05); }
+.hero-btn:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 2px; }
+
+/* Desktop: the hero fills exactly one screen under the navbar, content
+   centered vertically. min-height (not height), so short screens just grow. */
 @media (min-width: 1024px) {
-  .hero-skyline {
+  .hb-hero {
     min-height: calc(100svh - var(--navbar-height, 4.6875rem));
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-top: 2rem !important;
+    padding-top: 2.5rem !important;
     padding-bottom: 2.5rem !important;
   }
-  .hero-skyline > .max-w-7xl { width: 100%; }
-  .hero-skyline .grid { align-items: stretch; gap: 1.5rem; }
+  .hb-hero > .max-w-7xl { width: 100%; }
+  .hb-hero .grid { align-items: center; gap: 2.5rem; }
 
-  /* Left banner */
-  .hero-banner { justify-content: center; padding: 1.75rem 1.5rem !important; }
-  .hero-banner > * { margin-block: 0 !important; }
-  .hero-banner > * + * { margin-top: 1.25rem !important; }
-  .hero-skyline .avatar-wrapper,
-  .hero-skyline .avatar { width: 150px !important; height: 150px !important; }
-  .hero-skyline h1 { font-size: 2.5rem !important; line-height: 1.1 !important; white-space: nowrap; }
-  .hero-banner .space-y-3 > * + * { margin-top: .4rem !important; }
-  .hero-banner .text-2xl { font-size: 1.375rem !important; }
-  .hero-banner .mt-10 { margin-top: .5rem !important; }
-  .hero-banner .w-72 { padding-top: .75rem !important; padding-bottom: .75rem !important; }
+  .hero-left > * { margin-block: 0 !important; }
+  .hero-left > * + * { margin-top: 1.25rem !important; }
+  .hb-hero .avatar-wrapper,
+  .hb-hero .avatar { width: 160px !important; height: 160px !important; }
+  .hb-hero h1 { font-size: 2.5rem !important; line-height: 1.1 !important; white-space: nowrap; }
+  .hero-left .space-y-3 > * + * { margin-top: .4rem !important; }
+  .hero-left .text-2xl { font-size: 1.25rem !important; }
 
-  /* Right cards */
-  .hero-skyline .md\:col-span-8 { display: flex; flex-direction: column; }
-  .hero-skyline .md\:col-span-8 > * { margin-block: 0 !important; }
-  .hero-skyline .md\:col-span-8 > * + * { margin-top: 1.5rem !important; }
-  .hero-skyline .md\:col-span-8 .hero-card { padding: 1.5rem 1.75rem !important; }
-  .hero-skyline .md\:col-span-8 .hero-card:first-child { flex: 1; }
-  .hero-skyline .md\:col-span-8 .mb-8 { margin-bottom: 1rem !important; }
-  .hero-skyline .md\:col-span-8 .w-12 { width: 2.5rem; height: 2.5rem; }
-  .hero-skyline h2, .hero-skyline h3 { font-size: 1.625rem !important; }
-  .hero-skyline .bio-text { font-size: 1rem; line-height: 1.65; }
-  .hero-skyline .flex-wrap.gap-3 { gap: .5rem; }
-  .hero-skyline .flex-wrap.gap-3 > span { font-size: .875rem; padding: .3rem .85rem; }
+  .hero-right > * { margin-block: 0 !important; }
+  .hero-right > * + * { margin-top: 2rem !important; }
+  .hb-hero .bio-text { font-size: 1.0625rem; line-height: 1.7; }
 }

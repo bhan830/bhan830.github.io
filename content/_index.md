@@ -9,8 +9,11 @@ sections:
       username: me
       text: ''
       button:
-        text: View Resume
+        text: Resume
         url: uploads/resume.pdf
+      contact_button:
+        text: Contact
+        url: '#contact'
       headings:
         about: ''
         education: ''
