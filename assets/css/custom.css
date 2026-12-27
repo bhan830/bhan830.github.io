@@ -1108,9 +1108,11 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .edu-school { display: flex; align-items: center; gap: .5rem; margin: .625rem 0 0; font-size: 1.0625rem; font-weight: 600; color: var(--color-gray-800, #1f2937); }
 .edu-logo { flex-shrink: 0; width: 1.5rem; height: 1.125rem; }
 .edu-meta { display: flex; flex-direction: column; gap: .125rem; margin: .375rem 0 0; font-size: .9375rem; line-height: 1.5; color: var(--color-gray-500, #6b7280); }
-.edu-gpa { margin: 1rem 0 0; font-size: 1.75rem; font-weight: 700; line-height: 1.1; color: var(--color-gray-900, #111827); }
-.edu-gpa span { font-size: .875rem; font-weight: 400; color: var(--color-gray-600, #4b5563); }
-.edu-summary { margin-top: .75rem; font-size: 1rem; line-height: 1.6; color: var(--color-gray-600, #4b5563); }
+/* The numbers and honors are the highlights: accent colour and size for the GPA,
+   bold dark text for the lines under it. */
+.edu-gpa { margin: 1rem 0 0; font-size: 3rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--color-primary-600); }
+.edu-gpa span { font-size: 1rem; font-weight: 600; letter-spacing: 0; color: var(--color-gray-600, #4b5563); }
+.edu-summary { margin-top: .75rem; font-size: 1rem; font-weight: 600; line-height: 1.6; text-wrap: balance; color: var(--color-gray-800, #1f2937); }
 .edu-link { display: inline-block; margin-top: .75rem; font-weight: 600; color: var(--color-primary-700); text-decoration: underline; text-underline-offset: .2em; }
 
 .edu-courses-title { margin: 0 0 .5rem; font-size: 1rem; font-weight: 700; color: var(--color-gray-900, #111827); }
@@ -1123,9 +1125,10 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .edu-code { font-size: .875em; color: var(--color-gray-500, #6b7280); font-variant-numeric: lining-nums tabular-nums; }
 .edu-course-full { grid-column: 1 / -1; }
 
-.dark .edu-degree, .dark .edu-gpa, .dark .edu-courses-title { color: #fff; }
-.dark .edu-school, .dark .edu-course-list li { color: var(--color-gray-200, #e5e7eb); }
-.dark .edu-meta, .dark .edu-gpa span, .dark .edu-summary, .dark .edu-code { color: var(--color-gray-400, #9ca3af); }
+.dark .edu-degree, .dark .edu-courses-title { color: #fff; }
+.dark .edu-gpa { color: var(--color-primary-400); }
+.dark .edu-school, .dark .edu-summary, .dark .edu-course-list li { color: var(--color-gray-200, #e5e7eb); }
+.dark .edu-meta, .dark .edu-gpa span, .dark .edu-code { color: var(--color-gray-400, #9ca3af); }
 .dark .edu-link { color: var(--color-primary-300); }
 .dark .edu-logo path { fill: #b7a5e0; }   /* UW purple is too dark on this surface */
 
@@ -1155,7 +1158,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .edu-degree { font-size: 1.375rem; }
   .edu-school { margin-top: .375rem; font-size: 1rem; }
   .edu-meta { font-size: .875rem; }
-  .edu-gpa { margin-top: .5rem; font-size: 1.5rem; }
+  .edu-gpa { margin-top: .5rem; font-size: 2.25rem; }
   .edu-summary { margin-top: .375rem; font-size: .9375rem; line-height: 1.5; }
   .edu-course-list li { font-size: .9375rem; }
 }
@@ -1164,7 +1167,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .edu-degree { font-size: 2rem; }
   .edu-school { font-size: 1.25rem; }
   .edu-meta { font-size: 1.0625rem; }
-  .edu-gpa { font-size: 2.25rem; }
-  .edu-gpa span { font-size: 1rem; }
+  .edu-gpa { font-size: 3.75rem; }
+  .edu-gpa span { font-size: 1.125rem; }
   .edu-summary, .edu-courses-title, .edu-course-list li { font-size: 1.125rem; }
 }
