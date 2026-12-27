@@ -80,6 +80,7 @@ education:
 experience:
   - role: Junior Quality Engineer
     org: Bio-Therapeutic
+    icon: clipboard-document-check
     location: Seattle, WA
     start: September 2024
     summary: |
@@ -93,6 +94,7 @@ experience:
 
   - role: Lead Teaching Assistant
     org: UW Bioengineering Department
+    icon: academic-cap
     location: Seattle, WA
     start: January 2024
     end: June 2026
@@ -106,6 +108,7 @@ experience:
 
   - role: Engineering Services Intern
     org: UW Facilities
+    icon: building-office-2
     location: Seattle, WA
     start: September 2024
     end: June 2025
@@ -117,6 +120,7 @@ experience:
 
   - role: SummerWorks Engineering Intern
     org: City of Portland, Bureau of Environmental Services
+    icon: wrench-screwdriver
     location: Portland, OR
     start: June 2023
     end: August 2023

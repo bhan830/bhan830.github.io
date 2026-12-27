@@ -159,144 +159,179 @@
 <div class="flex flex-col gap-16 {{ if $is_education_first }}flex-col-reverse{{end}}">
 
 {{ if gt (len $experience) 0 }}
-<div class="w-full">
-  <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ i18n "experience" | default "Experience" }}</h2>
-  
-  {{/* Timeline container */}}
-  <div class="relative">
-    {{/* Gradient timeline line */}}
-    <div class="absolute left-4 sm:left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 via-primary-400 to-primary-600/50"></div>
-    
-    {{/* Experience items */}}
-    <div class="space-y-8">
-      {{ range $idx, $item := $experience }}
-      {{/* Card wrapper */}}
-      <div class="group relative pl-12 sm:pl-16">
-        
-        {{/* Timeline marker */}}
-        <div class="absolute left-0 sm:left-2 top-6 flex items-center justify-center">
-          {{/* Glowing dot */}}
-          <div class="relative">
-            <div class="absolute inset-0 w-8 h-8 bg-primary-500/30 rounded-full blur-md group-hover:bg-primary-500/50 transition-all duration-300"></div>
-            <div class="relative w-8 h-8 bg-white dark:bg-gray-900 border-2 border-primary-500 rounded-full flex items-center justify-center group-hover:border-primary-400 group-hover:scale-110 transition-all duration-300">
-              {{ $icon := index $item "icon" }}
-              {{ if $icon }}
-                {{ partial "functions/get_icon" (dict "name" $icon "attributes" "class='w-4 h-4 text-primary-600 dark:text-primary-400'") }}
-              {{else}}
-                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 256 256" class="w-4 h-4 text-primary-600 dark:text-primary-400"><path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,72v41.61A184,184,0,0,1,128,136a184.07,184.07,0,0,1-88-22.38V72Zm0,128H40V131.64A200.19,200.19,0,0,0,128,152a200.25,200.25,0,0,0,88-20.37V200ZM104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112Z"></path></svg>
-              {{end}}
-            </div>
-          </div>
-        </div>
-        
-        {{/* Content card */}}
-        <div class="relative bg-white dark:bg-white/[0.02] backdrop-blur-sm rounded-xl border border-gray-200 dark:border-white/[0.06] p-6 hover:bg-gray-50 dark:hover:bg-white/[0.04] hover:border-primary-300 dark:hover:border-primary-500/30 transition-all duration-300 group-hover:translate-x-1 shadow-sm dark:shadow-none">
-          
-          {{/* Header row */}}
-          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-            <div>
-              {{/* Role/Position */}}
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
-                {{ index $item "role" }}
-              </h3>
-              {{/* Company */}}
-              <p class="text-primary-600 dark:text-primary-400 font-medium mt-1">
-                {{ index $item "org" }}
-              </p>
-            </div>
-            
-            {{/* Date badge */}}
-            <div class="grid grid-cols-[1rem_auto] items-center gap-x-2 gap-y-1 text-sm text-gray-500 dark:text-gray-400 shrink-0">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-              </svg>
-              <time>
-                {{ $start := index $item "start" }}
-                {{ $end := index $item "end" }}
-                {{ if $start }}
-                  {{ $parsed := try (time $start) }}
-                  {{ if not $parsed.Err }}
-                    {{ $parsed.Value | time.Format $date_format }} –
-                  {{ else }}
-                    {{ $start }} –
-                  {{ end }}
-                {{ end }}
-                {{ if $end }}
-                  {{ $parsed := try (time $end) }}
-                  {{ if not $parsed.Err }}
-                    {{ $parsed.Value | time.Format $date_format }}
-                  {{ else }}
-                    {{ $end }}
-                  {{ end }}
-                {{ else }}
-                  <span class="text-primary-600 dark:text-primary-400 font-medium">{{ i18n "present" | default "Present" }}</span>
-                {{end}}
-              </time>
-              {{ with index $item "location" }}
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-              </svg>
-              <span>{{ . }}</span>
-              {{ end }}
-            </div>
-          </div>
-
-          {{/* Description */}}
-          {{ with index $item "summary" }}
-          <div class="prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed">
-            {{ . | emojify | $page.RenderString }}
-          </div>
-          {{ end }}
-          
-          {{/* Tags/Skills */}}
-          {{ with index $item "tags" }}
-          <div class="flex flex-wrap gap-2 mt-4">
-            {{ range . }}
-            <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-primary-100 dark:bg-primary-500/10 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-500/20">
-              {{ . }}
-            </span>
-            {{ end }}
-          </div>
-          {{ end }}
-
-          {{/* Action button */}}
-          {{ $button := index $item "button" }}
-          {{ if reflect.IsMap $button }}
-            {{ $button_url := index $button "url" }}
-            {{ $button_text := index $button "text" | default "Learn more" }}
-            {{ $button_icon := index $button "icon" }}
-            {{ if $button_url }}
-            {{ $button_link := $button_url }}
-            {{ $button_target := "" }}
-            {{ $button_scheme := (urls.Parse $button_link).Scheme }}
-            {{ if not $button_scheme }}
-              {{ if not (hasPrefix $button_link "#") }}
-                {{ $button_link = $button_link | relLangURL }}
-              {{ end }}
-              {{ if eq (path.Ext $button_link) ".pdf" }}{{ $button_target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
-            {{ else if in (slice "http" "https") $button_scheme }}
-              {{ $button_target = "target=\"_blank\" rel=\"noopener\"" }}
-            {{ end }}
-            <div class="mt-4 pt-4 border-t border-gray-100 dark:border-white/5">
-              <a href="{{ $button_link | safeURL }}" {{ $button_target | safeHTMLAttr }} class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-                {{ with $button_icon }}
-                  {{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-4 h-4'") }}
-                {{ end }}
-                {{ $button_text }}
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-            </div>
-            {{ end }}
-          {{ end }}
-        </div>
-      </div>
+{{/* Work Experience: a horizontal timeline, oldest role on the left. Hover an
+     icon to preview that role's details in the bubble below; click to keep it
+     open until another icon is clicked; click the same icon again to close.
+     Without JavaScript every bubble is simply listed. Script: end of this file. */}}
+{{ $jobs := slice }}
+{{ range $idx, $item := $experience }}
+  {{ $start := index $item "start" }}
+  {{ $end := index $item "end" }}
+  {{ $start_text := $start }}
+  {{ $sort_key := 0 }}
+  {{ with $start }}
+    {{ $parsed := try (time .) }}
+    {{ if not $parsed.Err }}
+      {{ $start_text = $parsed.Value | time.Format $date_format }}
+      {{ $sort_key = add (mul $parsed.Value.Year 100) (int $parsed.Value.Month) }}
+    {{ else }}
+      {{/* "June 2023" style dates: time can't parse them, so read month and year. */}}
+      {{ $parts := split (strings.TrimSpace .) " " }}
+      {{ if eq (len $parts) 2 }}
+        {{ $months := dict "jan" 1 "feb" 2 "mar" 3 "apr" 4 "may" 5 "jun" 6 "jul" 7 "aug" 8 "sep" 9 "oct" 10 "nov" 11 "dec" 12 }}
+        {{ $m := index $months (substr (lower (index $parts 0)) 0 3) | default 0 }}
+        {{ $y := int (index $parts 1) }}
+        {{ $sort_key = add (mul $y 100) $m }}
       {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $sort_key = mul $sort_key 10 }}
+  {{ $end_text := $end }}
+  {{ with $end }}
+    {{ $parsed := try (time .) }}
+    {{ if not $parsed.Err }}{{ $end_text = $parsed.Value | time.Format $date_format }}{{ end }}
+  {{ end }}
+  {{/* Ongoing roles sort after others that started the same month. */}}
+  {{ if not $end }}{{ $sort_key = add $sort_key 1 }}{{ end }}
+  {{ $jobs = $jobs | append (merge $item (dict "idx" $idx "sort_key" $sort_key "start_text" $start_text "end_text" $end_text)) }}
+{{ end }}
+{{ $jobs = sort $jobs "sort_key" "asc" }}
+
+<div class="w-full xp" data-xp>
+  <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ i18n "experience" | default "Experience" }}</h2>
+
+  <div class="xp-track" style="--xp-n: {{ len $jobs }}" role="group" aria-label="{{ i18n "experience" | default "Experience" }} timeline">
+    {{ range $n, $job := $jobs }}
+    <div class="xp-stop">
+      <button type="button" class="xp-node" data-xp-node="{{ $n }}"
+              aria-controls="xp-panel-{{ $n }}" aria-expanded="false"
+              aria-label="{{ $job.role }}, {{ $job.org }}">
+        {{ partial "functions/get_icon" (dict "name" ($job.icon | default "briefcase") "attributes" "class='xp-node-icon' aria-hidden='true'") }}
+      </button>
+      <p class="xp-label-role">{{ $job.role }}</p>
+      <p class="xp-label-org">{{ $job.org }}</p>
+      <p class="xp-label-date">{{ $job.start_text }} – {{ with $job.end_text }}{{ . }}{{ else }}{{ i18n "present" | default "Present" }}{{ end }}</p>
     </div>
+    {{ end }}
+  </div>
+
+  <div class="xp-stage">
+    <p class="xp-hint" aria-hidden="true">Hover over a role to preview it. Click to keep it open.</p>
+    {{ range $n, $job := $jobs }}
+    <div class="xp-panel" id="xp-panel-{{ $n }}" data-xp-panel="{{ $n }}">
+      <div class="xp-bubble">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ $job.role }}</h3>
+            <p class="text-primary-600 dark:text-primary-400 font-medium mt-1">{{ $job.org }}</p>
+          </div>
+          <div class="grid grid-cols-[1rem_auto] items-center gap-x-2 gap-y-1 text-sm text-gray-500 dark:text-gray-400 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <time>{{ $job.start_text }} – {{ with $job.end_text }}{{ . }}{{ else }}<span class="text-primary-600 dark:text-primary-400 font-medium">{{ i18n "present" | default "Present" }}</span>{{ end }}</time>
+            {{ with $job.location }}
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+            </svg>
+            <span>{{ . }}</span>
+            {{ end }}
+          </div>
+        </div>
+
+        {{ with $job.summary }}
+        <div class="xp-summary prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed">
+          {{ . | emojify | $page.RenderString }}
+        </div>
+        {{ end }}
+
+        {{ with $job.tags }}
+        <div class="flex flex-wrap gap-2 mt-4">
+          {{ range . }}
+          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-primary-100 dark:bg-primary-500/10 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-500/20">{{ . }}</span>
+          {{ end }}
+        </div>
+        {{ end }}
+
+        {{ $button := $job.button }}
+        {{ if and (reflect.IsMap $button) (index $button "url") }}
+          {{ $button_link := index $button "url" }}
+          {{ $button_target := "" }}
+          {{ $button_scheme := (urls.Parse $button_link).Scheme }}
+          {{ if not $button_scheme }}
+            {{ if not (hasPrefix $button_link "#") }}{{ $button_link = $button_link | relLangURL }}{{ end }}
+            {{ if eq (path.Ext $button_link) ".pdf" }}{{ $button_target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
+          {{ else if in (slice "http" "https") $button_scheme }}
+            {{ $button_target = "target=\"_blank\" rel=\"noopener\"" }}
+          {{ end }}
+          <div class="mt-4 pt-4 border-t border-gray-100 dark:border-white/5">
+            <a href="{{ $button_link | safeURL }}" {{ $button_target | safeHTMLAttr }} class="inline-flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+              {{ with index $button "icon" }}{{ partial "functions/get_icon" (dict "name" . "attributes" "class='w-4 h-4'") }}{{ end }}
+              {{ index $button "text" | default "Learn more" }}
+            </a>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
   </div>
 </div>
+
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  if (!root || !root.matches('[data-xp]')) return;
+  const nodes = [...root.querySelectorAll('[data-xp-node]')];
+  const panels = [...root.querySelectorAll('[data-xp-panel]')];
+  const stage = root.querySelector('.xp-stage');
+  let pinned = null;     // index kept open by a click
+  let muted = null;      // node just un-pinned: ignore its hover until the pointer leaves
+  let hideTimer = null;
+
+  function show(i) {
+    clearTimeout(hideTimer);
+    nodes.forEach((n, k) => {
+      n.classList.toggle('is-active', k === i);
+      n.classList.toggle('is-pinned', k === pinned);
+      n.setAttribute('aria-expanded', String(k === i));
+    });
+    panels.forEach((p, k) => p.classList.toggle('is-open', k === i));
+    root.classList.toggle('has-open', i !== null);
+    if (i !== null) {
+      // Point the bubble's arrow at the active icon.
+      const a = nodes[i].getBoundingClientRect();
+      const s = stage.getBoundingClientRect();
+      stage.style.setProperty('--xp-arrow-x', (a.left + a.width / 2 - s.left) + 'px');
+    }
+  }
+  const restore = () => { hideTimer = setTimeout(() => show(pinned), 200); };
+
+  nodes.forEach((node, i) => {
+    node.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || muted === i) return;
+      show(i);
+    });
+    node.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (muted === i) muted = null;
+      restore();
+    });
+    node.addEventListener('click', () => {
+      if (pinned === i) { pinned = null; muted = i; show(null); }
+      else { pinned = i; muted = null; show(i); }
+    });
+  });
+  // Moving from an icon into its bubble keeps the bubble open.
+  stage.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && root.classList.contains('has-open')) clearTimeout(hideTimer); });
+  stage.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') restore(); });
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pinned !== null) { const i = pinned; pinned = null; show(null); nodes[i].focus(); }
+  });
+  addEventListener('resize', () => { const i = nodes.findIndex(n => n.classList.contains('is-active')); if (i >= 0) show(i); });
+  root.classList.add('is-enhanced');
+})();
+</script>
 {{ end }}
 
 {{ if gt (len $education) 0 }}
