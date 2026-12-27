@@ -58,10 +58,6 @@ sections:
       title: Contact
       cards:
         - items:
-            - label: Looking for
-              value: Full-time quality engineering roles
-              note: In medical devices
-              icon: briefcase
             - label: Email
               value: benjaminhan830@gmail.com
               note: Fastest way to reach me
@@ -76,6 +72,11 @@ sections:
               value: bhan830
               url: https://github.com/bhan830
               icon: brands/github
+        - items:
+            - label: Looking for
+              value: Full-time quality engineering roles
+              note: In medical devices
+              icon: briefcase
             - label: Career interests
               value:
                 - Medical Device Quality Engineering
