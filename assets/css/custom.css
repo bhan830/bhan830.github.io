@@ -985,6 +985,13 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .xp-bubble { padding: 1.25rem; }
 }
 
+/* Desktop: columns share the screen width and long labels wrap, so every job
+   is visible without scrolling. */
+@media (min-width: 1024px) {
+  .xp-track { width: 100%; grid-template-columns: repeat(var(--xp-n, 4), minmax(0, 1fr)); }
+  .xp-stop { white-space: normal; text-wrap: balance; }
+}
+
 /* Desktop: Work Experience fills exactly one screen below the navbar. */
 @media (min-width: 1024px) {
   .xp { min-height: calc(100svh - var(--navbar-height, 4.6875rem)); display: flex; flex-direction: column; }

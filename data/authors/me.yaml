@@ -109,6 +109,19 @@ experience:
       - Collaborated with teaching staff to develop course content and improve Canvas modules
       - Revised homework assignments, created instructional walkthroughs, and contributed resources to strengthen student understanding
 
+  - role: Teaching Aide
+    org: UW Robinson Center for Young Scholars
+    icon: user-group
+    logo: robinson-center.png
+    location: Seattle, WA
+    start: June 2024
+    summary: |
+      - Mentor students in Saturday courses on 3D printing, Python, R, Java, materials science, and biotechnology
+      - Mentored summer students on the principles of data visualization and analysis using Google Sheets
+      - Documented student work and delivered assessments and progress reports during the summer program
+      - Collaborate with instructors to make weekly lessons more efficient and engaging for students
+      - Maintain consistent communication with teaching staff to ensure student safety and accommodate student needs
+
   - role: Engineering Services Intern
     org: UW Facilities
     icon: building-office-2
