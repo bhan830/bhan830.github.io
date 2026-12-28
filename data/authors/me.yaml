@@ -135,8 +135,9 @@ experience:
       - Established metadata tagging procedures to ensure database integrity, support efficient document retrieval, and maintain record quality
       - Collaborated with engineering professionals to optimize document management processes and improve the efficiency of technical information retrieval
 
-  - role: SummerWorks Engineering Intern
+  - role: Civil Engineering Intern
     org: City of Portland, Bureau of Environmental Services
+    org_short: City of Portland   # timeline label; the details box shows the full org
     icon: wrench-screwdriver
     logo: portland-bes.png
     logo_padded: true

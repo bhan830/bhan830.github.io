@@ -93,7 +93,7 @@
       {{ end }}
 
       {{ if or $role $org }}
-        {{ $experience = $experience | append (dict "logo" (index . "logo") "logo_padded" (index . "logo_padded") "role" $role "org" $org "location" $location "start" $start "end" $end "summary" $summary "icon" $icon "tags" $tags "button" (dict "url" $button_url "text" $button_text "icon" $button_icon)) }}
+        {{ $experience = $experience | append (dict "org_short" (index . "org_short") "logo" (index . "logo") "logo_padded" (index . "logo_padded") "role" $role "org" $org "location" $location "start" $start "end" $end "summary" $summary "icon" $icon "tags" $tags "button" (dict "url" $button_url "text" $button_text "icon" $button_icon)) }}
       {{ end }}
     {{ end }}
   {{ end }}
@@ -220,7 +220,7 @@
         {{ end }}
       </button>
       <p class="xp-label-role">{{ $job.role }}</p>
-      <p class="xp-label-org">{{ $job.org }}</p>
+      <p class="xp-label-org">{{ $job.org_short | default $job.org }}</p>
       <p class="xp-label-date">{{ $job.start_text }} – {{ with $job.end_text }}{{ . }}{{ else }}{{ i18n "present" | default "Present" }}{{ end }}</p>
     </div>
     {{ end }}
