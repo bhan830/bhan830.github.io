@@ -93,7 +93,7 @@
       {{ end }}
 
       {{ if or $role $org }}
-        {{ $experience = $experience | append (dict "role" $role "org" $org "location" $location "start" $start "end" $end "summary" $summary "icon" $icon "tags" $tags "button" (dict "url" $button_url "text" $button_text "icon" $button_icon)) }}
+        {{ $experience = $experience | append (dict "logo" (index . "logo") "logo_padded" (index . "logo_padded") "role" $role "org" $org "location" $location "start" $start "end" $end "summary" $summary "icon" $icon "tags" $tags "button" (dict "url" $button_url "text" $button_text "icon" $button_icon)) }}
       {{ end }}
     {{ end }}
   {{ end }}
@@ -204,11 +204,17 @@
   <div class="xp-scroll" style="--xp-n: {{ len $jobs }}">
   <div class="xp-track" role="group" aria-label="{{ i18n "experience" | default "Experience" }} timeline">
     {{ range $n, $job := $jobs }}
+    {{ $logo := "" }}
+    {{ with $job.logo }}{{ $logo = resources.Get (printf "media/logos/%s" .) }}{{ end }}
     <div class="xp-stop">
-      <button type="button" class="xp-node" data-xp-node="{{ $n }}"
+      <button type="button" class="xp-node{{ if $logo }} has-logo{{ if $job.logo_padded }} is-padded{{ end }}{{ end }}" data-xp-node="{{ $n }}"
               aria-controls="xp-panel-{{ $n }}" aria-expanded="false"
               aria-label="{{ $job.role }}, {{ $job.org }}">
+        {{ if $logo }}
+        <img class="xp-node-logo" src="{{ $logo.RelPermalink }}" width="{{ $logo.Width }}" height="{{ $logo.Height }}" alt="">
+        {{ else }}
         {{ partial "functions/get_icon" (dict "name" ($job.icon | default "briefcase") "attributes" "class='xp-node-icon' aria-hidden='true'") }}
+        {{ end }}
       </button>
       <p class="xp-label-role">{{ $job.role }}</p>
       <p class="xp-label-org">{{ $job.org }}</p>
