@@ -159,7 +159,7 @@
 <div class="flex flex-col gap-16 {{ if $is_education_first }}flex-col-reverse{{end}}">
 
 {{ if gt (len $experience) 0 }}
-{{/* Work Experience: a horizontal timeline, newest role on the left and
+{{/* Work Experience: a horizontal timeline, latest-ending role on the left and
      shown on load. Hovering an icon shows that role's details in the bubble
      below, and they stay until another icon is hovered. Tapping or keyboard
      focus selects a role too, for touch screens and keyboards. Without
@@ -168,32 +168,35 @@
 {{ range $idx, $item := $experience }}
   {{ $start := index $item "start" }}
   {{ $end := index $item "end" }}
-  {{ $start_text := $start }}
-  {{ $sort_key := 0 }}
-  {{ with $start }}
-    {{ $parsed := try (time .) }}
-    {{ if not $parsed.Err }}
-      {{ $start_text = $parsed.Value | time.Format $date_format }}
-      {{ $sort_key = add (mul $parsed.Value.Year 100) (int $parsed.Value.Month) }}
-    {{ else }}
-      {{/* "June 2023" style dates: time can't parse them, so read month and year. */}}
-      {{ $parts := split (strings.TrimSpace .) " " }}
-      {{ if eq (len $parts) 2 }}
-        {{ $months := dict "jan" 1 "feb" 2 "mar" 3 "apr" 4 "may" 5 "jun" 6 "jul" 7 "aug" 8 "sep" 9 "oct" 10 "nov" 11 "dec" 12 }}
-        {{ $m := index $months (substr (lower (index $parts 0)) 0 3) | default 0 }}
-        {{ $y := int (index $parts 1) }}
-        {{ $sort_key = add (mul $y 100) $m }}
+  {{/* Display text and a YYYYMM sort number for each date. */}}
+  {{ $texts := slice }}
+  {{ $keys := slice }}
+  {{ range slice $start $end }}
+    {{ $text := . }}
+    {{ $key := 0 }}
+    {{ with . }}
+      {{ $parsed := try (time .) }}
+      {{ if not $parsed.Err }}
+        {{ $text = $parsed.Value | time.Format $date_format }}
+        {{ $key = add (mul $parsed.Value.Year 100) (int $parsed.Value.Month) }}
+      {{ else }}
+        {{/* "June 2023" style dates: time can't parse them, so read month and year. */}}
+        {{ $parts := split (strings.TrimSpace .) " " }}
+        {{ if eq (len $parts) 2 }}
+          {{ $months := dict "jan" 1 "feb" 2 "mar" 3 "apr" 4 "may" 5 "jun" 6 "jul" 7 "aug" 8 "sep" 9 "oct" 10 "nov" 11 "dec" 12 }}
+          {{ $m := index $months (substr (lower (index $parts 0)) 0 3) | default 0 }}
+          {{ $key = add (mul (int (index $parts 1)) 100) $m }}
+        {{ end }}
       {{ end }}
     {{ end }}
+    {{ $texts = $texts | append $text }}
+    {{ $keys = $keys | append $key }}
   {{ end }}
-  {{ $sort_key = mul $sort_key 10 }}
-  {{ $end_text := $end }}
-  {{ with $end }}
-    {{ $parsed := try (time .) }}
-    {{ if not $parsed.Err }}{{ $end_text = $parsed.Value | time.Format $date_format }}{{ end }}
-  {{ end }}
-  {{/* Ongoing roles sort ahead of others that started the same month. */}}
-  {{ if not $end }}{{ $sort_key = add $sort_key 1 }}{{ end }}
+  {{ $start_text := index $texts 0 }}
+  {{ $end_text := index $texts 1 }}
+  {{/* Most recent end date first, ongoing roles ahead of all; ties go to the later start. */}}
+  {{ $end_key := cond (eq $end "") 999999 (index $keys 1) }}
+  {{ $sort_key := add (mul $end_key 1000000) (index $keys 0) }}
   {{ $jobs = $jobs | append (merge $item (dict "idx" $idx "sort_key" $sort_key "start_text" $start_text "end_text" $end_text)) }}
 {{ end }}
 {{ $jobs = sort $jobs "sort_key" "desc" }}
