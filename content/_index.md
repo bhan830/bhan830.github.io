@@ -74,19 +74,10 @@ sections:
               icon: brands/github
         - items:
             - label: Looking for
-              value: Full-time quality engineering roles
-              note: In medical devices
-              icon: briefcase
-            - label: Career interests
-              value:
-                - Medical Device Quality Engineering
-                - Clinical AI Validation & Testing
-                - Healthcare Data Analytics
-              icon: light-bulb
+              value: Full-time quality engineering roles in medical devices
             - label: Location
               value: Seattle, WA
-              note: Pacific Northwest preferred<br>Open to on-site and hybrid roles<br>Pacific Time (PT)
-              icon: map-pin
+              note: Open to on-site and hybrid roles
       form:
         title: Send a Message
         action: https://docs.google.com/forms/d/e/1FAIpQLSfQR0Yt_rB9nPYKYYcmHo8peKbkBoG3O-WfrkEw27A9iMsU1w/formResponse
