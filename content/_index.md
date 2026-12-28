@@ -75,9 +75,11 @@ sections:
         - items:
             - label: Looking for
               value: Full-time quality engineering roles in medical devices
+              icon: briefcase
             - label: Location
               value: Seattle, WA
               note: Open to on-site and hybrid roles
+              icon: map-pin
       form:
         title: Send a Message
         action: https://docs.google.com/forms/d/e/1FAIpQLSfQR0Yt_rB9nPYKYYcmHo8peKbkBoG3O-WfrkEw27A9iMsU1w/formResponse

@@ -707,9 +707,9 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .hb-cp-grid{align-items:stretch}
   .hb-cp-cards{display:flex;flex-direction:column}
   .hb-cp-card{flex:1 1 auto;display:flex;flex-direction:column}
-  .hb-cp-rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+  .hb-cp-rows{flex:1;display:flex;flex-direction:column;justify-content:center}
   .hb-cp-lead-side{flex:none}
-  .hb-cp-card:not(:first-child){flex:none}  /* info card sizes to its rows; the links card takes the extra height */
+  .hb-cp-card{flex:1 1 auto}  /* both cards share the extra height; rows sit together in the middle */
   .hb-cp-form-card{display:flex;flex-direction:column}
   .hb-cp-form{flex:1;grid-template-rows:auto auto 1fr}
   .hb-cp-form .hb-cp-field:has(textarea){grid-template-rows:auto 1fr}
