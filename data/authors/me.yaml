@@ -238,4 +238,4 @@ skills:
       - name: Flutter
         icon: brands/flutter
       - name: Promptfoo
-        icon: hero/beaker
+        icon: custom/promptfoo

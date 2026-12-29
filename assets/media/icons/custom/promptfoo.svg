@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17.5 22.5 400 400">
+  <!-- One-color mark: white areas of the mask are painted in currentColor, black areas are see-through -->
+  <mask id="promptfoo-mark" maskUnits="userSpaceOnUse" x="17.5" y="22.5" width="400" height="400">
+    <!-- Ears, then hat crown, head and scarf, and hat brim, each with a see-through gap around it -->
+    <g fill="#fff" stroke="#000" stroke-width="32" stroke-linejoin="round" paint-order="stroke">
+      <path stroke="none" d="M54 62Q102 59 141 77L130 103 120 135 72 142Q54 108 54 62ZM381 62Q333 59 294 77L305 103 315 135 363 142Q381 108 381 62Z"/>
+      <path d="M217.5 28L265 50 286 99H149L170 50Z"/>
+      <path d="M100 158H335L385 217 346 262 340 286 217.5 412 95 286 89 262 50 217Z"/>
+      <path d="M146 116H289L358 147Q217.5 170 77 147Z"/>
+    </g>
+    <!-- Cheeks, eyes, muzzle -->
+    <path d="M148 188C116 194 92 210 84 238 98 249 110 254 126 259 120 232 128 210 148 188ZM287 188C319 194 341 208 348 228 337 249 325 254 309 259 315 232 307 210 287 188Z"/>
+    <circle cx="172" cy="203" r="12"/>
+    <circle cx="263" cy="203" r="12"/>
+    <path d="M217.5 210C190 210 164 236 164 258Q164 268 170 275C190 283 205 287 217.5 289 230 287 245 283 265 275Q271 268 271 258C271 236 245 210 217.5 210Z"/>
+    <path fill="#fff" d="M210 228H225Q241 228 241 238C240 249 227 258 217.5 263 208 258 195 249 194 238Q194 228 210 228Z"/>
+    <!-- Magnifying glass -->
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#000" stroke-width="60" d="M349 327L377 360"/>
+      <circle cx="320" cy="293" r="38" fill="#000" stroke="#000" stroke-width="48"/>
+      <circle cx="320" cy="293" r="38" stroke="#fff" stroke-width="19"/>
+      <path stroke="#fff" stroke-width="30" d="M349 327L377 360"/>
+    </g>
+  </mask>
+  <path fill="currentColor" mask="url(#promptfoo-mark)" d="M17.5 22.5H417.5V422.5H17.5Z"/>
+</svg>
