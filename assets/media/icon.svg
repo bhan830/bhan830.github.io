@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Static fallback (default indigo pack). layouts/_partials/hooks/head-end/dynamic-favicon.html
+  <!-- Static fallback (deep blue, matches colors_light in params.yaml). layouts/_partials/hooks/head-end/dynamic-favicon.html
        replaces this at runtime with one matching the active theme pack and light/dark mode. -->
   <style>
-    .bg { fill: #4f39f6 }
+    .bg { fill: #1b399d }
     .fg { fill: #ffffff }
     @media (prefers-color-scheme: dark) {
       .bg { fill: #50a2ff }

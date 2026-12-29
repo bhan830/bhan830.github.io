@@ -551,7 +551,7 @@ body {
   transition: transform 0.2s ease;
 }
 #site-header .navbar-brand:hover svg.hb-monogram { transform: scale(1.06); }
-.hb-monogram-bg { fill: var(--color-primary-600, #4f39f6); }
+.hb-monogram-bg { fill: var(--color-primary-600, #1b399d); }
 .hb-monogram-fg { fill: #fff; }
 .dark .hb-monogram-bg { fill: var(--color-primary-400, #50a2ff); }
 .dark .hb-monogram-fg { fill: var(--color-primary-950, #162556); }
