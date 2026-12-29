@@ -219,7 +219,7 @@ skills:
       - name: LabVIEW
         icon: custom/labview
       - name: COMSOL Multiphysics
-        icon: hero/cube-transparent
+        icon: custom/comsol
       - name: Onshape
         icon: hero/cube
       - name: SolidWorks
