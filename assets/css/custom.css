@@ -2,28 +2,15 @@
   padding-bottom: 100px !important;
 }
 
-/* Extend gradient mesh across the full page, remove per-section white backgrounds */
+/* One flat surface for every page and section (same colour as the hero, Education
+   and Projects), with the theme's per-section backgrounds removed. */
 body {
-  background-color: var(--hb-color-background) !important;
-  background-image: linear-gradient(
-    to bottom right,
-    color-mix(in srgb, var(--color-primary-500) 20%, transparent),
-    transparent 50%,
-    color-mix(in srgb, var(--color-secondary-500) 20%, transparent)
-  ) !important;
-  background-attachment: scroll !important;
+  background: #f6f7f9 !important;
   /* clip (not hidden) trims the 100vw title bars' scrollbar-width overhang
      without creating a scroll container, so position: sticky keeps working. */
   overflow-x: clip;
 }
-
-/* Fixed backgrounds are ignored/janky on iOS Safari and costly on phones;
-   keep the fixed gradient for md+ only. */
-@media (min-width: 768px) {
-  body {
-    background-attachment: fixed !important;
-  }
-}
+.dark body { background: #0b0f17 !important; }
 
 .home-section-bg {
   background-color: transparent !important;
