@@ -221,7 +221,7 @@ skills:
       - name: COMSOL Multiphysics
         icon: custom/comsol
       - name: Onshape
-        icon: hero/cube
+        icon: custom/onshape
       - name: SolidWorks
         icon: brands/dassaultsystemes
 
