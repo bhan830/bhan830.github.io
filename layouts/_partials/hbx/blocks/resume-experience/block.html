@@ -206,6 +206,7 @@
 
   <div class="xp-scroll" style="--xp-n: {{ len $jobs }}">
   <div class="xp-track" role="group" aria-label="{{ i18n "experience" | default "Experience" }} timeline">
+    <span class="xp-now" aria-hidden="true">{{ i18n "present" | default "Present" }}</span>
     {{ range $n, $job := $jobs }}
     {{ $logo := "" }}
     {{ with $job.logo }}{{ $logo = resources.Get (printf "media/logos/%s" .) }}{{ end }}

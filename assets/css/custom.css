@@ -894,12 +894,29 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   width: max-content; min-width: 100%;
   padding-top: .375rem;        /* room for the active icon's ring */
 }
-.xp-track::before {           /* the line, from first icon centre to last */
-  content: ""; position: absolute; top: 2.125rem; height: 2px;
-  left: calc(50% / var(--xp-n, 4)); right: calc(50% / var(--xp-n, 4));
-  background: var(--color-primary-300);
+.xp-track {
+  --xp-line-y: 2.125rem;
+  --xp-line-color: var(--color-primary-300);
+  --xp-line-start: calc(50% / var(--xp-n, 4) - 5.5rem);   /* arrow tip, left of the first icon */
 }
-.dark .xp-track::before { background: rgb(255 255 255 / .15); }
+.dark .xp-track { --xp-line-color: rgb(148 163 184 / .6); }
+.xp-track::before {           /* the line, from the arrow tip to the last icon's centre */
+  content: ""; position: absolute; top: var(--xp-line-y); height: 2px;
+  left: var(--xp-line-start); right: calc(50% / var(--xp-n, 4));
+  background: var(--xp-line-color);
+}
+/* Arrowhead and "Present" label: time runs right to left, towards today. */
+.xp-track::after {
+  content: ""; position: absolute; box-sizing: border-box;
+  top: calc(var(--xp-line-y) + 1px - .3125rem); left: calc(var(--xp-line-start) + 1px);
+  width: .625rem; height: .625rem; transform: rotate(-45deg);
+  border: solid var(--xp-line-color); border-width: 2px 0 0 2px;
+}
+.xp-now {
+  position: absolute; left: var(--xp-line-start); top: calc(var(--xp-line-y) - 1.625rem);
+  font-size: .75rem; line-height: 1rem; color: var(--color-gray-500, #6b7280);
+}
+.dark .xp-now { color: var(--color-gray-400, #9ca3af); }
 .xp-stop { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 .5rem; white-space: nowrap; }
 .xp-node {
   position: relative; z-index: 1;
@@ -980,7 +997,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 @media (max-width: 639px) {
   .xp-node { width: 2.75rem; height: 2.75rem; }
   .xp-node-icon { width: 1.25rem; height: 1.25rem; }
-  .xp-track::before { top: 1.75rem; }
+  .xp-track { --xp-line-y: 1.75rem; }
   .xp-bubble { padding: 1.25rem; }
 }
 
