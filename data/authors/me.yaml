@@ -13,7 +13,7 @@ status:
   icon: ""
 role: Junior Quality Engineer
 bio: |
-  Hello! I’m a quality engineer with a biomedical engineering background, working at the intersection of regulated quality systems and data science. As a Junior Quality Engineer at a medical device company, I handle complaint investigations, nonconformance reporting, root-cause analysis, document control, and internal audits within an ISO 13485 quality management system. I also build the data tools behind that work, including Tableau dashboards for quality reporting and automated Excel/VBA workflows that cut down manual data entry. My data science side carries the same mindset. On medical AI projects throughout my graduate studies, I’ve designed testing and validation pipelines, LLM evaluation systems, and segmentation benchmarks that check whether clinical AI tools perform reliably before anyone depends on them. Whether it’s a complaint investigation or a model evaluation, I focus on making systems traceable, well documented, and supported by data.
+  Hello! I am a quality engineer with a biomedical engineering background, working at the intersection of regulated quality systems and data science. At Bio-Therapeutic, I investigate complaints and nonconformances under ISO 13485 and build the dashboards and tools that support that work. In graduate school at UW, I tested whether clinical AI tools were reliable enough for neurotrauma clinicians to use. I am looking for a full-time quality engineering role in medical devices.
 affiliations:
   - name: Bio-Therapeutic | Seattle, WA
 #     url: https://www.washington.edu/
