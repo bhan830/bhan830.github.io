@@ -829,6 +829,11 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .dark .hero-interests li { color: var(--color-gray-200, #e5e7eb); border-color: #1f2633; }
 .hero-interests p { margin: 0; }
 
+/* Room for the social-link tooltips, which open just above the buttons. Adds to
+   the column's own gap below lg (1.5rem, 2rem at md) for 2.75rem in total. */
+.hero-left > .hero-buttons { margin-top: 1.25rem !important; }
+@media (min-width: 768px) { .hero-left > .hero-buttons { margin-top: .75rem !important; } }
+
 /* Buttons: one accent color; Resume solid, Contact outlined. */
 .hero-btn {
   display: inline-flex; align-items: center; justify-content: center;
@@ -861,12 +866,16 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 
   .hero-left > * { margin-block: 0 !important; }
   .hero-left > * + * { margin-top: 1.25rem !important; }
+  .hero-left > .hero-buttons { margin-top: 2.75rem !important; }
   .hb-hero .avatar-wrapper,
   .hb-hero .avatar { width: 160px !important; height: 160px !important; }
   .hb-hero h1 { font-size: 2.5rem !important; line-height: 1.1 !important; white-space: nowrap; }
   .hero-left .space-y-3 > * + * { margin-top: .4rem !important; }
   .hero-left .text-2xl { font-size: 1.25rem !important; }
 
+  /* As tall as the left column, so Summary starts level with the photo and
+     Interests ends level with the buttons. */
+  .hero-right { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
   .hero-right > * { margin-block: 0 !important; }
   .hero-right > * + * { margin-top: 2rem !important; }
   .hb-hero .bio-text { font-size: 1.0625rem; line-height: 1.7; }
