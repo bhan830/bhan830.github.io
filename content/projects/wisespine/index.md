@@ -19,7 +19,7 @@ start_date: 2025-11-01
 end_date: ''
 stats:
   - value: "30.1%"
-    label: Lower Cobb angle error from better ground truth
+    label: Largest reduction in Cobb angle error, from better ground truth
   - value: "2–4×"
     label: Larger gains from data prep than from architecture
   - value: "481"

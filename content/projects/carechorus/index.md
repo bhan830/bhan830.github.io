@@ -24,14 +24,14 @@ links:
     label: carechorus.ca
 role: Evaluation Infrastructure Lead
 stats:
+  - value: "4"
+    label: LLMs evaluated via OpenRouter
   - value: "17"
     label: Automated Promptfoo assertions
   - value: "100%"
     label: Pass rate on 17 real-world documents
   - value: "15"
     label: Clinical entity types covered
-  - value: "4"
-    label: LLMs evaluated via OpenRouter
 stack:
   - group: Languages
     items: [Dart]
