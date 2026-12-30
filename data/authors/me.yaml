@@ -13,7 +13,9 @@ status:
   icon: ""
 role: Junior Quality Engineer
 bio: |
-  Hello! I am a quality engineer with a biomedical engineering background, working at the intersection of regulated quality systems and data science. At Bio-Therapeutic, I investigate complaints and nonconformances under ISO 13485 and build the dashboards and tools that support that work. In graduate school at UW, I tested whether clinical AI tools were reliable enough for neurotrauma clinicians to use. I am looking for a full-time quality engineering role in medical devices.
+  I investigate complaints and nonconformances for medical devices at Bio-Therapeutic, and build the dashboards and tools that support that work under ISO 13485.
+
+  In graduate school at UW, I tested whether clinical AI tools were reliable enough for neurotrauma clinicians to use. I'm now looking for a full-time quality engineering role in medical devices.
 affiliations:
   - name: Bio-Therapeutic | Seattle, WA
 #     url: https://www.washington.edu/
@@ -50,12 +52,8 @@ education:
     gpa: "3.94"
     summary: "Annual Dean's List<br>Selected Graduation Speaker"
     courses:
-      - "BIOEN 536: Quantitative Physiology"
-      - "BIOEN 550: Tissue Optics and Imaging"
       - "BIOEN 568: Real-Time Biosignal Processing"
-      - "BIOEN 584: Computational Modeling and Simulation of Bioelectricity"
-      - "BIOEN 590: Biomedical Entrepreneurship"
-      - "INFO 340: Client-Side Development"
+      - "BIOEN 550: Tissue Optics and Imaging"
   - degree: "B.S. Bioengineering: Data Science"
     institution: University of Washington
     location: Seattle, WA
@@ -65,17 +63,8 @@ education:
     gpa: "3.47"
     summary: "Minor in Applied Mathematics<br>Member, Biomedical Engineering Society (BMES)"
     courses:
-      - "BIOEN 217: Introduction to MATLAB Fundamentals"
-      - "BIOEN 316: Signals and Sensors"
       - "BIOEN 400: Fundamentals of Bioengineering Design"
-      - "BIOEN 420: Medical Imaging"
-      - "BIOEN 560: Neural Engineering"
-      - "BIOEN 466: Neural Computation and Engineering Laboratory"
-      - "BIOEN 461: Neural Engineering Tech Studio"
-      - "CSE 163: Intermediate Data Programming"
-      - "CSE 412: Introduction to Data Visualization"
       - "CSE 416: Introduction to Machine Learning"
-      - "INFO 201: Foundational Skills for Data Science"
       - "INFO 330: Databases and Data Modeling"
 experience:
   - role: Junior Quality Engineer
@@ -149,93 +138,13 @@ experience:
       - Reduced manual engineering calculations by implementing Excel-based automation for pump curve and hydraulic analysis, improving the accuracy and reproducibility of engineering evaluations
       - Annotated pump station schematics, creating structured engineering records that improved document traceability and supported future maintenance and infrastructure planning
 
+# Shown as one line of text per group, in this order.
 skills:
-  - name: Quality & Regulatory
-    items:
-      - name: Complaint Investigation
-        icon: hero/chat-bubble-left-right-solid
-      - name: Nonconformance Reporting
-        icon: hero/exclamation-triangle-solid
-      - name: Root-Cause Analysis
-        icon: hero/document-magnifying-glass-solid
-      - name: Document Control
-        icon: hero/document-duplicate-solid
-      - name: Quality Data Trending
-        icon: hero/presentation-chart-line-solid
-      - name: ISO 13485
-        icon: hero/shield-check-solid
-
-  - name: Data and Health Informatics
-    items:
-      - name: OpenCV
-        icon: brands/opencv
-      - name: NumPy
-        icon: brands/numpy
-      - name: pandas
-        icon: brands/pandas
-      - name: scikit-learn
-        icon: brands/scikitlearn
-      - name: Tableau
-        icon: brands/tableau
-      - name: Medical Imaging
-        icon: custom/xray
-
-  - name: AI & Machine Learning
-    items:
-      - name: PyTorch
-        icon: brands/pytorch
-      - name: RAG Pipelines
-        icon: custom/rag-pipelines
-      - name: LLM Evaluation
-        icon: custom/llm-evaluation
-      - name: Prompt Engineering
-        icon: brands/openai
-      - name: Synthetic Data Generation
-        icon: hero/cpu-chip
-      - name: TensorFlow
-        icon: brands/tensorflow
-
-  - name: Programming Languages
-    items:
-      - name: Python
-        icon: brands/python
-      - name: MATLAB
-        icon: custom/matlab
-      - name: R
-        icon: brands/r
-      - name: SQL
-        icon: hero/circle-stack
-      - name: JavaScript
-        icon: brands/javascript
-      - name: VBA
-        icon: brands/microsoftexcel
-
-  - name: Engineering Software
-    items:
-      - name: Fusion 360
-        icon: brands/autodesk
-      - name: AutoCAD
-        icon: brands/autocad
-      - name: LabVIEW
-        icon: custom/labview
-      - name: COMSOL Multiphysics
-        icon: custom/comsol
-      - name: Onshape
-        icon: custom/onshape
-      - name: SolidWorks
-        icon: brands/dassaultsystemes
-
-  - name: Cloud & Developer Tools
-    items:
-      - name: AWS
-        icon: brands/amazonwebservices
-      - name: Git
-        icon: brands/git
-      - name: Linux
-        icon: brands/linux
-      - name: Firebase
-        icon: brands/firebase
-      - name: Flutter
-        icon: brands/flutter
-      - name: Promptfoo
-        icon: custom/promptfoo
+  - name: Quality
+    items: [Complaint investigation, nonconformance reporting, root cause analysis, verification and validation, internal audits, SOP development, document control, quality data trending, ISO 13485, ISO 9001]
+  - name: Data and programming
+    items: [Python, SQL, R, MATLAB, Excel/VBA, Tableau, JavaScript, pandas, NumPy, scikit-learn, Git, Linux, AWS]
+  - name: AI and imaging
+    items: [LLM evaluation, retrieval-augmented generation, synthetic data generation, medical imaging, PyTorch, TensorFlow, OpenCV]
+  - name: Engineering software
+    items: [SolidWorks, Fusion 360, Onshape, AutoCAD, LabVIEW, COMSOL Multiphysics]

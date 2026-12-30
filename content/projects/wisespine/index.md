@@ -17,15 +17,10 @@ institution: University of Washington | Seattle, WA
 affiliation: Amazon Web Services (AWS), UW Harborview Medical Center
 start_date: 2025-11-01
 end_date: ''
+# One headline number, shown on the homepage.
 stats:
   - value: "30.1%"
-    label: Lower Cobb angle error from better ground truth
-  - value: "2–4×"
-    label: Larger gains from data prep than from architecture
-  - value: "481"
-    label: AP spinal X-rays analyzed
-  - value: "3"
-    label: Segmentation architectures compared
+    label: "Largest cut in Cobb angle error, from better ground truth"
 stack:
   - group: Languages
     items: [Python]

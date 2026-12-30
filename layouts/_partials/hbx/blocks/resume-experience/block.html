@@ -154,16 +154,16 @@
   {{ end }}
 {{ end }}
 
-<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+{{/* content.show: "experience" or "education" shows just that part; unset shows both. */}}
+{{ $show := index $content "show" | default "" }}
+{{ if eq $show "experience" }}{{ $education = slice }}{{ end }}
+{{ if eq $show "education" }}{{ $experience = slice }}{{ end }}
 
+<div class="hb-wrap">
 <div class="flex flex-col gap-16 {{ if $is_education_first }}flex-col-reverse{{end}}">
 
 {{ if gt (len $experience) 0 }}
-{{/* Work Experience: a horizontal timeline, latest-ending role on the left and
-     shown on load. Hovering an icon shows that role's details in the bubble
-     below, and they stay until another icon is hovered. Tapping or keyboard
-     focus selects a role too, for touch screens and keyboards. Without
-     JavaScript every bubble is simply listed. Script: end of this block. */}}
+{{/* Work Experience: every role listed in full, most recent first. */}}
 {{ $jobs := slice }}
 {{ range $idx, $item := $experience }}
   {{ $start := index $item "start" }}
@@ -201,67 +201,26 @@
 {{ end }}
 {{ $jobs = sort $jobs "sort_key" "desc" }}
 
-<div class="w-full xp" data-xp>
-  <h2 class="mb-10 text-3xl font-bold text-gray-900 dark:text-white text-center">{{ i18n "experience" | default "Experience" }}</h2>
+<div class="w-full">
+  <h2>{{ i18n "experience" | default "Experience" }}</h2>
 
-  <div class="xp-scroll" style="--xp-n: {{ len $jobs }}">
-  <div class="xp-track" role="group" aria-label="{{ i18n "experience" | default "Experience" }} timeline">
-    {{ range $n, $job := $jobs }}
-    {{ $logo := "" }}
-    {{ with $job.logo }}{{ $logo = resources.Get (printf "media/logos/%s" .) }}{{ end }}
-    <div class="xp-stop">
-      <button type="button" class="xp-node{{ if $logo }} has-logo{{ if $job.logo_padded }} is-padded{{ end }}{{ end }}" data-xp-node="{{ $n }}"
-              aria-controls="xp-panel-{{ $n }}" aria-expanded="false"
-              aria-label="{{ $job.role }}, {{ $job.org }}">
-        {{ if $logo }}
-        <img class="xp-node-logo" src="{{ $logo.RelPermalink }}" width="{{ $logo.Width }}" height="{{ $logo.Height }}" alt="">
-        {{ else }}
-        {{ partial "functions/get_icon" (dict "name" ($job.icon | default "briefcase") "attributes" "class='xp-node-icon' aria-hidden='true'") }}
-        {{ end }}
-      </button>
-      <p class="xp-label-role">{{ $job.role }}</p>
-      <p class="xp-label-org">{{ $job.org_short | default $job.org }}</p>
-      <p class="xp-label-date">{{ $job.start_text }} – {{ with $job.end_text }}{{ . }}{{ else }}{{ i18n "present" | default "Present" }}{{ end }}</p>
-    </div>
-    {{ end }}
-  </div>
-  </div>
-
-  <div class="xp-stage">
-    {{ range $n, $job := $jobs }}
-    <div class="xp-panel" id="xp-panel-{{ $n }}" data-xp-panel="{{ $n }}">
-      <div class="xp-bubble">
-        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
-          <div>
-            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ $job.role }}</h3>
-            <p class="text-primary-600 dark:text-primary-400 font-medium mt-1">{{ $job.org }}</p>
-          </div>
-          <div class="grid grid-cols-[1rem_auto] items-center gap-x-2 gap-y-1 text-sm text-gray-500 dark:text-gray-400 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <time>{{ $job.start_text }} – {{ with $job.end_text }}{{ . }}{{ else }}<span class="text-primary-600 dark:text-primary-400 font-medium">{{ i18n "present" | default "Present" }}</span>{{ end }}</time>
-            {{ with $job.location }}
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-            </svg>
-            <span>{{ . }}</span>
-            {{ end }}
-          </div>
-        </div>
-
+  <ol class="xp-list">
+    {{ range $jobs }}
+    {{ $job := . }}
+    <li class="xp-job">
+      <div class="xp-when">
+        <p>{{ $job.start_text }} – {{ $job.end_text | default (i18n "present" | default "Present") }}</p>
+        {{ with $job.location }}<p>{{ . }}</p>{{ end }}
+      </div>
+      <div class="xp-what">
+        <h3 class="xp-role">{{ $job.role }}</h3>
+        <p class="xp-org">
+          {{ with $job.logo }}{{ with resources.Get (printf "media/logos/%s" .) }}<img class="xp-logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ end }}{{ end }}
+          {{ $job.org }}
+        </p>
         {{ with $job.summary }}
-        <div class="xp-summary prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-400 leading-relaxed">
+        <div class="xp-summary prose dark:prose-invert max-w-none">
           {{ . | emojify | $page.RenderString }}
-        </div>
-        {{ end }}
-
-        {{ with $job.tags }}
-        <div class="flex flex-wrap gap-2 mt-4">
-          {{ range . }}
-          <span class="px-2.5 py-1 text-xs font-medium rounded-full bg-primary-100 dark:bg-primary-500/10 text-primary-700 dark:text-primary-300 border border-primary-200 dark:border-primary-500/20">{{ . }}</span>
-          {{ end }}
         </div>
         {{ end }}
 
@@ -284,61 +243,17 @@
           </div>
         {{ end }}
       </div>
-    </div>
+    </li>
     {{ end }}
-  </div>
+  </ol>
 </div>
-
-<script>
-(() => {
-  const root = document.currentScript.previousElementSibling;
-  if (!root || !root.matches('[data-xp]')) return;
-  const nodes = [...root.querySelectorAll('[data-xp-node]')];
-  const panels = [...root.querySelectorAll('[data-xp-panel]')];
-  const stage = root.querySelector('.xp-stage');
-  const scroller = root.querySelector('.xp-scroll');
-  let current = 0;       // the newest role starts selected
-
-  function show(i) {
-    current = i;
-    nodes.forEach((n, k) => {
-      n.classList.toggle('is-active', k === i);
-      n.setAttribute('aria-expanded', String(k === i));
-    });
-    panels.forEach((p, k) => p.classList.toggle('is-open', k === i));
-    // Point the bubble's arrow at the active icon.
-    const a = nodes[i].getBoundingClientRect();
-    const s = stage.getBoundingClientRect();
-    // Clamped, for when the timeline is scrolled and the icon is off to the side.
-    const x = Math.min(Math.max(a.left + a.width / 2 - s.left, 28), s.width - 28);
-    stage.style.setProperty('--xp-arrow-x', x + 'px');
-  }
-
-  nodes.forEach((node, i) => {
-    node.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(i); });
-    node.addEventListener('click', () => {              // taps, and Enter/Space
-      show(i);
-      // On a scrolling timeline, bring the tapped icon's column into view.
-      const c = node.parentElement, r = c.getBoundingClientRect(), v = scroller.getBoundingClientRect();
-      if (r.left < v.left || r.right > v.right) scroller.scrollBy({ left: r.left + r.width / 2 - (v.left + v.width / 2), behavior: 'smooth' });
-    });
-    node.addEventListener('focus', () => show(i));   // Tab
-  });
-  addEventListener('resize', () => show(current));
-  scroller.addEventListener('scroll', () => show(current), { passive: true });
-  // Re-aim the arrow once web fonts have settled the label widths.
-  addEventListener('load', () => show(current));
-  root.classList.add('is-enhanced');
-  show(current);
-})();
-</script>
 {{ end }}
 
 {{ if gt (len $education) 0 }}
 {{/* Education: one full-width row per degree, details on the left and courses on
      the right. Styles: "Education rows" in assets/css/custom.css. */}}
 <div class="w-full" id="education">
-  <h2 class="text-3xl font-bold">{{ i18n "education" | default "Education" }}</h2>
+  <h2>{{ i18n "education" | default "Education" }}</h2>
 
   <ul class="edu-rows">
     {{ range $item := $education }}
@@ -385,8 +300,7 @@
       {{ with $item.courses }}
       <div class="edu-courses">
         <h4 class="edu-courses-title">Relevant courses</h4>
-        {{/* --edu-n: courses per column, so the list reads down, then across. */}}
-        <ul class="edu-course-list" style="--edu-n: {{ int (math.Ceil (div (float (len .)) 2)) }}">
+        <ul class="edu-course-list">
           {{ range . }}
           {{/* "BIOEN 536: Quantitative Physiology" -> code and name */}}
           {{ $parts := split . ": " }}

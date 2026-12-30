@@ -14,20 +14,6 @@ sections:
       contact_button:
         text: Contact
         url: '#contact'
-      headings:
-        about: ''
-        education: ''
-        highlights: ''
-      # Shown under the summary. Remove this list to show the interests from me.yaml instead.
-      highlights:
-        - value: 200+
-          label: complaints investigated and closed per quarter
-        - value: 1,000+
-          label: purchase and supply records in three Tableau dashboards
-        - value: 190K+
-          label: engineering records kept under document control
-        - value: '3.94'
-          label: GPA, master's in bioengineering at UW
     design:
       name:
         size: md
@@ -39,28 +25,35 @@ sections:
     id: experience
     content:
       username: me
+      show: experience
     design:
       date_format: 'January 2006'
-      is_education_first: false
-
-  - block: tech-stack
-    id: skills
-    content:
-      title: Technical Skills
-      username: me
-    design:
-      style: grid
 
   - block: collection
     id: projects
     content:
-      title: Featured Projects
+      title: Projects
       filters:
         folders:
           - projects
       sort_ascending: true
     design:
       view: project-rows
+
+  - block: tech-stack
+    id: skills
+    content:
+      title: Skills
+      username: me
+
+  # Same block, showing only the degrees. The menu links to #education inside it.
+  - block: resume-experience
+    id: education-section
+    content:
+      username: me
+      show: education
+    design:
+      date_format: 'January 2006'
 
   - block: contact-page
     id: contact

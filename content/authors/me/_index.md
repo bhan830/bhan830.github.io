@@ -8,7 +8,7 @@ organizations:
   - name: University of Washington
     url: https://www.washington.edu/
 
-bio: Building AI systems that make complex medical data actionable for clinicians.
+bio: Quality engineer working on medical devices in Seattle.
 
 interests:
   - Large Language Models
@@ -39,4 +39,4 @@ social:
 
 ---
 
-I am a biomedical engineer at the University of Washington specializing in AI-powered systems for clinical applications.
+I am a quality engineer at Bio-Therapeutic, with a master's in applied bioengineering from the University of Washington.
