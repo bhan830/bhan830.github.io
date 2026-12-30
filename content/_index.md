@@ -17,7 +17,17 @@ sections:
       headings:
         about: ''
         education: ''
-        interests: ''
+        highlights: ''
+      # Shown under the summary. Remove this list to show the interests from me.yaml instead.
+      highlights:
+        - value: 200+
+          label: product complaints investigated and closed per quarter
+        - value: 1,000+
+          label: purchase and supply records integrated into three Tableau dashboards
+        - value: 190K+
+          label: engineering records maintained under document control
+        - value: '3.94'
+          label: GPA, Master of Applied Bioengineering, University of Washington
     design:
       name:
         size: md

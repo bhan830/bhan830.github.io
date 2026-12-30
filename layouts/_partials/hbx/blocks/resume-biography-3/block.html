@@ -55,7 +55,7 @@
 {{ $name_class := index $name_class_map $name_size | default (index $name_class_map "lg") }}
 
 {{/* Size mappings optimized for 2025 standards: display_size -> [display_px, generation_px] */}}
-{{ $size_map := dict "small" (slice "150" "300") "medium" (slice "200" "400") "large" (slice "320" "640") "xl" (slice "400" "800") "xxl" (slice "500" "1000") }}
+{{ $size_map := dict "small" (slice "150" "300") "medium" (slice "200" "640") "large" (slice "320" "640") "xl" (slice "400" "800") "xxl" (slice "500" "1000") }}
 {{ $size_config := index $size_map $avatar_size | default (index $size_map "large") }}
 {{ $display_size := index $size_config 0 }}
 {{ $generation_size := index $size_config 1 }}
@@ -411,6 +411,20 @@
         </div>
         {{ end }}
 
+        {{/* Highlights (content.highlights: list of value + label). Replaces Interests when set. */}}
+        {{ $highlights := index $content "highlights" }}
+        {{ if not (reflect.IsSlice $highlights) }}{{ $highlights = slice }}{{ end }}
+        {{ with $highlights }}
+        <div class="hero-section">
+          <h2 class="hero-heading"><span class="hero-heading-icon">{{ partial "functions/get_icon" (dict "name" "chart-bar" "attributes" "class='w-5 h-5' aria-hidden='true'") }}</span>{{ index $headings "highlights" | default "Highlights" }}</h2>
+          <ul class="hero-highlights">
+            {{ range . }}
+            <li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>
+            {{ end }}
+          </ul>
+        </div>
+        {{ end }}
+
         {{/* Interests Section */}}
         {{ $interests_raw := $profile.interests }}
         {{ $interests := slice }}
@@ -419,7 +433,7 @@
         {{ else if eq (printf "%T" $interests_raw) "string" }}
           {{ $interests = slice $interests_raw }}
         {{ end }}
-        {{ if gt (len $interests) 0 }}
+        {{ if and (gt (len $interests) 0) (not $highlights) }}
         <div class="hero-section">
             {{ $interests_heading := i18n "interests" }}
             {{ $interests_heading_raw := index $headings "interests" }}

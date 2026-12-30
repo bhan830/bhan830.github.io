@@ -816,6 +816,26 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .dark .hero-interests li { color: var(--color-gray-200, #e5e7eb); border-color: #1f2633; }
 .hero-interests p { margin: 0; }
 
+/* Highlights: large figure with a short label, two per row. */
+.hero-highlights {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.5rem;
+}
+.hero-highlights strong {
+  display: block;
+  font-size: 2rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+  /* Sans: Georgia, the serif fallback, only has old-style (uneven) digits. */
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-primary-600);
+}
+.hero-highlights span {
+  display: block; margin-top: .25rem;
+  font-size: .9375rem; line-height: 1.45;
+  color: var(--color-gray-700, #374151);
+}
+.dark .hero-highlights strong { color: var(--color-primary-300); }
+.dark .hero-highlights span { color: var(--color-gray-300, #d1d5db); }
+
 /* Room for the social-link tooltips, which open just above the buttons. Adds to
    the column's own gap below lg (1.5rem, 2rem at md) for 2.75rem in total. */
 .hero-left > .hero-buttons { margin-top: 1.25rem !important; }
@@ -838,7 +858,9 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .hero-btn:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 2px; }
 
 /* Desktop: the hero fills exactly one screen under the navbar, content
-   centered vertically. min-height (not height), so short screens just grow. */
+   centered vertically. min-height (not height), so short screens just grow.
+   Sizes follow the window: each takes the smaller of a width- and a
+   height-based value, so the content fills the screen without outgrowing it. */
 @media (min-width: 1024px) {
   .hb-hero {
     min-height: calc(100svh - var(--navbar-height, 4.6875rem));
@@ -848,24 +870,32 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
     padding-top: 2rem !important;
     padding-bottom: 2rem !important;
   }
-  .hb-hero > .max-w-7xl { width: 100%; }
+  .hb-hero > .max-w-7xl { width: 100%; max-width: clamp(80rem, 78vw, 96rem); }
   .hb-hero .grid { align-items: center; gap: 2.5rem; }
 
   .hero-left > * { margin-block: 0 !important; }
   .hero-left > * + * { margin-top: 1.25rem !important; }
   .hero-left > .hero-buttons { margin-top: 2.75rem !important; }
   .hb-hero .avatar-wrapper,
-  .hb-hero .avatar { width: 160px !important; height: 160px !important; }
-  .hb-hero h1 { font-size: 2.5rem !important; line-height: 1.1 !important; white-space: nowrap; }
+  .hb-hero .avatar {
+    width: clamp(160px, min(18vw, 28vh), 320px) !important;
+    height: clamp(160px, min(18vw, 28vh), 320px) !important;
+  }
+  .hb-hero h1 { font-size: clamp(2.5rem, min(3.5vw, 5.8vh), 4rem) !important; line-height: 1.1 !important; white-space: nowrap; }
   .hero-left .space-y-3 > * + * { margin-top: .4rem !important; }
-  .hero-left .text-2xl { font-size: 1.25rem !important; }
+  .hero-left .text-2xl { font-size: clamp(1.25rem, min(1.7vw, 2.7vh), 1.75rem) !important; }
+  .hero-left .text-lg { font-size: clamp(1.125rem, min(1.35vw, 2.1vh), 1.375rem) !important; }
 
   /* As tall as the left column, so Summary starts level with the photo and
-     Interests ends level with the buttons. */
+     Highlights ends level with the buttons. */
   .hero-right { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
   .hero-right > * { margin-block: 0 !important; }
   .hero-right > * + * { margin-top: 2rem !important; }
-  .hb-hero .bio-text { font-size: 1.0625rem; line-height: 1.7; }
+  .hero-right .hero-heading { font-size: clamp(1.375rem, min(1.7vw, 2.7vh), 1.75rem); }
+  .hero-right .prose { max-width: none; }
+  .hb-hero .bio-text { max-width: none; font-size: clamp(1.0625rem, min(1.4vw, 2.2vh), 1.5rem); line-height: 1.7; }
+  .hero-highlights strong { font-size: clamp(2rem, min(3.1vw, 5vh), 3.5rem); }
+  .hero-highlights span { font-size: clamp(.9375rem, min(1.2vw, 1.9vh), 1.25rem); }
 }
 
 /* Work Experience timeline (resume-experience/block.html). A row of job icons
