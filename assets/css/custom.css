@@ -845,6 +845,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 }
 .hero-highlights span {
   display: block; margin-top: .25rem; text-wrap: balance;
+  max-width: 16em;   /* narrow enough that every label wraps to two lines, so they match */
   font-size: .9375rem; line-height: 1.45;
   color: var(--color-gray-700, #374151);
 }
