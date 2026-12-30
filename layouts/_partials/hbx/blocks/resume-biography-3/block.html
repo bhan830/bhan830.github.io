@@ -390,6 +390,8 @@
         {{ if not $bio_content }}
           {{ with $profile.bio }}{{ $bio_content = printf "%v" . | emojify | $page.RenderString }}{{ end }}
         {{ end }}
+        {{/* Non-breaking spaces keep the last three words of each paragraph together (no orphans). */}}
+        {{ $bio_content = replaceRE `\s+([^\s<>]+)\s+([^\s<>]+)\s*(</p>|$)` "&nbsp;$1&nbsp;$2$3" (printf "%v" $bio_content) | safeHTML }}
         {{ with $bio_content }}
         <div class="hero-section">
             {{ $i18n_about := i18n "about_me" }}
@@ -419,7 +421,7 @@
           <h2 class="hero-heading"><span class="hero-heading-icon">{{ partial "functions/get_icon" (dict "name" "chart-bar" "attributes" "class='w-5 h-5' aria-hidden='true'") }}</span>{{ index $headings "highlights" | default "Highlights" }}</h2>
           <ul class="hero-highlights">
             {{ range . }}
-            <li><strong>{{ .value }}</strong> <span>{{ .label }}</span></li>
+            <li><strong>{{ .value }}</strong> <span>{{ replaceRE `\s+(\S+)$` "\u00a0$1" (strings.TrimSpace .label) }}</span></li>
             {{ end }}
           </ul>
         </div>
