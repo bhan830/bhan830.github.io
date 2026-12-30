@@ -23,10 +23,13 @@ links:
     url: https://bioe.uw.edu/death-by-a-thousand-clicks/
     label: Featured by UW Bioengineering
     icon: hero/newspaper
-# One headline number, shown on the homepage.
 stats:
   - value: "400+"
-    label: "Clinician-style test queries, up from 20"
+    label: Clinician-style evaluation queries
+  - value: "20×"
+    label: Expansion of the LLM evaluation benchmark
+  - value: "$55K"
+    label: Funding secured from ITHS and UW Neurosurgery
 stack:
   - group: Languages
     items: [Python]

@@ -21,13 +21,13 @@ main:
     weight: 15
   - name: Education
     url: /#education
-    weight: 30
+    weight: 20
   - name: Skills
     url: /#skills
     weight: 25
   - name: Projects
     url: /#projects
-    weight: 20
+    weight: 30
   - name: Contact
     url: /#contact
     weight: 35

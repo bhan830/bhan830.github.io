@@ -1,5 +1,5 @@
-{{/* Collection view: one full-width row per project (logo, description, headline number).
-     All text comes from the project's front matter; the first of `stats` is shown.
+{{/* Collection view: one full-width row per project (logo, description, headline numbers).
+     All text comes from the project's front matter; the first two `stats` are shown.
      Styles: "Project rows" in assets/css/custom.css. */}}
 {{ $item := .item }}
 {{ $params := $item.Params }}
@@ -32,7 +32,7 @@
 
   {{ with $params.stats }}
   <dl class="proj-row-stats">
-    {{ range first 1 . }}
+    {{ range first 2 . }}
     <div>
       <dt>{{ .label | markdownify }}</dt>
       <dd>{{ .value }}</dd>
