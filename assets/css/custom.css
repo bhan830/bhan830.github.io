@@ -1257,23 +1257,32 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 
 /* Full-screen hero (block: intro). All colours are the variables below: light mode
    first, then dark. Light sky starts at the nav bar's tone, text is the site blue. */
+/* Registered as colours so they can fade when the theme changes (day to night).
+   Older browsers just switch instantly. */
+@property --hb-sky-top { syntax: "<color>"; inherits: true; initial-value: #f1f5fb; }
+@property --hb-sky-mid { syntax: "<color>"; inherits: true; initial-value: #dfeafa; }
+@property --hb-sky-low { syntax: "<color>"; inherits: true; initial-value: #bcd4f6; }
+@property --hb-far { syntax: "<color>"; inherits: true; initial-value: #a5c3ee; }
+@property --hb-mid { syntax: "<color>"; inherits: true; initial-value: #6f9ade; }
+@property --hb-near { syntax: "<color>"; inherits: true; initial-value: #2b4fae; }
+@property --hb-text { syntax: "<color>"; inherits: true; initial-value: #1b399d; }
 #section-intro { padding: 0 !important; }
 .hb-intro {
-  --sky-top: #f1f5fb; --sky-mid: #dfeafa; --sky-low: #bcd4f6;
-  --far: #a5c3ee; --mid: #6f9ade; --near: #2b4fae;
-  --text: var(--color-primary-600, #1b399d);
+  --hb-sky-top: #f1f5fb; --hb-sky-mid: #dfeafa; --hb-sky-low: #bcd4f6;
+  --hb-far: #a5c3ee; --hb-mid: #6f9ade; --hb-near: #2b4fae;
+  --hb-text: var(--color-primary-600, #1b399d);
   position: relative; isolation: isolate; overflow: hidden;
   min-height: calc(100svh - var(--navbar-height, 4.6875rem));
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: clamp(1.5rem, 5svh, 4rem) 1rem clamp(1.5rem, 5svh, 3rem);
-  color: var(--text);
-  background: linear-gradient(var(--sky-top), var(--sky-mid) 45%, var(--sky-low) 80%);
+  color: var(--hb-text);
+  transition: --hb-sky-top 1s ease, --hb-sky-mid 1s ease, --hb-sky-low 1s ease, --hb-far 1s ease, --hb-mid 1s ease, --hb-near 1s ease, --hb-text 1s ease;
+  background: linear-gradient(var(--hb-sky-top), var(--hb-sky-mid) 45%, var(--hb-sky-low) 80%);
 }
 .dark .hb-intro {
-  --sky-top: #0a1531; --sky-mid: #1a3f95; --sky-low: #3e78dc;
-  --far: #214aa0; --mid: #132d6c; --near: #091432;
-  --star: #fff; --star-max: .75;
-  --text: #fff;
+  --hb-sky-top: #0a1531; --hb-sky-mid: #1a3f95; --hb-sky-low: #3e78dc;
+  --hb-far: #214aa0; --hb-mid: #132d6c; --hb-near: #091432;
+  --hb-text: #fff;
 }
 /* The Space Needle's tip is .3975 x the drawing's width above its base. Where that
    would reach the text, the drawing sinks so the tip stays at --tip. */
@@ -1283,14 +1292,55 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   bottom: min(0px, calc(var(--tip) - .3975 * var(--w)));
   width: var(--w); max-width: none; height: auto;
 }
-/* Twinkling stars, behind the skyline, in dark mode only. --star-max sets how bright they get. */
-.hb-stars { display: none; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: var(--star); pointer-events: none; }
-.dark .hb-stars { display: block; }
+/* Night only: stars, shooting stars, lit windows, beacon. Day only: clouds. */
+.hb-stars, .hb-shoot, .hb-clouds { position: absolute; z-index: -1; pointer-events: none; }
+.hb-stars, .hb-windows, .hb-beacon, .dark .hb-clouds { opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 1s; }
+.dark :is(.hb-stars, .hb-windows, .hb-beacon), .hb-clouds { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 1s; }
+/* --star-max sets how bright the stars get. */
+.hb-stars { inset: 0; width: 100%; height: 100%; fill: #fff; --star-max: .75; }
 .hb-stars circle { opacity: var(--star-max); animation: hb-twinkle var(--d) ease-in-out var(--s) infinite alternate; }
 @keyframes hb-twinkle { from { opacity: calc(var(--star-max) * .25); } to { opacity: var(--star-max); } }
-.hb-skyline-far { fill: var(--far); }
-.hb-skyline-mid { fill: var(--mid); }
-.hb-skyline-near { fill: var(--near); }
+/* Each shooting star shows for about a second and a half every 50s, 25s apart. */
+.hb-shoot {
+  display: none; top: 7%; left: 97%; width: 7rem; height: 2px; border-radius: 2px; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .85)); transform-origin: 0 50%;
+  --a: 152deg; animation: hb-shoot 50s linear 7s infinite;
+}
+.hb-shoot-2 { top: 31%; left: 8%; --a: 14deg; animation-delay: 32s; }
+.dark .hb-shoot { display: block; }
+@media (max-width: 1023.98px) { .hb-shoot { top: 24%; } .hb-shoot-2 { top: 27%; } } /* below the text, which is wider here */
+@keyframes hb-shoot {
+  0% { opacity: 0; transform: rotate(var(--a)) translateX(0); }
+  .8% { opacity: .8; }
+  3% { opacity: 0; transform: rotate(var(--a)) translateX(17rem); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(17rem); }
+}
+.hb-clouds { inset: 0; }
+.hb-clouds svg { position: absolute; top: var(--y); left: 0; width: min(var(--w), 28vw); fill: #fff; opacity: .7; animation: hb-drift 180s linear var(--s) infinite; }
+@keyframes hb-drift { from { transform: translateX(-13rem); } to { transform: translateX(calc(100vw + 1rem)); } }
+.hb-windows { fill: #ffdf9e; }
+.hb-windows rect { opacity: .7; }
+.hb-blink-win { animation: hb-window var(--d) ease-in-out var(--s) infinite; }
+@keyframes hb-window { 0%, 50% { opacity: .7; } 58%, 92% { opacity: 0; } 100% { opacity: .7; } }
+.hb-beacon { fill: #ffe9bd; }
+.hb-beacon circle { animation: hb-beacon 4s ease-in-out infinite; }
+@keyframes hb-beacon { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+/* Parallax: nearer layers follow the cursor more; farther ones lag behind on scroll. */
+.hb-skyline { overflow: visible; }
+.hb-px-far { transform: translate(calc(var(--px, 0) * -4px), calc(var(--sy, 0) * 70px)); }
+.hb-px-mid { transform: translate(calc(var(--px, 0) * -9px), calc(var(--sy, 0) * 35px)); }
+.hb-px-near { transform: translate(calc(var(--px, 0) * -16px), 0); }
+/* Opening sequence: buildings rise, then the text fades in. */
+.hb-intro-play .hb-rise { animation: hb-rise 1.1s cubic-bezier(.2, .8, .3, 1) backwards; }
+.hb-intro-play .hb-rise-mid { animation-delay: .12s; }
+.hb-intro-play .hb-rise-near { animation-delay: .24s; }
+.hb-intro-play :is(.hb-intro-name, .hb-intro-phrase) { animation: hb-appear .7s ease-out .75s backwards; }
+@keyframes hb-rise { from { transform: translateY(490px); } }
+@keyframes hb-appear { from { opacity: 0; transform: translateY(10px); } }
+.hb-intro-off *, .hb-intro-off *::after { animation-play-state: paused !important; }
+.hb-skyline-far { fill: var(--hb-far); }
+.hb-skyline-mid { fill: var(--hb-mid); }
+.hb-skyline-near { fill: var(--hb-near); }
 .hb-intro-name {
   margin: 0; color: inherit; font-weight: 800; line-height: 1.05; letter-spacing: -.02em;
   font-size: clamp(2.75rem, min(8vw, 13svh), 7.5rem);
@@ -1302,7 +1352,10 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .hb-intro-phrase::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: currentColor; animation: hb-blink 1s steps(1) infinite; }
 @media (max-height: 500px) { .hb-skyline { --tip: 42svh; } }
 @keyframes hb-blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .hb-intro-phrase::after { display: none; } .hb-stars circle { animation: none; } }
+@media (prefers-reduced-motion: reduce) { 
+  .hb-intro, .hb-intro * { animation: none !important; transition: none !important; }
+  .hb-intro-phrase::after, .dark .hb-shoot { display: none; }
+}
 /* About section: title bar plus content fill one screen below the navbar, like the
    other sections, so it can snap. Taller content just makes the section grow. */
 .hb-hero .hb-about-title { text-align: center; }

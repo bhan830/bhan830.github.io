@@ -1,7 +1,19 @@
-{{/* Full-screen hero: name, and a line that types and deletes each phrase. The skyline is an inline SVG (assets/media/hero-skyline.svg)
-     so custom.css can colour it for light and dark mode. Styles: .hb-intro. */}}
+{{/* Full-screen hero: name, and a line that types and deletes each phrase.
+     Scene, back to front: stars and shooting stars (dark mode), clouds (light mode),
+     then the skyline (assets/media/hero-skyline.svg: three building layers, lit windows
+     and the Needle's beacon). custom.css (.hb-intro) colours and animates it all. */}}
 {{ $c := .wcBlock.content }}
 <div class="hb-intro">
+  {{/* Opening sequence: once per visit, before first paint. Without JS the scene is just there. */}}
+  <script>
+  (function (hero) {
+    try {
+      if (sessionStorage.getItem("hb-intro-seen") || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      sessionStorage.setItem("hb-intro-seen", "1");
+      hero.classList.add("hb-intro-play");
+    } catch (e) {}
+  })(document.currentScript.parentElement);
+  </script>
   {{/* Stars: none sit behind the text. --d = twinkle length, --s = where in it each star starts. */}}
   <svg class="hb-stars" aria-hidden="true" focusable="false">
     <circle cx="7.1%" cy="30.4%" r="0.8" style="--d:7.3s;--s:-1.0s"/>
@@ -43,6 +55,13 @@
     <circle cx="83.0%" cy="28.9%" r="1.7" style="--d:5.0s;--s:-0.6s"/>
     <circle cx="64.8%" cy="46.8%" r="1.7" style="--d:5.2s;--s:-1.0s"/>
   </svg>
+  <i class="hb-shoot" aria-hidden="true"></i><i class="hb-shoot hb-shoot-2" aria-hidden="true"></i>
+  {{/* Clouds. --y = height, --w = width, --s = where each one starts. They share one speed, so they never overlap. */}}
+  <div class="hb-clouds" aria-hidden="true">
+    {{ range slice "--y:36%;--w:11rem;--s:-44s" "--y:44%;--w:7rem;--s:-88s" "--y:37%;--w:8.5rem;--s:-136s" "--y:46%;--w:9.5rem;--s:-178s" }}
+    <svg viewBox="0 -4 96 45" style="{{ . | safeCSS }}"><path d="M14,40a14,14 0 0 1 3,-27.6a20,20 0 0 1 36,-5a15,15 0 0 1 24,7.6a12.6,12.6 0 0 1 5,25z"/></svg>
+    {{ end }}
+  </div>
   {{ with resources.Get "media/hero-skyline.svg" }}{{ .Content | safeHTML }}{{ end }}
   <h1 class="hb-intro-name">{{ $c.name }}</h1>
   {{ with $c.phrases }}
@@ -53,16 +72,41 @@
 </div>
 <script>
 (function () {
-  var el = document.querySelector(".hb-intro-phrase span");
-  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var hero = document.querySelector(".hb-intro"), el = hero.querySelector(".hb-intro-phrase span");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  // Parallax: --px follows the cursor (-1 to 1), --sy the scroll (0 to 1).
+  var x = 0, goal = 0, frame = 0;
+  function draw() {
+    x += (goal - x) * 0.08;
+    if (Math.abs(goal - x) < 0.002) x = goal;
+    hero.style.setProperty("--px", x.toFixed(4));
+    hero.style.setProperty("--sy", Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight)).toFixed(4));
+    frame = x === goal ? 0 : requestAnimationFrame(draw);
+  }
+  function queue() { if (!frame) frame = requestAnimationFrame(draw); }
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    hero.addEventListener("pointermove", function (e) { goal = (e.clientX / window.innerWidth) * 2 - 1; queue(); });
+    hero.addEventListener("pointerleave", function () { goal = 0; queue(); });
+  }
+  // Animations pause, and scrolling stops being tracked, while the hero is off screen.
+  new IntersectionObserver(function (entries) {
+    var on = entries[entries.length - 1].isIntersecting;
+    hero.classList.toggle("hb-intro-off", !on);
+    window[on ? "addEventListener" : "removeEventListener"]("scroll", queue, { passive: true });
+  }).observe(hero);
+
+  if (!el) return;
   var phrases = JSON.parse(el.dataset.phrases), p = 0, n = 0, deleting = false;
-  (function tick() {
+  function tick() {
     var text = phrases[p], wait = deleting ? 35 : 70;
     n += deleting ? -1 : 1;
     el.textContent = text.slice(0, n);
     if (!deleting && n === text.length) { deleting = true; wait = 1800; }
     else if (deleting && n === 0) { deleting = false; p = (p + 1) % phrases.length; wait = 400; }
     setTimeout(tick, wait);
-  })();
+  }
+  // Wait for the opening sequence before typing.
+  if (hero.classList.contains("hb-intro-play")) { el.textContent = ""; setTimeout(tick, 1500); } else tick();
 })();
 </script>
