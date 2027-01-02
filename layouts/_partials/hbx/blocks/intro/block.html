@@ -1,13 +1,14 @@
 {{/* Full-screen hero: name, a line that types and deletes each phrase, and a link
-     to the next section. Background image: design.background in content/_index.md.
-     Styles: .hb-intro in custom.css. */}}
+     to the next section. The skyline is an inline SVG (assets/media/hero-skyline.svg)
+     so custom.css can colour it for light and dark mode. Styles: .hb-intro. */}}
 {{ $c := .wcBlock.content }}
 <div class="hb-intro">
+  {{ with resources.Get "media/hero-skyline.svg" }}{{ .Content | safeHTML }}{{ end }}
   <h1 class="hb-intro-name">{{ $c.name }}</h1>
   {{ with $c.phrases }}
   <p class="sr-only">{{ delimit . ", " }}</p>
-  {{/* Without JavaScript or with reduced motion, the last phrase simply stays. */}}
-  <p class="hb-intro-phrase" aria-hidden="true"><span data-phrases="{{ . | jsonify }}">{{ index (last 1 .) 0 }}</span></p>
+  {{/* Without JavaScript or with reduced motion, the first phrase simply stays. */}}
+  <p class="hb-intro-phrase" aria-hidden="true"><span data-phrases="{{ . | jsonify }}">{{ index . 0 }}</span></p>
   {{ end }}
   {{ with $c.next }}
   <a class="hb-intro-next" href="{{ .url }}">{{ .text }} <span aria-hidden="true">↓</span></a>

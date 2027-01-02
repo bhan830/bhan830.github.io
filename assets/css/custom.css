@@ -1258,30 +1258,53 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .edu-summary, .edu-courses-title, .edu-course-list li { font-size: 1.125rem; }
 }
 
-/* Full-screen hero (block: intro). Always dark, in both themes, because the
-   skyline image is dark. Name sits in the sky, link sits over the buildings. */
-#section-intro { padding: 0 !important; background: #0b1b3f; }
+/* Full-screen hero (block: intro). All colours are the variables below: light mode
+   first, then dark. Light sky starts at the nav bar's tone, text is the site blue. */
+#section-intro { padding: 0 !important; }
 .hb-intro {
+  --sky-top: #f1f5fb; --sky-mid: #dfeafa; --sky-low: #bcd4f6;
+  --far: #a5c3ee; --mid: #6f9ade; --near: #2b4fae;
+  --text: var(--color-primary-600, #1b399d);
+  --btn-bg: #fff; --btn-bg-hover: #e6eefb; --btn-border: #fff;
+  position: relative; isolation: isolate; overflow: hidden;
   min-height: calc(100svh - var(--navbar-height, 4.6875rem));
   display: flex; flex-direction: column; align-items: center; text-align: center;
   padding: clamp(1.5rem, 5svh, 4rem) 1rem clamp(1.5rem, 5svh, 3rem);
-  color: #fff;
+  color: var(--text);
+  background: linear-gradient(var(--sky-top), var(--sky-mid) 45%, var(--sky-low) 80%);
 }
+.dark .hb-intro {
+  --sky-top: #0a1531; --sky-mid: #1a3f95; --sky-low: #3e78dc;
+  --far: #214aa0; --mid: #132d6c; --near: #091432;
+  --text: #fff;
+  --btn-bg: #091432; --btn-bg-hover: #132d6c; --btn-border: rgb(255 255 255 / .5);
+}
+/* The Space Needle's tip is .3975 x the drawing's width above its base. Where that
+   would reach the text, the drawing sinks so the tip stays at --tip. */
+.hb-skyline {
+  --w: max(101vw, 145svh); --tip: 60svh;
+  position: absolute; z-index: -1; left: 69%; transform: translateX(-69%);
+  bottom: min(0px, calc(var(--tip) - .3975 * var(--w)));
+  width: var(--w); max-width: none; height: auto;
+}
+.hb-skyline-far { fill: var(--far); }
+.hb-skyline-mid { fill: var(--mid); }
+.hb-skyline-near { fill: var(--near); }
 .hb-intro-name {
-  margin: 0; color: #fff; font-weight: 800; line-height: 1.05; letter-spacing: -.02em;
-  font-size: clamp(2.75rem, min(9vw, 15svh), 8rem);
+  margin: 0; color: inherit; font-weight: 800; line-height: 1.05; letter-spacing: -.02em;
+  font-size: clamp(2.75rem, min(8vw, 13svh), 7.5rem);
 }
 .hb-intro-phrase {
-  margin: .75rem 0 0; min-height: 1.5em; line-height: 1.5; font-weight: 500;
-  font-size: clamp(1.125rem, min(2.4vw, 4svh), 1.875rem);
-  text-shadow: 0 1px 12px rgb(5 9 20 / .6);
+  margin: clamp(.875rem, 3svh, 1.75rem) 0 0; min-height: 1.5em; line-height: 1.5; font-weight: 500;
+  font-size: clamp(1.1875rem, min(2.4vw, 3.6svh), 1.875rem);
 }
 .hb-intro-phrase::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: currentColor; animation: hb-blink 1s steps(1) infinite; }
 .hb-intro-next {
-  margin-top: auto; padding: .625rem 1.25rem; border: 1px solid rgb(255 255 255 / .5); border-radius: .5rem;
-  color: #fff; font-weight: 600; text-decoration: none; transition: background-color .15s;
+  margin-top: auto; padding: .625rem 1.25rem; border: 1px solid var(--btn-border); border-radius: .5rem;
+  background: var(--btn-bg); color: var(--text); font-weight: 600; text-decoration: none; transition: background-color .15s;
 }
-.hb-intro-next:hover { background: rgb(255 255 255 / .15); color: #fff; }
+.hb-intro-next:hover { background: var(--btn-bg-hover); color: var(--text); }
+@media (max-height: 500px) { .hb-skyline { --tip: 42svh; } }
 @keyframes hb-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hb-intro-phrase::after { display: none; } }
 /* "About me" heading under the photo. */
