@@ -18,8 +18,8 @@ sections:
   - block: resume-biography-3
     content:
       username: me
-      # Replaces the name as this section's heading (the intro above shows the name)
-      title: About me
+      # Text of the coloured bar at the top of this section
+      title: About
       text: ''
       button:
         text: Resume

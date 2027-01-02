@@ -82,6 +82,7 @@
   {{ end }}
 {{ end }}
 
+{{ with $content.title }}<h2 class="hb-about-bar text-3xl font-bold">{{ . }}</h2>{{ end }}
 <div class="resume-biography hb-hero py-8 px-4 sm:py-12 md:py-16 lg:py-24 xl:py-32 relative">
   <div class="max-w-7xl mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start">
@@ -203,7 +204,8 @@
 
           {{/* Name with optional ruby pronunciation */}}
           {{ if $content.title }}
-            <h2 class="hb-about-title {{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">{{ $content.title }}</h2>
+            {{/* The bar is this section's heading and the intro holds the h1, so the name is an h3 */}}
+            <h3 class="hb-about-title {{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">{{ $profile.title }}</h3>
           {{ else if and $profile.title $name_pronunciation }}
             <h1 class="{{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">
               <ruby class="hb-ruby-name">{{ $profile.title }}<rt>{{ $name_pronunciation }}</rt></ruby>

@@ -37,14 +37,10 @@ body {
     scroll-snap-align: start;
   }
 
-  /* The bio/hero section holds variable-height content (avatar, name, bio text,
-     interest tags, ...) that isn't guaranteed to fit one viewport even at md+ —
-     its rendered height shifts with breakpoint and bio/interests length. Forcing
-     it to snap-align like the fixed-content sections below made the snap point
-     land in a different spot per breakpoint, so it's opted out here too. */
-  #section-resume-biography-3 {
-    scroll-snap-align: none;
-  }
+  /* #experience also wraps Education, so it is two screens tall and the browser
+     would let it rest past its bar. Snap to the Experience half instead. */
+  section#experience { scroll-snap-align: none; }
+  #experience .xp { scroll-snap-align: start; }
 
   /* The page bottom must be a valid stop too. Otherwise, when the last section
      plus footer is taller than the screen, scrolling to the bottom snaps back so
@@ -132,7 +128,8 @@ body {
    align-self: flex-start anchors the item to the container's left edge so the
    calc lands correctly even when the parent uses items-center. */
 #experience h2,
-#skills h2 {
+#skills h2,
+.hb-about-bar {
   background-color: var(--color-primary-500);
   color: white !important;
   width: 100vw;
@@ -1300,5 +1297,18 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 @media (max-height: 500px) { .hb-skyline { --tip: 42svh; } }
 @keyframes hb-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .hb-intro-phrase::after { display: none; } }
-/* "About me" heading under the photo. */
+/* About section: title bar plus content fill one screen below the navbar, like the
+   other sections, so it can snap. Taller content just makes the section grow. */
 .hb-hero .hb-about-title { text-align: center; }
+.hb-about-bar { margin-bottom: 0; }
+@media (min-width: 768px) {
+  #section-resume-biography-3 {
+    display: flex; flex-direction: column;
+    min-height: calc(100vh - var(--navbar-height, 4.6875rem));
+  }
+  #section-resume-biography-3 > .hb-hero { flex: 1; min-height: 0; }
+}
+/* Short laptop screens: trim the spacing so the section still fits. */
+@media (min-width: 1024px) and (max-height: 800px) {
+  #section-resume-biography-3 > .hb-hero { padding-block: 1rem !important; }
+}
