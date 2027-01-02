@@ -202,7 +202,9 @@
           {{ end }}
 
           {{/* Name with optional ruby pronunciation */}}
-          {{ if and $profile.title $name_pronunciation }}
+          {{ if $content.title }}
+            <h2 class="hb-about-title {{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">{{ $content.title }}</h2>
+          {{ else if and $profile.title $name_pronunciation }}
             <h1 class="{{ $name_class }} font-black text-gray-900 dark:text-white leading-tight">
               <ruby class="hb-ruby-name">{{ $profile.title }}<rt>{{ $name_pronunciation }}</rt></ruby>
             </h1>

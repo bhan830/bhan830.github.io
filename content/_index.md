@@ -4,9 +4,32 @@ summary: ''
 date: 2022-10-24
 type: landing
 sections:
+  - block: intro
+    content:
+      name: Benjamin Han
+      # Typed out one at a time, in a loop
+      phrases:
+        - UW bioengineering graduate
+        - Medical AI builder
+        - Data storyteller
+        - Mentor to young engineers
+        - Quality engineer for medical devices
+      next:
+        text: About me
+        url: '#section-resume-biography-3'
+    design:
+      background:
+        image:
+          filename: hero.jpg
+          size: cover
+          position: 69% bottom
+          parallax: false
+
   - block: resume-biography-3
     content:
       username: me
+      # Replaces the name as this section's heading (the intro above shows the name)
+      title: About me
       text: ''
       button:
         text: Resume

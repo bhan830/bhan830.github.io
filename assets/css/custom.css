@@ -826,7 +826,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .hb-hero { overflow-x: clip; }
 }
 @media (min-width: 768px) and (max-width: 1023.98px) {
-  .hb-hero h1 { font-size: 1.75rem !important; white-space: nowrap; }
+  .hb-hero :is(h1, .hb-about-title) { font-size: 1.75rem !important; white-space: nowrap; }
   .hero-left .text-2xl { font-size: 1.125rem; white-space: nowrap; }
   .hero-left .text-lg { font-size: 1rem; white-space: nowrap; }
 }
@@ -901,7 +901,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
     width: clamp(160px, min(18vw, 28vh), 320px) !important;
     height: clamp(160px, min(18vw, 28vh), 320px) !important;
   }
-  .hb-hero h1 { font-size: clamp(2.5rem, min(3.5vw, 5.8vh), 4rem) !important; line-height: 1.1 !important; white-space: nowrap; }
+  .hb-hero :is(h1, .hb-about-title) { font-size: clamp(2.5rem, min(3.5vw, 5.8vh), 4rem) !important; line-height: 1.1 !important; white-space: nowrap; }
   .hero-left .space-y-3 > * + * { margin-top: .4rem !important; }
   .hero-left .text-2xl { font-size: clamp(1.25rem, min(1.7vw, 2.7vh), 1.75rem) !important; }
   .hero-left .text-lg { font-size: clamp(1.125rem, min(1.35vw, 2.1vh), 1.375rem) !important; }
@@ -1257,3 +1257,32 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   .edu-gpa span { font-size: 1rem; }
   .edu-summary, .edu-courses-title, .edu-course-list li { font-size: 1.125rem; }
 }
+
+/* Full-screen hero (block: intro). Always dark, in both themes, because the
+   skyline image is dark. Name sits in the sky, link sits over the buildings. */
+#section-intro { padding: 0 !important; background: #0b1b3f; }
+.hb-intro {
+  min-height: calc(100svh - var(--navbar-height, 4.6875rem));
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: clamp(1.5rem, 5svh, 4rem) 1rem clamp(1.5rem, 5svh, 3rem);
+  color: #fff;
+}
+.hb-intro-name {
+  margin: 0; color: #fff; font-weight: 800; line-height: 1.05; letter-spacing: -.02em;
+  font-size: clamp(2.75rem, min(9vw, 15svh), 8rem);
+}
+.hb-intro-phrase {
+  margin: .75rem 0 0; min-height: 1.5em; line-height: 1.5; font-weight: 500;
+  font-size: clamp(1.125rem, min(2.4vw, 4svh), 1.875rem);
+  text-shadow: 0 1px 12px rgb(5 9 20 / .6);
+}
+.hb-intro-phrase::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: currentColor; animation: hb-blink 1s steps(1) infinite; }
+.hb-intro-next {
+  margin-top: auto; padding: .625rem 1.25rem; border: 1px solid rgb(255 255 255 / .5); border-radius: .5rem;
+  color: #fff; font-weight: 600; text-decoration: none; transition: background-color .15s;
+}
+.hb-intro-next:hover { background: rgb(255 255 255 / .15); color: #fff; }
+@keyframes hb-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hb-intro-phrase::after { display: none; } }
+/* "About me" heading under the photo. */
+.hb-hero .hb-about-title { text-align: center; }

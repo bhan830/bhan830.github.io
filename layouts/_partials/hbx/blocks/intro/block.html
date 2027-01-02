@@ -1,0 +1,30 @@
+{{/* Full-screen hero: name, a line that types and deletes each phrase, and a link
+     to the next section. Background image: design.background in content/_index.md.
+     Styles: .hb-intro in custom.css. */}}
+{{ $c := .wcBlock.content }}
+<div class="hb-intro">
+  <h1 class="hb-intro-name">{{ $c.name }}</h1>
+  {{ with $c.phrases }}
+  <p class="sr-only">{{ delimit . ", " }}</p>
+  {{/* Without JavaScript or with reduced motion, the last phrase simply stays. */}}
+  <p class="hb-intro-phrase" aria-hidden="true"><span data-phrases="{{ . | jsonify }}">{{ index (last 1 .) 0 }}</span></p>
+  {{ end }}
+  {{ with $c.next }}
+  <a class="hb-intro-next" href="{{ .url }}">{{ .text }} <span aria-hidden="true">↓</span></a>
+  {{ end }}
+</div>
+<script>
+(function () {
+  var el = document.querySelector(".hb-intro-phrase span");
+  if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var phrases = JSON.parse(el.dataset.phrases), p = 0, n = 0, deleting = false;
+  (function tick() {
+    var text = phrases[p], wait = deleting ? 35 : 70;
+    n += deleting ? -1 : 1;
+    el.textContent = text.slice(0, n);
+    if (!deleting && n === text.length) { deleting = true; wait = 1800; }
+    else if (deleting && n === 0) { deleting = false; p = (p + 1) % phrases.length; wait = 400; }
+    setTimeout(tick, wait);
+  })();
+})();
+</script>
