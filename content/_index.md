@@ -19,7 +19,7 @@ sections:
     content:
       username: me
       # Text of the coloured bar at the top of this section
-      title: About
+      title: About Me
       text: ''
       button:
         text: Resume

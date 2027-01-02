@@ -1272,6 +1272,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .dark .hb-intro {
   --sky-top: #0a1531; --sky-mid: #1a3f95; --sky-low: #3e78dc;
   --far: #214aa0; --mid: #132d6c; --near: #091432;
+  --star: #fff; --star-max: .75;
   --text: #fff;
 }
 /* The Space Needle's tip is .3975 x the drawing's width above its base. Where that
@@ -1282,6 +1283,11 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
   bottom: min(0px, calc(var(--tip) - .3975 * var(--w)));
   width: var(--w); max-width: none; height: auto;
 }
+/* Twinkling stars, behind the skyline, in dark mode only. --star-max sets how bright they get. */
+.hb-stars { display: none; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; fill: var(--star); pointer-events: none; }
+.dark .hb-stars { display: block; }
+.hb-stars circle { opacity: var(--star-max); animation: hb-twinkle var(--d) ease-in-out var(--s) infinite alternate; }
+@keyframes hb-twinkle { from { opacity: calc(var(--star-max) * .25); } to { opacity: var(--star-max); } }
 .hb-skyline-far { fill: var(--far); }
 .hb-skyline-mid { fill: var(--mid); }
 .hb-skyline-near { fill: var(--near); }
@@ -1296,7 +1302,7 @@ html:has(#section-resume-biography-3) .page-footer > footer{margin:0 auto .5rem;
 .hb-intro-phrase::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: currentColor; animation: hb-blink 1s steps(1) infinite; }
 @media (max-height: 500px) { .hb-skyline { --tip: 42svh; } }
 @keyframes hb-blink { 50% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .hb-intro-phrase::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hb-intro-phrase::after { display: none; } .hb-stars circle { animation: none; } }
 /* About section: title bar plus content fill one screen below the navbar, like the
    other sections, so it can snap. Taller content just makes the section grow. */
 .hb-hero .hb-about-title { text-align: center; }
