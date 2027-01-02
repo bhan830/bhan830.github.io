@@ -14,9 +14,6 @@ sections:
         - Data Science Enthusiast
         - Engineering Mentor
         - Medical AI Designer
-      next:
-        text: About me
-        url: '#section-resume-biography-3'
 
   - block: resume-biography-3
     content:
